@@ -1,1 +1,1016 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lusvard Arakelyan · One-page websites for small business</title>
+<meta name="description" content="One-page websites with booking, popups and QR menus for beauty, dental, cafe and event businesses. Armenian · Russian · English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F0;
+  --paper:#FFFFFF;
+  --surface:#EFECE4;
+  --surface-warm:#F3EFE6;
+  --ink:#1E1C1A;
+  --ink-2:#36322E;
+  --muted:#666057;
+  --line:#E3DDD1;
+  --gold:#B58B2A;
+  --gold-soft:#F6EEDB;
+  --gold-d:#8C6818;
+  --gold-grad:linear-gradient(135deg,#9E7720 0%,#D8B55B 50%,#A88228 100%);
+  --shadow-sm:0 4px 16px rgba(30,28,26,.05);
+  --shadow-md:0 12px 32px rgba(30,28,26,.08);
+  --shadow-lg:0 24px 60px rgba(30,28,26,.18);
+  --serif:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
+  --sans:"Manrope","Noto Sans Armenian",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)
+}
+body.modal-open{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;letter-spacing:.2px}
 
+/* Header - Light, clean & solid */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  padding-top:env(safe-area-inset-top,0);border-bottom:1px solid var(--line)
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.brand{font-family:var(--serif);font-size:1.55rem;font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.4px}
+.brand b{color:var(--gold-d)}
+.brand span{font-weight:600;margin-left:6px;color:var(--ink-2)}
+nav.menu{display:flex;gap:24px}
+nav.menu a{color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:600;transition:color .15s}
+nav.menu a:hover{color:var(--gold-d)}
+
+.lang{position:relative}
+.lang-btn{
+  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--surface-warm);
+  border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:40px;display:flex;align-items:center;gap:8px;
+  transition:border-color .15s,background .15s
+}
+.lang-btn:hover{border-color:var(--gold)}
+.lang-btn svg{width:12px;height:12px;transition:transform .15s}
+.lang-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lang-list{
+  position:absolute;right:0;top:calc(100% + 8px);min-width:170px;margin:0;padding:6px;list-style:none;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;display:none;box-shadow:var(--shadow-md)
+}
+.lang-list.open{display:block}
+.lang-list button{
+  width:100%;text-align:left;font:inherit;font-size:.92rem;color:var(--ink);background:transparent;border:0;
+  border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer;display:flex;justify-content:space-between;align-items:center
+}
+.lang-list button:hover{background:var(--surface-warm)}
+.lang-list button[aria-selected="true"]{color:var(--gold-d);font-weight:700;background:var(--gold-soft)}
+.lang-list button[aria-selected="true"]::after{content:"✓"}
+
+/* Hero - Warm Solid Editorial Card (no black background) */
+.hero{padding:26px 0 8px}
+.hero-card{
+  background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;position:relative;
+  display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm)
+}
+.hero-copy{padding:clamp(28px,5vw,60px);display:flex;flex-direction:column;justify-content:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  background:var(--gold-soft);color:var(--gold-d);border:1px solid #E6D4A7;
+  font-size:.78rem;font-weight:700;padding:5px 13px;border-radius:999px;margin-bottom:16px
+}
+.hero h1{font-size:clamp(2.15rem,5vw,3.9rem);color:var(--ink)}
+.hero p.lead{color:var(--muted);max-width:48ch;margin:16px 0 26px;font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;
+  font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans);
+  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s
+}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold-grad);color:#1E180B;box-shadow:0 6px 18px rgba(181,139,42,.24)}
+.btn.gold:hover{box-shadow:0 8px 22px rgba(181,139,42,.34)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#2F2C29}
+.btn.outline{border-color:var(--line);color:var(--ink);background:var(--paper)}
+.btn.outline:hover{border-color:var(--gold);background:var(--surface-warm)}
+.btn.soft{background:var(--gold-soft);color:var(--gold-d);border-color:#E6D4A7}
+.btn.soft:hover{background:#EFE2C2}
+
+.hero-photo{position:relative;min-height:320px;background:var(--surface-warm);border-left:1px solid var(--line)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+
+/* Sections */
+section{padding:clamp(46px,6.5vw,82px) 0}
+.sec-head{max-width:64ch;margin-bottom:32px}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
+.sec-head p{color:var(--muted);margin:10px 0 0;font-size:1rem}
+.rule{width:54px;height:3px;background:var(--gold-grad);border-radius:3px;margin-bottom:14px}
+
+/* Value Points */
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.point{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;
+  border-top:3px solid var(--gold);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between
+}
+.point h3{font-size:1.35rem;margin-bottom:8px}
+.point p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.point .fx{margin:0;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:500;font-size:.88rem}
+.point .fx span{color:var(--gold-d);font-weight:700}
+
+/* Industry Filter Bar for Easy Brand Discovery */
+.filter-bar{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 0 18px;margin-bottom:12px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch
+}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-pill{
+  flex:0 0 auto;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-2);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .15s;display:inline-flex;align-items:center;gap:7px
+}
+.filter-pill:hover{border-color:var(--gold);background:var(--surface-warm)}
+.filter-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filter-pill .cnt{
+  font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--surface);color:var(--ink-2)
+}
+.filter-pill.active .cnt{background:rgba(255,255,255,.18);color:#fff}
+
+/* Industry Groups & Interactive Project Cards */
+.group{padding:clamp(26px,4vw,44px) 0;border-top:1px solid var(--line)}
+.group:first-of-type{border-top:0;padding-top:8px}
+.group.hidden{display:none}
+
+.g-banner{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,32px);
+  margin-bottom:22px;box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start
+}
+.g-banner h2{font-size:clamp(1.75rem,3.2vw,2.45rem)}
+.g-banner h4{margin:0 0 5px;font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;color:var(--gold-d);font-family:var(--sans);font-weight:700}
+.g-banner p{margin:0;font-size:.94rem;color:var(--ink-2)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .2s,border-color .2s
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#D4C5A3}
+.card-media{position:relative;background:var(--surface);aspect-ratio:16/10;overflow:hidden;cursor:pointer}
+.card-media img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s ease}
+.card:hover .card-media img{transform:scale(1.03)}
+.shot-badge{
+  position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.08)
+}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
+.tag{
+  display:inline-block;font-size:.73rem;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:8px;
+  background:var(--surface-warm);color:var(--ink);border:1px solid var(--line)
+}
+.tag.book{background:var(--gold-soft);color:var(--gold-d);border-color:#E6D4A7}
+.tag.qr{background:#EEF4F0;color:#23573A;border-color:#C7DDD0}
+.card h3{font-size:1.38rem;margin-bottom:6px}
+.card-desc{margin:0;font-size:.88rem;color:var(--muted);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.card-actions .btn{min-height:40px;padding:0 15px;font-size:.84rem;flex:1 1 auto}
+
+/* Pricing - Clean Solid Cards (Best Plan highlighted with Warm Gold Border & Soft Tint) */
+.prices{background:var(--paper);border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:920px}
+.plan{
+  border:1px solid var(--line);border-radius:18px;padding:24px 20px;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative
+}
+.plan.best{
+  background:var(--paper);border:2px solid var(--gold);
+  box-shadow:0 14px 34px rgba(181,139,42,.13)
+}
+.plan-badge{
+  position:absolute;top:-12px;right:18px;background:var(--gold-grad);color:#1E180B;
+  font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px
+}
+.plan h3{font-size:1.3rem}
+.plan .p{font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.2rem);font-weight:700;line-height:1;color:var(--ink);margin:6px 0}
+.plan.best .p{color:var(--gold-d)}
+.plan .p small{font-family:var(--sans);font-size:.72rem;font-weight:700;margin-left:4px;color:var(--muted)}
+.plan ul{list-style:none;margin:0;padding:0;font-size:.88rem;display:grid;gap:8px;color:var(--ink-2)}
+.plan li{padding-left:18px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.note{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
+
+/* Contact & Footer - Warm Solid Paper Card instead of Black */
+.contact-box{
+  background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(28px,5vw,52px);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between
+}
+.contact-box h2{font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--ink);max-width:20ch}
+.contact-box p{color:var(--muted);margin:10px 0 0;max-width:44ch}
+footer{
+  background:var(--surface-warm);color:var(--muted);border-top:1px solid var(--line);
+  text-align:center;font-size:.84rem;
+  padding:22px 20px calc(22px + env(safe-area-inset-bottom,0))
+}
+
+/* ================= POPUPS / MODALS ================= */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(30,28,26,.62);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:16px
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+  width:min(940px,100%);max-height:90vh;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);animation:popIn .18s ease-out
+}
+.modal-card.narrow{width:min(540px,100%)}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 22px;border-bottom:1px solid var(--line);background:var(--paper)
+}
+.modal-head h3{font-size:1.45rem}
+.modal-close{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-warm);
+  color:var(--ink);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;flex:0 0 auto
+}
+.modal-close:hover{border-color:var(--gold);background:var(--gold-soft)}
+
+.modal-body{overflow-y:auto;padding:20px 22px 24px;-webkit-overflow-scrolling:touch}
+
+/* Project Preview Modal Layout */
+.proj-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}
+.stage{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center
+}
+.stage img{width:100%;height:100%;object-fit:contain;background:#EAE5DA}
+.stage-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm)
+}
+.stage-nav.pv{left:10px}
+.stage-nav.nx{right:10px}
+.stage-count{
+  position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.94);
+  padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid var(--line)
+}
+.thumb-row{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin
+}
+.thumb-row button{
+  flex:0 0 74px;aspect-ratio:16/10;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;
+  border:2px solid transparent;background:var(--surface);opacity:.68;transition:opacity .15s,border-color .15s
+}
+.thumb-row button.active{border-color:var(--gold);opacity:1}
+.thumb-row img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+.proj-info{display:flex;flex-direction:column;gap:14px}
+.proj-info p{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.6}
+.proj-highlights{
+  list-style:none;margin:0;padding:14px;background:var(--surface-warm);border-radius:12px;
+  border:1px solid var(--line);display:grid;gap:8px;font-size:.86rem
+}
+.proj-highlights li{padding-left:16px;position:relative}
+.proj-highlights li::before{content:"✓";position:absolute;left:0;color:var(--gold-d);font-weight:700}
+
+/* Form & FAQ inside Popups */
+.form-grid{display:grid;gap:12px}
+.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px;color:var(--ink-2)}
+.field select,.field input,.field textarea{
+  width:100%;font:inherit;font-size:.94rem;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink)
+}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:var(--paper)}
+.faq-list{display:grid;gap:12px}
+.faq-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.faq-item h4{margin:0 0 5px;font-size:.96rem;color:var(--ink)}
+.faq-item p{margin:0;font-size:.88rem;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero-card{grid-template-columns:1fr}
+  .hero-photo{min-height:320px;order:-1;border-left:0;border-bottom:1px solid var(--line)}
+  .points{grid-template-columns:1fr 1fr}
+  .g-banner{grid-template-columns:1fr;gap:14px}
+  .proj-grid{grid-template-columns:1fr}
+  html{scroll-padding-top:116px}
+  .top .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px}
+  .brand{order:1}
+  .lang{order:2}
+  nav.menu{order:3;width:100%;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+  nav.menu::-webkit-scrollbar{display:none}
+  nav.menu a{
+    flex:1 0 auto;text-align:center;font-size:.86rem;font-weight:700;padding:0 14px;min-height:38px;
+    display:flex;align-items:center;justify-content:center;background:var(--surface-warm);
+    border:1px solid var(--line);border-radius:999px;white-space:nowrap
+  }
+}
+@media (max-width:640px){
+  .wrap{width:min(1140px,100% - 26px)}
+  .points{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .brand{font-size:1.25rem}
+  .brand span{display:none}
+  .modal-backdrop{padding:10px;align-items:flex-end}
+  .modal-card{max-height:92vh;border-radius:20px 20px 14px 14px}
+  .modal-body{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.card-media img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Lusvard</b><span>Arakelyan</span></a>
+    <nav class="menu">
+      <a href="#about" data-t="nav_about"></a>
+      <a href="#work" data-t="nav_work"></a>
+      <a href="#prices" data-t="nav_prices"></a>
+      <a href="#contact" data-t="nav_contact"></a>
+    </nav>
+    <div class="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="langCur">ՀԱՅ</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="lang-list" id="langList" role="listbox">
+        <li><button type="button" role="option" data-l="hy">Հայերեն</button></li>
+        <li><button type="button" role="option" data-l="ru">Русский</button></li>
+        <li><button type="button" role="option" data-l="en">English</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow" data-t="hero_badge"></span>
+        <h1 data-t="hero_h"></h1>
+        <p class="lead" data-t="hero_p"></p>
+        <div class="btns">
+          <a class="btn gold" href="#work" data-t="cta_work"></a>
+          <button class="btn solid" type="button" id="openOrderHero" data-t="cta_order"></button>
+          <button class="btn outline" type="button" id="openFaqHero" data-t="cta_how"></button>
+        </div>
+      </div>
+      <div class="hero-photo"><img id="portrait" alt="Lusvard Arakelyan"></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2 data-t="about_h"></h2>
+      <p data-t="about_p"></p>
+    </div>
+    <div class="points" id="points"></div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2 data-t="work_h"></h2>
+      <p data-t="work_p"></p>
+    </div>
+    <div class="filter-bar" id="filterBar" role="tablist"></div>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<section id="prices" class="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2 data-t="price_h"></h2>
+      <p data-t="price_p"></p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="note" data-t="price_note"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2 data-t="contact_h"></h2>
+        <p data-t="contact_p"></p>
+      </div>
+      <div class="btns" id="contactBtns"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Lusvard Arakelyan · <span data-t="foot"></span></footer>
+
+<!-- 1. Project Details & Screenshot Gallery Popup -->
+<div class="modal-backdrop" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <span class="tag" id="pmTag" style="margin-bottom:4px"></span>
+        <h3 id="pmTitle"></h3>
+      </div>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="proj-grid">
+        <div>
+          <div class="stage">
+            <button class="stage-nav pv" type="button" id="pmPrev" aria-label="Previous">‹</button>
+            <img id="pmImg" alt="">
+            <button class="stage-nav nx" type="button" id="pmNext" aria-label="Next">›</button>
+            <span class="stage-count" id="pmCount"></span>
+          </div>
+          <div class="thumb-row" id="pmThumbs"></div>
+        </div>
+        <div class="proj-info">
+          <p id="pmDesc"></p>
+          <ul class="proj-highlights" id="pmList"></ul>
+          <div class="btns" id="pmBtns"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Quick Order / Brief Popup -->
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h3 id="omTitle" data-t="om_title"></h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 14px;color:var(--muted);font-size:.92rem" data-t="om_sub"></p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fBiz" data-t="om_biz_l"></label>
+          <select id="fBiz"></select>
+        </div>
+        <div class="field">
+          <label for="fPlan" data-t="om_plan_l"></label>
+          <select id="fPlan"></select>
+        </div>
+        <div class="field">
+          <label for="fNote" data-t="om_note_l"></label>
+          <textarea id="fNote" rows="3"></textarea>
+        </div>
+        <div class="btns" style="margin-top:4px">
+          <button class="btn gold" type="button" id="sendTg" style="flex:1" data-t="om_send_tg"></button>
+          <button class="btn outline" type="button" id="sendMail" style="flex:1" data-t="om_send_mail"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. How It Works / FAQ Popup -->
+<div class="modal-backdrop" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h3 id="fmTitle" data-t="fm_title"></h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="faq-list" id="faqList"></div>
+      <div class="btns" style="margin-top:18px">
+        <button class="btn gold" type="button" id="faqToOrder" style="width:100%" data-t="cta_order"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ SETTINGS: edit these ============ */
+const IMG_BASE = "";
+const PORTRAIT = "Professional Corporate Portrait.png";
+const CONTACT = {
+  telegram: "https://t.me/Lusvard_Arakelyan",
+  email: "arakelyanlusvard@gmail.com",
+  linkedin: "https://www.linkedin.com/in/lusvard/",
+  upwork: "https://www.upwork.com/freelancers/~01661c751ca5ed8c4e",
+  github: "https://github.com/Lusvard-A"
+};
+/* ============================================== */
+
+const SITE = "https://lusvard-a.github.io/";
+const S = (d, codes) => codes.map(c => `Screenshot ${d} ${c}.png`);
+const D4 = "2026-12-04", N12 = "2026-11-12", D5 = "2026-12-05";
+
+const GROUPS = [
+  { id:"beauty",
+    items:[
+      {id:"aesthetic", type:"web",  url:SITE+"aesthetic/",       imgs:S(D4,["181405","181514","181528","181549","181601","181634"])},
+      {id:"salon",     type:"web",  url:SITE+"Maison-Rosavelle/",imgs:S(N12,["011541","011557","011633","011703","011728","011739"])},
+      {id:"cosmo",     type:"web",  url:SITE+"cosmetology/",     imgs:S(D4,["174026","174213","174224","174234","174514"])},
+      {id:"bbook",     type:"book", url:SITE+"beauty/",          imgs:S(D4,["183811","232837","232922"])}
+    ]},
+  { id:"dental",
+    items:[
+      {id:"dam",   type:"web",  url:SITE+"dental-clinic-am/", imgs:S(D4,["182359","182429","182438","182455"])},
+      {id:"den",   type:"web",  url:SITE+"dental-clinic-en/", imgs:S(D4,["183156","183213","183236","183256","183305"])},
+      {id:"dent",  type:"web",  url:SITE+"dentist/",          imgs:S(D4,["224554","224606","224621"])},
+      {id:"cbook", type:"book", url:SITE+"clinic-booking/",   imgs:S(D4,["183720","183744","184909","184919"])}
+    ]},
+  { id:"cafe",
+    items:[
+      {id:"cafe", type:"web", url:SITE+"cafe/", imgs:S(N12,["012006","012029","012055","012117","012127","012205"])},
+      {id:"qr",   type:"qr",  url:"",            imgs:S(D4,["175005","175012","175019","175027"])}
+    ]},
+  { id:"events",
+    items:[
+      {id:"events", type:"web", url:SITE+"events-planning/", imgs:S(D5,["014146","014219","014239","014256","014310","014335"])}
+    ]}
+];
+
+const T = {
+hy:{
+ nav_about:"Ինչ եմ անում", nav_work:"Աշխատանքներ", nav_prices:"Գներ", nav_contact:"Կապ",
+ hero_badge:"ՀԱՅ · РУС · ENG · Փոքր բիզնեսի համար",
+ hero_h:"Կայքեր, որոնք հաճախորդներին դարձնում են ամրագրումներ",
+ hero_p:"Ես պատրաստում եմ արագ, գեղեցիկ և հեռախոսով հարմար մեկ էջանի կայքեր փոքր բիզնեսների համար՝ ամրագրմամբ, popup պատուհաններով և QR մենյուով։",
+ cta_work:"Տեսնել աշխատանքները", cta_order:"Պատվիրել կայք", cta_how:"Ինչպես է աշխատում",
+ about_h:"Ինչ եմ անում և ինչ է փոխվում ձեր բիզնեսում",
+ about_p:"Յուրաքանչյուր կայք պատրաստվում է ձեր բիզնեսի համար՝ մեկ հստակ նպատակով՝ ավելի շատ գրանցումներ և ավելի քիչ ավելորդ զանգեր։",
+ fx:"Ազդեցություն՝",
+ points:[
+  ["Մեկ էջ՝ ամբողջ բիզնեսը","Ծառայություններ, գներ, լուսանկարներ և կոնտակտներ՝ մեկ հստակ էջում։","Հաճախորդը մի քանի վայրկյանում հասկանում է, թե ինչ եք անում։"],
+  ["Առցանց ամրագրում","Հաճախորդն ընտրում է ծառայությունն ու ժամը առանց զանգի։","Քիչ բաց թողնված զանգեր և ավելի լցված օրացույց։"],
+  ["Երեք լեզու","Հայերեն, ռուսերեն և անգլերեն՝ տեղացիների ու զբոսաշրջիկների համար։","Ավելի շատ հաճախորդ՝ առանց լեզվական խոչընդոտի։"],
+  ["Հարմար հեռախոսից","Կայքը կատարյալ է աշխատում հեռախոսի վրա, որտեղից գալիս է հաճախորդների մեծ մասը։","Այցելուն չի հեռանում և շուտ է կապվում ձեզ հետ։"]
+ ],
+ work_h:"Կայքեր ըստ բիզնեսի տեսակի",
+ work_p:"Ընտրեք ձեր ոլորտը, սեղմեք նախագծի վրա՝ դիտելու էկրանի պատկերները, նկարագրությունը և կենդանի տարբերակը։",
+ filter_all:"Բոլորը",
+ g_build:"Ինչ եմ պատրաստում", g_fx:"Ինչ է փոխվում",
+ b_web:"Կայք", b_book:"Ամրագրում", b_qr:"QR մենյու",
+ preview_btn:"Դիտել նախագիծը", open_web:"Բացել կայքը", open_book:"Բացել ամրագրումը", order_similar:"Ուզում եմ նման կայք",
+ shots_word:"նկար",
+ groups:{
+  beauty:["Գեղեցկություն և էսթետիկա","Նրբագեղ կայքեր սրահների, կոսմետոլոգների և էսթետիկ ստուդիաների համար՝ ծառայություններով, աշխատանքների պատկերասրահով և ամրագրմամբ։","Գեղեցիկ առաջին տպավորությունը վստահություն է ստեղծում, իսկ ամրագրումը հաճախորդին թողնում է մեկ սեղմումից այն կողմ։"],
+  dental:["Ատամնաբուժություն և կլինիկաներ","Հանգիստ, վստահություն ներշնչող կայքեր ատամնաբուժարանների և կլինիկաների համար՝ բժիշկներ, ծառայություններ, գրանցում։","Հիվանդն ավելի արագ է վստահում և գրանցվում առցանց, իսկ ընդունարանն ավելի քիչ է ծանրաբեռնվում։"],
+  cafe:["Սրճարաններ և ռեստորաններ","Սրճարանի կայք՝ մենյուով, մթնոլորտի լուսանկարներով և QR մենյուով սեղանների համար։","Հյուրը մենյուն տեսնում է հեռախոսից, սպասարկումն արագանում է, իսկ տպագիր մենյուների ծախսը նվազում է։"],
+  events:["Միջոցառումների կազմակերպում","Կայքեր միջոցառումների կազմակերպիչների համար՝ փաթեթներ, պատկերասրահ և հայտի ձև։","Հաճախորդը տեսնում է ձեր աշխատանքի մակարդակը և հեշտությամբ թողնում հայտ։"]
+ },
+ items:{
+  aesthetic:{title:"Էսթետիկ ստուդիա",desc:"Պրեմիում մեկ էջանի կայք էսթետիկ բժշկության և խնամքի կենտրոնի համար՝ պրոցեդուրաների ցանկով, արդյունքներով և արագ գրանցմամբ։",pts:["Ծառայությունների և գների հստակ բաժիններ","Մինչև/հետո պատկերասրահ և վստահության բլոկ","Արագ կապ և առցանց գրանցման կոճակ"]},
+  salon:{title:"Գեղեցկության սրահ (Maison Rosavelle)",desc:"Նրբաճաշակ կայք գեղեցկության սրահի համար՝ վարսահարդարման, մատնահարդարման և խնամքի ծառայությունների ներկայացմամբ։",pts:["Բրենդային էսթետիկ դիզայն և լուսանկարներ","Ծառայությունների փաթեթներ և հաճախորդների կարծիքներ","Հարմար հեռախոսային նավիգացիա"]},
+  cosmo:{title:"Կոսմետոլոգի անձնական էջ",desc:"Անհատական կոսմետոլոգի ներկայացուցչական կայք՝ մասնագիտական փորձի, խնամքի ծրագրերի և խորհրդատվության ամրագրմամբ։",pts:["Մասնագետի ներկայացում և սերտիֆիկատներ","Խնամքի պրոցեդուրաների մանրամասն նկարագրություն","Անմիջական գրանցում խորհրդատվության համար"]},
+  bbook:{title:"Ամրագրում՝ գեղեցկության սրահ",desc:"Առանձին արագ ամրագրման համակարգ սրահների համար՝ մասնագետի, ծառայության և հարմար ժամի ընտրությամբ։",pts:["Քայլ առ քայլ ծառայության և ժամի ընտրություն","Աշխատում է առանց զանգերի 24/7","Կատարյալ հարմարեցված սմարթֆոնների համար"]},
+  dam:{title:"Ատամնաբուժարան (հայերեն)",desc:"Ժամանակակից ատամնաբուժական կլինիկայի կայք հայերենով՝ բուժման ուղղություններով, բժիշկների թիմով և գրանցման ձևով։",pts:["Բուժման բոլոր ծառայությունները մեկ էջում","Բժիշկների ներկայացում՝ վստահություն ձևավորելու համար","Արագ հայտ ընդունարանին"]},
+  den:{title:"Ատամնաբուժարան (անգլերեն)",desc:"Միջազգային և տուրիստական հաճախորդների համար նախատեսված անգլերեն կլինիկայի կայք՝ հստակ գներով և կոնտակտներով։",pts:["Հարմար է արտասահմանցի հաճախորդների համար","Ծառայությունների և երաշխիքների հստակ կառուցվածք","Քարտեզ, աշխատանքային ժամեր և մեկ սեղմումով կապ"]},
+  dent:{title:"Անհատ ատամնաբույժ",desc:"Կոկիկ և վստահելի կայք անհատ բժիշկ-ատամնաբույժի համար՝ կենտրոնացած անձնական մոտեցման և արագ կապի վրա։",pts:["Բժշկի փորձի և մոտեցման ներկայացում","Հաճախ տրվող հարցեր և պատասխաններ","Արագ գրանցում հեռախոսից"]},
+  cbook:{title:"Ամրագրում՝ բժշկական կլինիկա",desc:"Բժշկական կլինիկայի առցանց գրանցման մոդուլ՝ բաժանմունքի, բժշկի և այցի ժամի հարմար ընտրությամբ։",pts:["Նվազեցնում է ընդունարանի զանգերի ծանրաբեռնվածությունը","Հստակ հաստատում հաճախորդի համար","Հարմար է ցանկացած էկրանի չափի համար"]},
+  cafe:{title:"Սրճարան և հացատուն",desc:"Ջերմ մթնոլորտով սրճարանի կայք՝ ֆիրմային ուտեստների ցուցադրությամբ, հասցեով և սեղանի ամրագրման հնարավորությամբ։",pts:["Մթնոլորտային լուսանկարներ և հիմնական մենյու","Աշխատանքային ժամեր և քարտեզի հղում","Հարմար դիտում զբոսաշրջիկների համար"]},
+  qr:{title:"QR մենյու սեղանների համար",desc:"Արագ բացվող թվային մենյու սեղանի QR կոդից՝ կատեգորիաներով, նկարներով և գներով՝ առանց հավելված ներբեռնելու։",pts:["Բացվում է վայրկենապես սմարթֆոնի տեսախցիկով","Հեշտ թարմացվող գներ և տեսականի","Խնայում է տպագրության ծախսերը"]},
+  events:{title:"Միջոցառումների պլանավորում",desc:"Տպավորիչ կայք միջոցառումների և հարսանիքների կազմակերպիչների համար՝ փաթեթներով, պորտֆոլիոյով և հայտի ձևով։",pts:["Ծառայությունների փաթեթների համեմատություն","Իրականացված միջոցառումների պատկերասրահ","Հարմար հարցման ձև նոր հաճախորդների համար"]}
+ },
+ price_h:"Գներ", price_p:"Մեկ էջանի կայք՝ հստակ գին, առանց թաքնված վճարների։",
+ best_tag:"Ամենապահանջվածը",
+ choose_plan:"Ընտրել փաթեթը",
+ plans:[
+  {n:"Ամրագրում",p:"50,000",f:["Ամրագրման էջ","Ծառայություններ և ժամեր","Հարմար հեռախոսից"]},
+  {n:"Հիմնական",p:"100,000",f:["Մեկ էջանի կայք","Ծառայություններ, պատկերասրահ","Քարտեզ և կոնտակտներ"]},
+  {n:"Popup + QR",p:"150,000",f:["Ամեն ինչ «Հիմնականից»","Popup պատուհաններ","QR կոդ"],best:true}
+ ],
+ price_note:"Գները նշված են հայկական դրամով (AMD)։",
+ contact_h:"Սկսենք ձեր կայքից", contact_p:"Գրեք ինձ կամ ուղարկեք արագ հայտ՝ կքննարկենք ձեր բիզնեսը և կընտրենք լավագույն տարբերակը։",
+ c_order:"Արագ հայտ", c_tg:"Telegram", c_mail:"Էլ. փոստ",
+ foot:"Բոլոր իրավունքները պաշտպանված են",
+ om_title:"Պատվիրել կայք", om_sub:"Ընտրեք ձեր բիզնեսի տեսակը և փաթեթը՝ պատրաստի հաղորդագրությունը կբացվի Telegram-ում կամ էլ. փոստում։",
+ om_biz_l:"Բիզնեսի տեսակը", om_plan_l:"Նախընտրելի փաթեթը", om_note_l:"Կարճ նշում (ըստ ցանկության)",
+ om_note_ph:"Օրինակ՝ ունեմ գեղեցկության սրահ Երևանում, ուզում եմ կայք + ամրագրում",
+ om_send_tg:"Ուղարկել Telegram-ով", om_send_mail:"Ուղարկել Email-ով",
+ fm_title:"Ինչպես ենք աշխատում · ՀՏՀ",
+ faqs:[
+  ["1. Քանի՞ օրում է պատրաստվում կայքը","Սովորաբար 3–5 աշխատանքային օրում՝ կախված նյութերի և լեզուների քանակից։"],
+  ["2. Ի՞նչ է անհրաժեշտ սկսելու համար","Ձեր ծառայությունների ցանկը, գները, լուսանկարները (եթե ունեք) և կոնտակտային տվյալները։"],
+  ["3. Կայքը հարմա՞ր է հեռախոսի և Instagram-ի հղման համար","Այո, բոլոր կայքերը նախագծվում են առաջին հերթին սմարթֆոնների համար՝ Instagram-ի և քարտեզների հղումներից արագ բացվելու նպատակով։"],
+  ["4. Կարո՞ղ ենք ավելացնել 2 կամ 3 լեզու","Այո, կայքը կարող է ունենալ հայերեն, ռուսերեն և անգլերեն տարբերակներ՝ մեկ սեղմումով փոխելու հնարավորությամբ։"]
+ ]
+},
+ru:{
+ nav_about:"Что я делаю", nav_work:"Работы", nav_prices:"Цены", nav_contact:"Контакты",
+ hero_badge:"ՀԱՅ · РУС · ENG · Для малого бизнеса",
+ hero_h:"Сайты, которые превращают посетителей в записи",
+ hero_p:"Делаю быстрые, красивые и удобные на телефоне одностраничные сайты для малого бизнеса — с онлайн-записью, всплывающими окнами и QR-меню.",
+ cta_work:"Смотреть работы", cta_order:"Заказать сайт", cta_how:"Как это работает",
+ about_h:"Что я делаю и что меняется в вашем бизнесе",
+ about_p:"Каждый сайт создаётся под ваш бизнес с одной задачей: больше записей и меньше лишних звонков.",
+ fx:"Эффект:",
+ points:[
+  ["Одна страница — весь бизнес","Услуги, цены, фото и контакты на одной понятной странице.","Клиент за несколько секунд понимает, чем вы занимаетесь."],
+  ["Онлайн-запись","Клиент выбирает услугу и время без звонка.","Меньше пропущенных звонков и более заполненное расписание."],
+  ["Три языка","Армянский, русский и английский — для местных и туристов.","Больше клиентов без языкового барьера."],
+  ["Удобно с телефона","Сайт отлично работает на смартфоне, откуда приходит большинство клиентов.","Посетитель не уходит и быстрее связывается с вами."]
+ ],
+ work_h:"Сайты по типам бизнеса",
+ work_p:"Выберите свою сферу и нажмите на проект, чтобы открыть скриншоты, краткое описание и живую версию.",
+ filter_all:"Все проекты",
+ g_build:"Что я делаю", g_fx:"Что меняется",
+ b_web:"Сайт", b_book:"Запись", b_qr:"QR-меню",
+ preview_btn:"Смотреть проект", open_web:"Открыть сайт", open_book:"Открыть запись", order_similar:"Хочу такой же сайт",
+ shots_word:"фото",
+ groups:{
+  beauty:["Красота и эстетика","Элегантные сайты для салонов, косметологов и эстетических студий: услуги, галерея работ и онлайн-запись.","Красивое первое впечатление вызывает доверие, а запись оказывается в одном клике от клиента."],
+  dental:["Стоматология и клиники","Спокойные, внушающие доверие сайты для стоматологий и клиник: врачи, услуги, запись на приём.","Пациент быстрее доверяет и записывается онлайн, а регистратура меньше загружена."],
+  cafe:["Кафе и рестораны","Сайт кафе с меню, фото атмосферы и QR-меню для столиков.","Гость смотрит меню в телефоне, обслуживание ускоряется, а расходы на печатные меню сокращаются."],
+  events:["Организация мероприятий","Сайты для организаторов мероприятий: пакеты, галерея и форма заявки.","Клиент видит уровень вашей работы и легко оставляет заявку."]
+ },
+ items:{
+  aesthetic:{title:"Эстетическая студия",desc:"Премиальный одностраничный сайт для центра эстетической медицины с прайсом процедур, результатами и быстрой записью.",pts:["Чёткие блоки услуг и стоимости","Галерея работ и блок доверия","Быстрая связь и кнопка онлайн-записи"]},
+  salon:{title:"Салон красоты (Maison Rosavelle)",desc:"Изящный сайт салона красоты с презентацией ухода за волосами, ногтевого сервиса и косметологии.",pts:["Фирменный эстетичный дизайн и галерея","Пакеты услуг и отзывы клиентов","Удобная мобильная навигация"]},
+  cosmo:{title:"Страница косметолога",desc:"Персональный сайт косметолога с описанием опыта, уходовых программ и записью на консультацию.",pts:["Презентация специалиста и сертификатов","Подробное описание процедур","Прямая запись на приём"]},
+  bbook:{title:"Онлайн-запись: салон красоты",desc:"Отдельная быстрая страница записи для салонов с выбором мастера, услуги и удобного времени.",pts:["Пошаговый выбор услуги и времени","Работает без звонков 24/7","Идеально адаптирована под смартфоны"]},
+  dam:{title:"Стоматология (армянский)",desc:"Современный сайт стоматологической клиники на армянском языке с направлениями лечения, командой врачей и записью.",pts:["Все услуги лечения на одной странице","Представление врачей для доверия пациентов","Быстрая заявка в регистратуру"]},
+  den:{title:"Стоматология (английский)",desc:"Англоязычный сайт клиники для иностранных пациентов и туристов с понятным прайсом и контактами.",pts:["Удобно для зарубежных клиентов","Чёткая структура услуг и гарантий","Карта, часы работы и связь в один клик"]},
+  dent:{title:"Частный стоматолог",desc:"Аккуратный и вызывающий доверие сайт частного врача-стоматолога с акцентом на личный подход и быструю связь.",pts:["Презентация опыта и подхода врача","Частые вопросы и ответы","Быстрая запись с телефона"]},
+  cbook:{title:"Онлайн-запись: клиника",desc:"Модуль онлайн-записи для медицинской клиники с удобным выбором отделения, врача и времени визита.",pts:["Снижает нагрузку на телефон регистратуры","Понятное подтверждение для пациента","Адаптация под любой экран"]},
+  cafe:{title:"Кафе и пекарня",desc:"Тёплый атмосферный сайт кафе с витриной фирменных блюд, адресом и бронированием столиков.",pts:["Атмосферные фото и основное меню","Часы работы и ссылка на карту","Удобный просмотр для туристов"]},
+  qr:{title:"QR-меню для столиков",desc:"Быстрое цифровое меню по QR-коду на столике: категории, фото и цены без установки приложений.",pts:["Открывается мгновенно камерой смартфона","Легко обновлять цены и позиции","Экономия на печати бумажных меню"]},
+  events:{title:"Организация мероприятий",desc:"Эффектный сайт для организаторов праздников и свадеб с пакетами услуг, портфолио и формой заявки.",pts:["Сравнение пакетов организации","Галерея проведённых мероприятий","Удобная форма заявки для новых клиентов"]}
+ },
+ price_h:"Цены", price_p:"Одностраничный сайт: понятная цена без скрытых платежей.",
+ best_tag:"Популярный выбор",
+ choose_plan:"Выбрать тариф",
+ plans:[
+  {n:"Запись",p:"50,000",f:["Страница записи","Услуги и время","Удобно на телефоне"]},
+  {n:"Базовый",p:"100,000",f:["Одностраничный сайт","Услуги, галерея","Карта и контакты"]},
+  {n:"Popup + QR",p:"150,000",f:["Всё из «Базового»","Всплывающие окна","QR-код"],best:true}
+ ],
+ price_note:"Цены указаны в армянских драмах (AMD).",
+ contact_h:"Начнём с вашего сайта", contact_p:"Напишите мне или оставьте быструю заявку — обсудим ваш бизнес и выберем лучший вариант.",
+ c_order:"Быстрая заявка", c_tg:"Telegram", c_mail:"Email",
+ foot:"Все права защищены",
+ om_title:"Заказать сайт", om_sub:"Выберите сферу бизнеса и тариф — готовое сообщение откроется в Telegram или почте.",
+ om_biz_l:"Тип бизнеса", om_plan_l:"Подходящий тариф", om_note_l:"Короткий комментарий (необязательно)",
+ om_note_ph:"Например: салон красоты в Ереване, нужен сайт и онлайн-запись",
+ om_send_tg:"Отправить в Telegram", om_send_mail:"Отправить на Email",
+ fm_title:"Как мы работаем · Частые вопросы",
+ faqs:[
+  ["1. Сколько дней занимает создание сайта?","Обычно 3–5 рабочих дней в зависимости от объёма материалов и количества языков."],
+  ["2. Что нужно для старта?","Список ваших услуг, цены, фотографии (если есть) и контакты для связи."],
+  ["3. Подходит ли сайт для рекламы и ссылки в Instagram?","Да, все сайты проектируются в первую очередь под смартфоны, чтобы мгновенно открываться из Instagram и карт."],
+  ["4. Можно ли сделать сайт на 2 или 3 языках?","Да, можно добавить армянский, русский и английский с удобным переключателем в шапке."]
+ ]
+},
+en:{
+ nav_about:"What I do", nav_work:"Work", nav_prices:"Prices", nav_contact:"Contact",
+ hero_badge:"ՀԱՅ · РУС · ENG · Built for small business",
+ hero_h:"Websites that turn visitors into bookings",
+ hero_p:"I build fast, beautiful, phone-friendly one-page websites for small businesses — complete with online booking, preview popups, and QR menus.",
+ cta_work:"Explore the work", cta_order:"Order a website", cta_how:"How it works",
+ about_h:"What I do and what changes for your business",
+ about_p:"Every site is built around your business with one goal: more bookings and fewer unnecessary phone calls.",
+ fx:"Effect:",
+ points:[
+  ["One page, whole business","Services, prices, photos and contacts on a single clear page.","Clients understand what you do within seconds."],
+  ["Online booking","Clients pick a service and a time without calling.","Fewer missed calls and a fuller calendar."],
+  ["Three languages","Armenian, Russian and English for locals and tourists alike.","More customers with no language barrier."],
+  ["Made for phones","The site works perfectly on a smartphone, where most clients arrive from.","Visitors stay longer and contact you sooner."]
+ ],
+ work_h:"Websites by type of business",
+ work_p:"Filter by your industry and click any project to inspect screenshots, a short description, and the live version.",
+ filter_all:"All industries",
+ g_build:"What I build", g_fx:"What it changes",
+ b_web:"Website", b_book:"Booking", b_qr:"QR menu",
+ preview_btn:"View project", open_web:"Open website", open_book:"Open booking", order_similar:"Request similar site",
+ shots_word:"shots",
+ groups:{
+  beauty:["Beauty & aesthetics","Elegant websites for salons, cosmetologists and aesthetic studios, with services, a gallery of work and online booking.","A beautiful first impression builds trust, and booking sits one tap away from the client."],
+  dental:["Dental & clinics","Calm, trustworthy websites for dental practices and clinics: doctors, services and appointment booking.","Patients trust faster and book online, and the front desk gets less overloaded."],
+  cafe:["Cafes & restaurants","A cafe website with the menu, atmosphere photos and a QR menu for the tables.","Guests read the menu on their phone, service gets faster and printed-menu costs drop."],
+  events:["Event planning","Websites for event organisers: packages, a gallery and an enquiry form.","Clients see the quality of your work and send an enquiry with ease."]
+ },
+ items:{
+  aesthetic:{title:"Aesthetic studio",desc:"Refined one-page site for an aesthetic studio featuring treatment menus, visual results, and instant booking links.",pts:["Clear service & pricing layout","Before/after gallery and trust section","One-tap booking and mobile navigation"]},
+  salon:{title:"Beauty salon (Maison Rosavelle)",desc:"Editorial salon website showcasing hair, nail, and skincare treatments with a warm luxury feel.",pts:["Brand-tailored aesthetic & photo showcase","Service packages and client reviews","Smooth smartphone browsing"]},
+  cosmo:{title:"Cosmetologist personal site",desc:"Personal specialist page highlighting expertise, skincare programs, and direct consultation booking.",pts:["Specialist bio & credentials","Detailed treatment breakdown","Direct appointment request"]},
+  bbook:{title:"Booking flow: beauty salon",desc:"Dedicated mobile booking page allowing clients to select their treatment, specialist, and preferred time slot.",pts:["Step-by-step service & slot picker","Works 24/7 without phone calls","Designed first for smartphone screens"]},
+  dam:{title:"Dental clinic (Armenian)",desc:"Modern Armenian-language dental clinic website presenting treatments, doctors, and easy appointment requests.",pts:["All dental treatments on one clear page","Doctor profiles to build patient trust","Fast reception enquiry form"]},
+  den:{title:"Dental clinic (English)",desc:"English-language clinic site tailored for expats and dental tourists with transparent services and location info.",pts:["Built for international visitors","Clear treatment & care overview","Map, opening hours, and 1-tap contact"]},
+  dent:{title:"Private dentist",desc:"Clean, reassuring website for an independent dentist focused on personal care and direct patient contact.",pts:["Doctor experience & approach","Helpful patient FAQ section","Quick mobile booking"]},
+  cbook:{title:"Booking flow: medical clinic",desc:"Streamlined clinic appointment scheduler letting patients pick department, doctor, and visit time.",pts:["Reduces front-desk call load","Clear booking confirmation","Responsive across all devices"]},
+  cafe:{title:"Cafe & bakery",desc:"Warm, inviting cafe website showcasing signature dishes, cozy atmosphere, and table reservations.",pts:["Atmosphere gallery & highlight menu","Opening hours & map directions","Tourist-friendly mobile layout"]},
+  qr:{title:"QR menu for tables",desc:"Instant digital menu accessed by scanning a table QR code—organized by category with photos and prices.",pts:["Opens instantly with phone camera","Easy to update items and prices","Cuts printed menu costs"]},
+  events:{title:"Event planning",desc:"Showcase website for event and wedding planners featuring service packages, past events, and an enquiry form.",pts:["Clear package comparison","Curated event gallery","Simple inquiry flow for new clients"]}
+ },
+ price_h:"Prices", price_p:"One-page websites with clear prices and no hidden fees.",
+ best_tag:"Most popular",
+ choose_plan:"Choose plan",
+ plans:[
+  {n:"Booking",p:"50,000",f:["Booking page","Services and time slots","Mobile friendly"]},
+  {n:"Basic",p:"100,000",f:["One-page website","Services, gallery","Map and contacts"]},
+  {n:"Popup + QR",p:"150,000",f:["Everything in Basic","Popup windows","QR code"],best:true}
+ ],
+ price_note:"Prices are in Armenian dram (AMD).",
+ contact_h:"Let’s start with your website", contact_p:"Message me or send a quick brief — we will talk through your business and choose the right option.",
+ c_order:"Quick brief", c_tg:"Telegram", c_mail:"Email",
+ foot:"All rights reserved",
+ om_title:"Request a website", om_sub:"Pick your business type and preferred package — your message will open ready to send in Telegram or Email.",
+ om_biz_l:"Business type", om_plan_l:"Preferred package", om_note_l:"Short note (optional)",
+ om_note_ph:"e.g. Beauty salon in Yerevan, looking for a website + online booking",
+ om_send_tg:"Send via Telegram", om_send_mail:"Send via Email",
+ fm_title:"How it works · FAQ",
+ faqs:[
+  ["1. How fast will my website be ready?","Usually within 3–5 business days, depending on your content and number of languages."],
+  ["2. What do you need from me to start?","Your list of services, prices, photos (if available), and contact/social links."],
+  ["3. Does it work well from Instagram bios and phones?","Yes. Every site is designed mobile-first so visitors coming from Instagram, Google Maps, or QR codes convert smoothly."],
+  ["4. Can I have 2 or 3 languages?","Yes, we can include Armenian, Russian, and English with an instant language switcher."]
+ ]
+}};
+
+const src = n => encodeURI(IMG_BASE + n);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang = "hy";
+let activeFilter = "all";
+try { const s = localStorage.getItem("lang"); if (T[s]) lang = s; } catch(e){}
+
+/* Modal helpers */
+function openModal(id){
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+  const el = document.getElementById(id);
+  if (el){ el.classList.add("open"); document.body.classList.add("modal-open"); }
+}
+function closeAllModals(){
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+  document.body.classList.remove("modal-open");
+}
+
+/* Project Preview Modal state */
+let pmState = { imgs:[], idx:0, title:"" };
+function updateProjStage(){
+  const pmImg = document.getElementById("pmImg");
+  pmImg.src = src(pmState.imgs[pmState.idx]);
+  pmImg.alt = pmState.title;
+  document.getElementById("pmCount").textContent = `${pmState.idx + 1} / ${pmState.imgs.length}`;
+  document.querySelectorAll("#pmThumbs button").forEach((b, i) => b.classList.toggle("active", i === pmState.idx));
+}
+function openProjectModal(gId, itemIdx, startImg = 0){
+  const t = T[lang];
+  const g = GROUPS.find(x => x.id === gId);
+  const it = g.items[itemIdx];
+  const info = t.items[it.id];
+
+  pmState = { imgs: it.imgs, idx: startImg, title: info.title };
+
+  const tagEl = document.getElementById("pmTag");
+  tagEl.className = it.type==="book" ? "tag book" : it.type==="qr" ? "tag qr" : "tag";
+  tagEl.textContent = it.type==="book" ? t.b_book : it.type==="qr" ? t.b_qr : t.b_web;
+
+  document.getElementById("pmTitle").textContent = info.title;
+  document.getElementById("pmDesc").textContent = info.desc;
+  document.getElementById("pmList").innerHTML = info.pts.map(p => `<li>${esc(p)}</li>`).join("");
+
+  document.getElementById("pmThumbs").innerHTML = it.imgs.map((n, k) =>
+    `<button type="button" data-k="${k}" aria-label="${esc(info.title)} ${k+1}"><img src="${src(n)}" alt=""></button>`
+  ).join("");
+
+  const liveLabel = it.type==="book" ? t.open_book : t.open_web;
+  const liveBtn = it.url ? `<a class="btn solid" href="${it.url}" target="_blank" rel="noopener" style="flex:1">${esc(liveLabel)} ↗</a>` : "";
+  const orderBtn = `<button class="btn gold" type="button" id="pmOrderBtn" style="flex:1">${esc(t.order_similar)}</button>`;
+  document.getElementById("pmBtns").innerHTML = liveBtn + orderBtn;
+
+  document.getElementById("pmOrderBtn").onclick = () => openOrderWithPreset(gId, "");
+  updateProjStage();
+  openModal("projModal");
+}
+
+function openOrderWithPreset(bizId, planName){
+  renderOrderSelects(bizId, planName);
+  openModal("orderModal");
+}
+
+function renderOrderSelects(selectedBiz = "", selectedPlan = ""){
+  const t = T[lang];
+  const fBiz = document.getElementById("fBiz");
+  const fPlan = document.getElementById("fPlan");
+  fBiz.innerHTML = GROUPS.map(g =>
+    `<option value="${g.id}" ${g.id===selectedBiz?"selected":""}>${esc(t.groups[g.id][0])}</option>`
+  ).join("");
+  fPlan.innerHTML = t.plans.map(p =>
+    `<option value="${esc(p.n)}" ${p.n===selectedPlan?"selected":""}>${esc(p.n)} — ${esc(p.p)} AMD</option>`
+  ).join("");
+  document.getElementById("fNote").placeholder = t.om_note_ph;
+}
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t] || ""; });
+  document.querySelectorAll(".lang-list button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === lang));
+  document.getElementById("langCur").textContent = {hy:"ՀԱՅ",ru:"РУС",en:"ENG"}[lang];
+
+  /* Value Points */
+  document.getElementById("points").innerHTML = t.points.map(p =>
+    `<div class="point"><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div><p class="fx"><span>${esc(t.fx)}</span> ${esc(p[2])}</p></div>`
+  ).join("");
+
+  /* Industry Filter Pills */
+  const totalCount = GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+  const pills = [
+    `<button class="filter-pill ${activeFilter==="all"?"active":""}" type="button" data-filter="all">${esc(t.filter_all)} <span class="cnt">${totalCount}</span></button>`,
+    ...GROUPS.map(g =>
+      `<button class="filter-pill ${activeFilter===g.id?"active":""}" type="button" data-filter="${g.id}">${esc(t.groups[g.id][0])} <span class="cnt">${g.items.length}</span></button>`
+    )
+  ];
+  document.getElementById("filterBar").innerHTML = pills.join("");
+
+  /* Industry Groups & Cards */
+  document.getElementById("groups").innerHTML = GROUPS.map(g => {
+    const gt = t.groups[g.id];
+    const isHidden = activeFilter !== "all" && activeFilter !== g.id;
+    const cards = g.items.map((it, i) => {
+      const info = t.items[it.id];
+      const tagCls = it.type==="book" ? "tag book" : it.type==="qr" ? "tag qr" : "tag";
+      const tagTxt = it.type==="book" ? t.b_book : it.type==="qr" ? t.b_qr : t.b_web;
+      const liveLabel = it.type==="book" ? t.open_book : t.open_web;
+      const liveBtn = it.url ? `<a class="btn outline" href="${it.url}" target="_blank" rel="noopener">${esc(liveLabel)} ↗</a>` : "";
+      return `
+        <article class="card">
+          <div class="card-media" data-open-g="${g.id}" data-open-i="${i}" role="button" tabindex="0" aria-label="${esc(info.title)}">
+            <img src="${src(it.imgs[0])}" alt="${esc(info.title)}" loading="lazy">
+            <span class="shot-badge">▣ ${it.imgs.length} ${esc(t.shots_word)}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="${tagCls}">${esc(tagTxt)}</span>
+              <h3>${esc(info.title)}</h3>
+              <p class="card-desc">${esc(info.desc)}</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn soft" type="button" data-open-g="${g.id}" data-open-i="${i}">${esc(t.preview_btn)}</button>
+              ${liveBtn}
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <div class="group ${isHidden?"hidden":""}" data-group="${g.id}">
+        <div class="g-banner">
+          <h2>${esc(gt[0])}</h2>
+          <div><h4>${esc(t.g_build)}</h4><p>${esc(gt[1])}</p></div>
+          <div><h4>${esc(t.g_fx)}</h4><p>${esc(gt[2])}</p></div>
+        </div>
+        <div class="cards">${cards}</div>
+      </div>`;
+  }).join("");
+
+  /* Pricing Plans */
+  document.getElementById("plans").innerHTML = t.plans.map(p => `
+    <div class="plan${p.best?" best":""}">
+      ${p.best ? `<span class="plan-badge">${esc(t.best_tag)}</span>` : ""}
+      <div>
+        <h3>${esc(p.n)}</h3>
+        <div class="p">${p.p}<small>AMD</small></div>
+        <ul>${p.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <button class="btn ${p.best?"gold":"outline"}" type="button" data-plan="${esc(p.n)}" style="width:100%">${esc(t.choose_plan)}</button>
+    </div>`
+  ).join("");
+
+  /* Contact Buttons */
+  const c = CONTACT, cb = [];
+  cb.push(`<button class="btn gold" type="button" id="openOrderContact">${esc(t.c_order)}</button>`);
+  if (c.telegram) cb.push(`<a class="btn solid" href="${esc(c.telegram)}" target="_blank" rel="noopener">${t.c_tg}</a>`);
+  if (c.email)    cb.push(`<a class="btn outline" href="mailto:${esc(c.email)}">${esc(t.c_mail)}</a>`);
+  if (c.linkedin) cb.push(`<a class="btn outline" href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  if (c.upwork)   cb.push(`<a class="btn outline" href="${esc(c.upwork)}" target="_blank" rel="noopener">Upwork</a>`);
+  if (c.github)   cb.push(`<a class="btn outline" href="${esc(c.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  document.getElementById("contactBtns").innerHTML = cb.join("");
+  document.getElementById("openOrderContact").onclick = () => openOrderWithPreset("", "");
+
+  /* FAQ Modal items */
+  document.getElementById("faqList").innerHTML = t.faqs.map(f =>
+    `<div class="faq-item"><h4>${esc(f[0])}</h4><p>${esc(f[1])}</p></div>`
+  ).join("");
+}
+
+/* Language Switcher */
+const langBtn = document.getElementById("langBtn"), langList = document.getElementById("langList");
+const setMenu = o => { langList.classList.toggle("open", o); langBtn.setAttribute("aria-expanded", o); };
+langBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!langList.classList.contains("open")); });
+langList.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.l; try { localStorage.setItem("lang", lang); } catch(e){} render(); setMenu(false);
+}));
+document.addEventListener("click", () => setMenu(false));
+
+/* Filter Pills Delegation */
+document.getElementById("filterBar").addEventListener("click", e => {
+  const pill = e.target.closest(".filter-pill");
+  if (!pill) return;
+  activeFilter = pill.dataset.filter;
+  render();
+});
+
+/* Open Project Modal Delegation */
+document.getElementById("groups").addEventListener("click", e => {
+  const trigger = e.target.closest("[data-open-g]");
+  if (!trigger) return;
+  openProjectModal(trigger.dataset.openG, +trigger.dataset.openI, 0);
+});
+document.getElementById("groups").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const trigger = e.target.closest(".card-media[data-open-g]");
+  if (!trigger) return;
+  e.preventDefault();
+  openProjectModal(trigger.dataset.openG, +trigger.dataset.openI, 0);
+});
+
+/* Pricing Plan Buttons Delegation */
+document.getElementById("plans").addEventListener("click", e => {
+  const btn = e.target.closest("[data-plan]");
+  if (!btn) return;
+  openOrderWithPreset("", btn.dataset.plan);
+});
+
+/* Project Modal Controls */
+document.getElementById("pmPrev").onclick = () => {
+  pmState.idx = (pmState.idx - 1 + pmState.imgs.length) % pmState.imgs.length;
+  updateProjStage();
+};
+document.getElementById("pmNext").onclick = () => {
+  pmState.idx = (pmState.idx + 1) % pmState.imgs.length;
+  updateProjStage();
+};
+document.getElementById("pmThumbs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (!b) return;
+  pmState.idx = +b.dataset.k;
+  updateProjStage();
+});
+
+/* Hero & FAQ Popup Triggers */
+document.getElementById("openOrderHero").onclick = () => openOrderWithPreset("", "");
+document.getElementById("openFaqHero").onclick = () => openModal("faqModal");
+document.getElementById("faqToOrder").onclick = () => openOrderWithPreset("", "");
+
+/* Order Form Submission (Telegram / Email) */
+function buildBriefText(){
+  const biz = document.getElementById("fBiz").selectedOptions[0]?.textContent || "";
+  const plan = document.getElementById("fPlan").value || "";
+  const note = document.getElementById("fNote").value.trim();
+  return `Website Request:\n• Business: ${biz}\n• Package: ${plan}${note ? `\n• Note: ${note}` : ""}`;
+}
+document.getElementById("sendTg").onclick = () => {
+  const msg = encodeURIComponent(buildBriefText());
+  window.open(`${CONTACT.telegram}?text=${msg}`, "_blank", "noopener");
+};
+document.getElementById("sendMail").onclick = () => {
+  const subj = encodeURIComponent("New Website Inquiry");
+  const body = encodeURIComponent(buildBriefText());
+  window.location.href = `mailto:${CONTACT.email}?subject=${subj}&body=${body}`;
+};
+
+/* Global Modal Close & Keyboard Navigation */
+document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+  backdrop.addEventListener("click", e => {
+    if (e.target === backdrop || e.target.closest("[data-close]")) closeAllModals();
+  });
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { setMenu(false); closeAllModals(); }
+  if (!document.getElementById("projModal").classList.contains("open")) return;
+  if (e.key === "ArrowLeft") document.getElementById("pmPrev").click();
+  if (e.key === "ArrowRight") document.getElementById("pmNext").click();
+});
+
+/* Portrait & Year */
+const portrait = document.getElementById("portrait");
+portrait.onerror = () => { portrait.onerror = null; portrait.src = "https://lusvard-a.github.io/Lusvard-Analyst/Professional%20Corporate%20Portrait.png"; };
+portrait.src = src(PORTRAIT);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+render();
+</script>
+</body>
+</html>
