@@ -14,22 +14,22 @@
   --paper:#FFFFFF;
   --surface:#EFECE4;
   --surface-warm:#F3EFE6;
-  --ink:#1E1C1A;
-  --ink-2:#36322E;
-  --muted:#666057;
-  --line:#E3DDD1;
+  --ink:#0D0C0B;
+  --ink-2:#24211E;
+  --muted:#5E584F;
+  --line:#DFD9CC;
   --gold:#B58B2A;
   --gold-soft:#F6EEDB;
   --gold-d:#8C6818;
   --gold-grad:linear-gradient(135deg,#9E7720 0%,#D8B55B 50%,#A88228 100%);
-  --shadow-sm:0 4px 16px rgba(30,28,26,.05);
-  --shadow-md:0 12px 32px rgba(30,28,26,.08);
-  --shadow-lg:0 24px 60px rgba(30,28,26,.18);
+  --shadow-sm:0 4px 16px rgba(13,12,11,.05);
+  --shadow-md:0 12px 32px rgba(13,12,11,.09);
+  --shadow-lg:0 24px 60px rgba(13,12,11,.22);
   --serif:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
   --sans:"Manrope","Noto Sans Armenian",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
   -webkit-text-size-adjust:100%;
@@ -38,78 +38,78 @@ body{
 body.modal-open{overflow:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;letter-spacing:.2px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;letter-spacing:.2px;color:var(--ink)}
 
-/* Header - Light, clean & solid */
+/* Header */
 header.top{
   position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
-  padding-top:env(safe-area-inset-top,0);border-bottom:1px solid var(--line)
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  padding-top:env(safe-area-inset-top,0);border-bottom:2px solid var(--ink)
 }
 .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
 .brand{font-family:var(--serif);font-size:1.55rem;font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.4px}
 .brand b{color:var(--gold-d)}
-.brand span{font-weight:600;margin-left:6px;color:var(--ink-2)}
-nav.menu{display:flex;gap:24px}
-nav.menu a{color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:600;transition:color .15s}
-nav.menu a:hover{color:var(--gold-d)}
+.brand span{font-weight:600;margin-left:6px;color:var(--ink)}
+nav.menu{display:flex;gap:22px}
+nav.menu a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
+nav.menu a:hover{color:var(--gold-d);border-bottom-color:var(--ink)}
 
 .lang{position:relative}
 .lang-btn{
-  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--surface-warm);
-  border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:40px;display:flex;align-items:center;gap:8px;
-  transition:border-color .15s,background .15s
+  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--paper);
+  border:1.5px solid var(--ink);border-radius:10px;padding:0 12px;min-height:40px;display:flex;align-items:center;gap:8px;
+  transition:background .15s,color .15s
 }
-.lang-btn:hover{border-color:var(--gold)}
+.lang-btn:hover{background:var(--ink);color:#fff}
 .lang-btn svg{width:12px;height:12px;transition:transform .15s}
 .lang-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .lang-list{
   position:absolute;right:0;top:calc(100% + 8px);min-width:170px;margin:0;padding:6px;list-style:none;
-  background:var(--paper);border:1px solid var(--line);border-radius:12px;display:none;box-shadow:var(--shadow-md)
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;display:none;box-shadow:var(--shadow-md)
 }
 .lang-list.open{display:block}
 .lang-list button{
   width:100%;text-align:left;font:inherit;font-size:.92rem;color:var(--ink);background:transparent;border:0;
-  border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer;display:flex;justify-content:space-between;align-items:center
+  border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600
 }
 .lang-list button:hover{background:var(--surface-warm)}
-.lang-list button[aria-selected="true"]{color:var(--gold-d);font-weight:700;background:var(--gold-soft)}
+.lang-list button[aria-selected="true"]{color:var(--ink);font-weight:700;background:var(--gold-soft)}
 .lang-list button[aria-selected="true"]::after{content:"✓"}
 
-/* Hero - Warm Solid Editorial Card (no black background) */
+/* Hero */
 .hero{padding:26px 0 8px}
 .hero-card{
   background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;position:relative;
   display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch;
-  border:1px solid var(--line);box-shadow:var(--shadow-sm)
+  border:1.5px solid var(--ink);box-shadow:var(--shadow-sm)
 }
 .hero-copy{padding:clamp(28px,5vw,60px);display:flex;flex-direction:column;justify-content:center}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  background:var(--gold-soft);color:var(--gold-d);border:1px solid #E6D4A7;
-  font-size:.78rem;font-weight:700;padding:5px 13px;border-radius:999px;margin-bottom:16px
+  background:var(--ink);color:#fff;
+  font-size:.76rem;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:16px;letter-spacing:.3px
 }
 .hero h1{font-size:clamp(2.15rem,5vw,3.9rem);color:var(--ink)}
 .hero p.lead{color:var(--muted);max-width:48ch;margin:16px 0 26px;font-size:1.02rem}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;
-  font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans);
-  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s
+  font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:var(--sans);
+  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s,color .15s
 }
 .btn:active{transform:scale(.97)}
-.btn.gold{background:var(--gold-grad);color:#1E180B;box-shadow:0 6px 18px rgba(181,139,42,.24)}
-.btn.gold:hover{box-shadow:0 8px 22px rgba(181,139,42,.34)}
-.btn.solid{background:var(--ink);color:#fff}
-.btn.solid:hover{background:#2F2C29}
-.btn.outline{border-color:var(--line);color:var(--ink);background:var(--paper)}
-.btn.outline:hover{border-color:var(--gold);background:var(--surface-warm)}
-.btn.soft{background:var(--gold-soft);color:var(--gold-d);border-color:#E6D4A7}
-.btn.soft:hover{background:#EFE2C2}
+.btn.gold{background:var(--gold-grad);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 14px rgba(13,12,11,.12)}
+.btn.gold:hover{box-shadow:0 8px 20px rgba(13,12,11,.18)}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:#262320}
+.btn.outline{border-color:var(--ink);color:var(--ink);background:var(--paper)}
+.btn.outline:hover{background:var(--ink);color:#fff}
+.btn.soft{background:var(--gold-soft);color:var(--ink);border-color:var(--ink)}
+.btn.soft:hover{background:var(--ink);color:#fff}
 
-.hero-photo{position:relative;min-height:320px;background:var(--surface-warm);border-left:1px solid var(--line)}
+.hero-photo{position:relative;min-height:320px;background:var(--surface-warm);border-left:1.5px solid var(--ink)}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 
 /* Sections */
@@ -117,49 +117,50 @@ section{padding:clamp(46px,6.5vw,82px) 0}
 .sec-head{max-width:64ch;margin-bottom:32px}
 .sec-head h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
 .sec-head p{color:var(--muted);margin:10px 0 0;font-size:1rem}
-.rule{width:54px;height:3px;background:var(--gold-grad);border-radius:3px;margin-bottom:14px}
+.rule{width:56px;height:4px;background:var(--ink);border-radius:3px;margin-bottom:14px;position:relative}
+.rule::after{content:"";position:absolute;left:0;top:0;width:22px;height:4px;background:var(--gold);border-radius:3px}
 
 /* Value Points */
 .points{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .point{
-  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;
-  border-top:3px solid var(--gold);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between
+  background:var(--paper);border:1px solid var(--line);border-top:3.5px solid var(--ink);
+  border-radius:18px;padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between
 }
 .point h3{font-size:1.35rem;margin-bottom:8px}
 .point p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
-.point .fx{margin:0;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:500;font-size:.88rem}
+.point .fx{margin:0;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600;font-size:.88rem}
 .point .fx span{color:var(--gold-d);font-weight:700}
 
-/* Industry Filter Bar for Easy Brand Discovery */
+/* Industry Filter Bar */
 .filter-bar{
   display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 0 18px;margin-bottom:12px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch
 }
 .filter-bar::-webkit-scrollbar{display:none}
 .filter-pill{
-  flex:0 0 auto;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
-  background:var(--paper);color:var(--ink-2);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+  flex:0 0 auto;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);
+  background:var(--paper);color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
   transition:all .15s;display:inline-flex;align-items:center;gap:7px
 }
-.filter-pill:hover{border-color:var(--gold);background:var(--surface-warm)}
+.filter-pill:hover{background:var(--gold-soft)}
 .filter-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .filter-pill .cnt{
-  font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--surface);color:var(--ink-2)
+  font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line)
 }
-.filter-pill.active .cnt{background:rgba(255,255,255,.18);color:#fff}
+.filter-pill.active .cnt{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 
-/* Industry Groups & Interactive Project Cards */
+/* Industry Groups & Cards */
 .group{padding:clamp(26px,4vw,44px) 0;border-top:1px solid var(--line)}
 .group:first-of-type{border-top:0;padding-top:8px}
 .group.hidden{display:none}
 
 .g-banner{
-  background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,32px);
-  margin-bottom:22px;box-shadow:var(--shadow-sm);
+  background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:20px;
+  padding:clamp(20px,3.5vw,32px);margin-bottom:22px;box-shadow:var(--shadow-sm);
   display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start
 }
 .g-banner h2{font-size:clamp(1.75rem,3.2vw,2.45rem)}
-.g-banner h4{margin:0 0 5px;font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;color:var(--gold-d);font-family:var(--sans);font-weight:700}
+.g-banner h4{margin:0 0 5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.7px;color:var(--ink);font-family:var(--sans);font-weight:700}
 .g-banner p{margin:0;font-size:.94rem;color:var(--ink-2)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
@@ -168,42 +169,42 @@ section{padding:clamp(46px,6.5vw,82px) 0}
   display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
   transition:transform .2s,box-shadow .2s,border-color .2s
 }
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#D4C5A3}
-.card-media{position:relative;background:var(--surface);aspect-ratio:16/10;overflow:hidden;cursor:pointer}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--ink)}
+.card-media{position:relative;background:var(--surface);aspect-ratio:16/10;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
 .card-media img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s ease}
 .card:hover .card-media img{transform:scale(1.03)}
 .shot-badge{
-  position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);
-  border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:700;
+  position:absolute;right:10px;bottom:10px;background:var(--paper);color:var(--ink);
+  border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:700;
   display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.08)
 }
 .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
 .tag{
   display:inline-block;font-size:.73rem;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:8px;
-  background:var(--surface-warm);color:var(--ink);border:1px solid var(--line)
+  background:var(--ink);color:#fff
 }
-.tag.book{background:var(--gold-soft);color:var(--gold-d);border-color:#E6D4A7}
-.tag.qr{background:#EEF4F0;color:#23573A;border-color:#C7DDD0}
+.tag.book{background:var(--gold-soft);color:var(--ink);border:1px solid var(--ink)}
+.tag.qr{background:#EEF4F0;color:#163B27;border:1px solid #163B27}
 .card h3{font-size:1.38rem;margin-bottom:6px}
 .card-desc{margin:0;font-size:.88rem;color:var(--muted);line-height:1.5;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
 .card-actions .btn{min-height:40px;padding:0 15px;font-size:.84rem;flex:1 1 auto}
 
-/* Pricing - Clean Solid Cards (Best Plan highlighted with Warm Gold Border & Soft Tint) */
-.prices{background:var(--paper);border-block:1px solid var(--line)}
+/* Pricing */
+.prices{background:var(--paper);border-block:1.5px solid var(--ink)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:920px}
 .plan{
-  border:1px solid var(--line);border-radius:18px;padding:24px 20px;background:var(--bg);
+  border:1.5px solid var(--ink);border-radius:18px;padding:24px 20px;background:var(--bg);
   display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative
 }
 .plan.best{
-  background:var(--paper);border:2px solid var(--gold);
-  box-shadow:0 14px 34px rgba(181,139,42,.13)
+  background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:0 14px 32px rgba(13,12,11,.12)
 }
 .plan-badge{
-  position:absolute;top:-12px;right:18px;background:var(--gold-grad);color:#1E180B;
-  font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px
+  position:absolute;top:-13px;right:18px;background:var(--ink);color:var(--gold-soft);
+  border:1px solid var(--ink);font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px
 }
 .plan h3{font-size:1.3rem}
 .plan .p{font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.2rem);font-weight:700;line-height:1;color:var(--ink);margin:6px 0}
@@ -211,31 +212,66 @@ section{padding:clamp(46px,6.5vw,82px) 0}
 .plan .p small{font-family:var(--sans);font-size:.72rem;font-weight:700;margin-left:4px;color:var(--muted)}
 .plan ul{list-style:none;margin:0;padding:0;font-size:.88rem;display:grid;gap:8px;color:var(--ink-2)}
 .plan li{padding-left:18px;position:relative}
-.plan li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
 .note{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
 
-/* Contact & Footer - Warm Solid Paper Card instead of Black */
-.contact-box{
-  background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(28px,5vw,52px);
-  border:1px solid var(--line);box-shadow:var(--shadow-sm);
-  display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between
+/* How It Works Section (after Prices) */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.step-card{
+  background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:22px;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px
 }
-.contact-box h2{font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--ink);max-width:20ch}
-.contact-box p{color:var(--muted);margin:10px 0 0;max-width:44ch}
+.step-num{
+  width:34px;height:34px;border-radius:999px;background:var(--ink);color:#fff;
+  font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center
+}
+.step-card h3{font-size:1.35rem}
+.step-card p{margin:0;color:var(--muted);font-size:.92rem}
+
+.faq-strip{
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:20px;padding:24px;
+  box-shadow:var(--shadow-sm)
+}
+.faq-strip-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)
+}
+.faq-strip-head h3{font-size:1.5rem}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.faq-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.faq-box h4{margin:0 0 5px;font-size:.95rem;color:var(--ink);font-weight:700}
+.faq-box p{margin:0;font-size:.88rem;color:var(--muted)}
+
+/* Contact Section - Connect Methods on the Right Side */
+.contact-box{
+  background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(28px,4.5vw,48px);
+  border:1.5px solid var(--ink);box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center
+}
+.contact-copy h2{font-size:clamp(1.85rem,3.6vw,2.75rem);color:var(--ink);max-width:18ch}
+.contact-copy p{color:var(--muted);margin:12px 0 0;max-width:44ch;font-size:.98rem}
+.connect-panel{
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:260px
+}
+.connect-links{
+  display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;width:100%
+}
+.connect-links .btn.full-span{grid-column:1 / -1}
+
 footer{
-  background:var(--surface-warm);color:var(--muted);border-top:1px solid var(--line);
-  text-align:center;font-size:.84rem;
+  background:var(--surface-warm);color:var(--ink);border-top:2px solid var(--ink);
+  text-align:center;font-size:.84rem;font-weight:600;
   padding:22px 20px calc(22px + env(safe-area-inset-bottom,0))
 }
 
 /* ================= POPUPS / MODALS ================= */
 .modal-backdrop{
-  position:fixed;inset:0;z-index:100;background:rgba(30,28,26,.62);backdrop-filter:blur(4px);
+  position:fixed;inset:0;z-index:100;background:rgba(13,12,11,.68);backdrop-filter:blur(4px);
   display:none;align-items:center;justify-content:center;padding:16px
 }
 .modal-backdrop.open{display:flex}
 .modal-card{
-  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:22px;
   width:min(940px,100%);max-height:90vh;overflow:hidden;display:flex;flex-direction:column;
   box-shadow:var(--shadow-lg);animation:popIn .18s ease-out
 }
@@ -244,73 +280,72 @@ footer{
 
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:16px 22px;border-bottom:1px solid var(--line);background:var(--paper)
+  padding:16px 22px;border-bottom:1.5px solid var(--ink);background:var(--paper)
 }
 .modal-head h3{font-size:1.45rem}
 .modal-close{
-  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-warm);
-  color:var(--ink);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;flex:0 0 auto
+  width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);
+  color:var(--ink);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;font-weight:700
 }
-.modal-close:hover{border-color:var(--gold);background:var(--gold-soft)}
+.modal-close:hover{background:var(--ink);color:#fff}
 
 .modal-body{overflow-y:auto;padding:20px 22px 24px;-webkit-overflow-scrolling:touch}
 
 /* Project Preview Modal Layout */
 .proj-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}
 .stage{
-  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;
   overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center
 }
 .stage img{width:100%;height:100%;object-fit:contain;background:#EAE5DA}
 .stage-nav{
   position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
-  border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);
-  font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm)
+  border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
+  font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm);font-weight:700
 }
+.stage-nav:hover{background:var(--ink);color:#fff}
 .stage-nav.pv{left:10px}
 .stage-nav.nx{right:10px}
 .stage-count{
-  position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.94);
-  padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid var(--line)
+  position:absolute;bottom:10px;right:10px;background:var(--ink);color:#fff;
+  padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700
 }
-.thumb-row{
-  display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin
-}
+.thumb-row{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin}
 .thumb-row button{
   flex:0 0 74px;aspect-ratio:16/10;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;
-  border:2px solid transparent;background:var(--surface);opacity:.68;transition:opacity .15s,border-color .15s
+  border:2px solid var(--line);background:var(--surface);opacity:.68;transition:opacity .15s,border-color .15s
 }
-.thumb-row button.active{border-color:var(--gold);opacity:1}
+.thumb-row button.active{border-color:var(--ink);opacity:1}
 .thumb-row img{width:100%;height:100%;object-fit:cover;object-position:top}
 
 .proj-info{display:flex;flex-direction:column;gap:14px}
 .proj-info p{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.6}
 .proj-highlights{
   list-style:none;margin:0;padding:14px;background:var(--surface-warm);border-radius:12px;
-  border:1px solid var(--line);display:grid;gap:8px;font-size:.86rem
+  border:1px solid var(--line);border-left:3.5px solid var(--ink);display:grid;gap:8px;font-size:.86rem
 }
 .proj-highlights li{padding-left:16px;position:relative}
-.proj-highlights li::before{content:"✓";position:absolute;left:0;color:var(--gold-d);font-weight:700}
+.proj-highlights li::before{content:"✓";position:absolute;left:0;color:var(--ink);font-weight:700}
 
 /* Form & FAQ inside Popups */
 .form-grid{display:grid;gap:12px}
-.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px;color:var(--ink-2)}
+.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
 .field select,.field input,.field textarea{
   width:100%;font:inherit;font-size:.94rem;padding:11px 13px;border-radius:12px;
-  border:1px solid var(--line);background:var(--bg);color:var(--ink)
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink)
 }
-.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:var(--paper)}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:var(--paper)}
 .faq-list{display:grid;gap:12px}
-.faq-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.faq-item{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:14px;padding:15px 16px}
 .faq-item h4{margin:0 0 5px;font-size:.96rem;color:var(--ink)}
 .faq-item p{margin:0;font-size:.88rem;color:var(--muted)}
 
 @media (max-width:900px){
   .hero-card{grid-template-columns:1fr}
-  .hero-photo{min-height:320px;order:-1;border-left:0;border-bottom:1px solid var(--line)}
-  .points{grid-template-columns:1fr 1fr}
-  .g-banner{grid-template-columns:1fr;gap:14px}
-  .proj-grid{grid-template-columns:1fr}
+  .hero-photo{min-height:320px;order:-1;border-left:0;border-bottom:1.5px solid var(--ink)}
+  .points,.steps-grid{grid-template-columns:1fr 1fr}
+  .g-banner,.proj-grid,.contact-box{grid-template-columns:1fr}
+  .connect-panel{align-items:stretch;min-width:0}
   html{scroll-padding-top:116px}
   .top .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px}
   .brand{order:1}
@@ -319,14 +354,13 @@ footer{
   nav.menu::-webkit-scrollbar{display:none}
   nav.menu a{
     flex:1 0 auto;text-align:center;font-size:.86rem;font-weight:700;padding:0 14px;min-height:38px;
-    display:flex;align-items:center;justify-content:center;background:var(--surface-warm);
-    border:1px solid var(--line);border-radius:999px;white-space:nowrap
+    display:flex;align-items:center;justify-content:center;background:var(--paper);
+    border:1.5px solid var(--ink);border-radius:999px;white-space:nowrap
   }
 }
 @media (max-width:640px){
   .wrap{width:min(1140px,100% - 26px)}
-  .points{grid-template-columns:1fr}
-  .plans{grid-template-columns:1fr}
+  .points,.plans,.steps-grid,.faq-grid{grid-template-columns:1fr}
   .brand{font-size:1.25rem}
   .brand span{display:none}
   .modal-backdrop{padding:10px;align-items:flex-end}
@@ -345,6 +379,7 @@ footer{
       <a href="#about" data-t="nav_about"></a>
       <a href="#work" data-t="nav_work"></a>
       <a href="#prices" data-t="nav_prices"></a>
+      <a href="#how" data-t="nav_how"></a>
       <a href="#contact" data-t="nav_contact"></a>
     </nav>
     <div class="lang">
@@ -372,7 +407,7 @@ footer{
         <div class="btns">
           <a class="btn gold" href="#work" data-t="cta_work"></a>
           <button class="btn solid" type="button" id="openOrderHero" data-t="cta_order"></button>
-          <button class="btn outline" type="button" id="openFaqHero" data-t="cta_how"></button>
+          <a class="btn outline" href="#how" data-t="cta_how"></a>
         </div>
       </div>
       <div class="hero-photo"><img id="portrait" alt="Lusvard Arakelyan"></div>
@@ -415,14 +450,35 @@ footer{
   </div>
 </section>
 
-<section id="contact">
+<!-- How It Works Section (after Prices) -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2 data-t="how_h"></h2>
+      <p data-t="how_p"></p>
+    </div>
+    <div class="steps-grid" id="stepsGrid"></div>
+    <div class="faq-strip">
+      <div class="faq-strip-head">
+        <h3 data-t="faq_sub_h"></h3>
+        <button class="btn outline" type="button" id="openFaqPopup" data-t="open_faq_btn"></button>
+      </div>
+      <div class="faq-grid" id="faqStripGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section with Connect Methods on the Right Side -->
+<section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="contact-box">
-      <div>
+      <div class="contact-copy">
+        <div class="rule"></div>
         <h2 data-t="contact_h"></h2>
         <p data-t="contact_p"></p>
       </div>
-      <div class="btns" id="contactBtns"></div>
+      <div class="connect-panel" id="connectPanel"></div>
     </div>
   </div>
 </section>
@@ -553,9 +609,9 @@ const GROUPS = [
 
 const T = {
 hy:{
- nav_about:"Ինչ եմ անում", nav_work:"Աշխատանքներ", nav_prices:"Գներ", nav_contact:"Կապ",
+ nav_about:"Ինչ եմ անում", nav_work:"Աշխատանքներ", nav_prices:"Գներ", nav_how:"Ինչպես է աշխատում", nav_contact:"Կապ",
  hero_badge:"ՀԱՅ · РУС · ENG · Փոքր բիզնեսի համար",
- hero_h:"Կայքեր, որոնք հաճախորդներին դարձնում են ամրագրումներ",
+ hero_h:"Կայքեր, որոնք այցելուներին դարձնում են հաճախորդներ",
  hero_p:"Ես պատրաստում եմ արագ, գեղեցիկ և հեռախոսով հարմար մեկ էջանի կայքեր փոքր բիզնեսների համար՝ ամրագրմամբ, popup պատուհաններով և QR մենյուով։",
  cta_work:"Տեսնել աշխատանքները", cta_order:"Պատվիրել կայք", cta_how:"Ինչպես է աշխատում",
  about_h:"Ինչ եմ անում և ինչ է փոխվում ձեր բիզնեսում",
@@ -602,8 +658,18 @@ hy:{
   {n:"Popup + QR",p:"150,000",f:["Ամեն ինչ «Հիմնականից»","Popup պատուհաններ","QR կոդ"],best:true}
  ],
  price_note:"Գները նշված են հայկական դրամով (AMD)։",
- contact_h:"Սկսենք ձեր կայքից", contact_p:"Գրեք ինձ կամ ուղարկեք արագ հայտ՝ կքննարկենք ձեր բիզնեսը և կընտրենք լավագույն տարբերակը։",
- c_order:"Արագ հայտ", c_tg:"Telegram", c_mail:"Էլ. փոստ",
+ how_h:"Ինչպես է աշխատում",
+ how_p:"Պարզ, արագ և հասկանալի գործընթաց՝ առաջին զրույցից մինչև պատրաստի կայք։",
+ steps:[
+  ["01","Ընտրում ենք ձեր ձևաչափը","Քննարկում ենք ձեր բիզնեսը, ծառայությունները և որոշում՝ պետք է ամրագրում, մեկ էջանի կայք, թե Popup և QR մենյու։"],
+  ["02","Պատրաստում եմ կայքը","Հավաքում եմ բաժինները, լուսանկարները, գները և լեզվային տարբերակները՝ հարմարեցված հեռախոսի էկրանին։"],
+  ["03","Գործարկում և հղումներ","Կայքը դառնում է պատրաստ օգտագործման՝ Instagram-ի, քարտեզների, գովազդի և սեղանների QR կոդերի համար։"]
+ ],
+ faq_sub_h:"Հաճախ տրվող հարցեր",
+ open_faq_btn:"Բացել ՀՏՀ պատուհանը",
+ contact_h:"Սկսենք ձեր կայքից",
+ contact_p:"Գրեք ինձ կամ ուղարկեք արագ հայտ՝ կքննարկենք ձեր բիզնեսը և կընտրենք լավագույն տարբերակը։",
+ c_order:"Արագ հայտ", c_tg:"Telegram", c_mail:"Էլ. փոստ", c_li:"LinkedIn", c_uw:"Upwork", c_gh:"GitHub",
  foot:"Բոլոր իրավունքները պաշտպանված են",
  om_title:"Պատվիրել կայք", om_sub:"Ընտրեք ձեր բիզնեսի տեսակը և փաթեթը՝ պատրաստի հաղորդագրությունը կբացվի Telegram-ում կամ էլ. փոստում։",
  om_biz_l:"Բիզնեսի տեսակը", om_plan_l:"Նախընտրելի փաթեթը", om_note_l:"Կարճ նշում (ըստ ցանկության)",
@@ -618,7 +684,7 @@ hy:{
  ]
 },
 ru:{
- nav_about:"Что я делаю", nav_work:"Работы", nav_prices:"Цены", nav_contact:"Контакты",
+ nav_about:"Что я делаю", nav_work:"Работы", nav_prices:"Цены", nav_how:"Как это работает", nav_contact:"Контакты",
  hero_badge:"ՀԱՅ · РУС · ENG · Для малого бизнеса",
  hero_h:"Сайты, которые превращают посетителей в записи",
  hero_p:"Делаю быстрые, красивые и удобные на телефоне одностраничные сайты для малого бизнеса — с онлайн-записью, всплывающими окнами и QR-меню.",
@@ -667,8 +733,18 @@ ru:{
   {n:"Popup + QR",p:"150,000",f:["Всё из «Базового»","Всплывающие окна","QR-код"],best:true}
  ],
  price_note:"Цены указаны в армянских драмах (AMD).",
- contact_h:"Начнём с вашего сайта", contact_p:"Напишите мне или оставьте быструю заявку — обсудим ваш бизнес и выберем лучший вариант.",
- c_order:"Быстрая заявка", c_tg:"Telegram", c_mail:"Email",
+ how_h:"Как это работает",
+ how_p:"Простой и понятный процесс от первого обсуждения до готового сайта.",
+ steps:[
+  ["01","Выбираем формат","Обсуждаем ваш бизнес, услуги и решаем, нужен ли блок записи, одностраничный сайт или Popup + QR-меню."],
+  ["02","Собираю ваш сайт","Структурирую разделы, фото, цены и языки так, чтобы сайт был удобен и быстр на смартфоне."],
+  ["03","Запуск и ссылки","Сайт готов к работе для Instagram, карт, рекламы и QR-кодов на столиках."]
+ ],
+ faq_sub_h:"Частые вопросы",
+ open_faq_btn:"Открыть окно FAQ",
+ contact_h:"Начнём с вашего сайта",
+ contact_p:"Напишите мне или оставьте быструю заявку — обсудим ваш бизнес и выберем лучший вариант.",
+ c_order:"Быстрая заявка", c_tg:"Telegram", c_mail:"Email", c_li:"LinkedIn", c_uw:"Upwork", c_gh:"GitHub",
  foot:"Все права защищены",
  om_title:"Заказать сайт", om_sub:"Выберите сферу бизнеса и тариф — готовое сообщение откроется в Telegram или почте.",
  om_biz_l:"Тип бизнеса", om_plan_l:"Подходящий тариф", om_note_l:"Короткий комментарий (необязательно)",
@@ -683,7 +759,7 @@ ru:{
  ]
 },
 en:{
- nav_about:"What I do", nav_work:"Work", nav_prices:"Prices", nav_contact:"Contact",
+ nav_about:"What I do", nav_work:"Work", nav_prices:"Prices", nav_how:"How it works", nav_contact:"Contact",
  hero_badge:"ՀԱՅ · РУС · ENG · Built for small business",
  hero_h:"Websites that turn visitors into bookings",
  hero_p:"I build fast, beautiful, phone-friendly one-page websites for small businesses — complete with online booking, preview popups, and QR menus.",
@@ -732,8 +808,18 @@ en:{
   {n:"Popup + QR",p:"150,000",f:["Everything in Basic","Popup windows","QR code"],best:true}
  ],
  price_note:"Prices are in Armenian dram (AMD).",
- contact_h:"Let’s start with your website", contact_p:"Message me or send a quick brief — we will talk through your business and choose the right option.",
- c_order:"Quick brief", c_tg:"Telegram", c_mail:"Email",
+ how_h:"How it works",
+ how_p:"A simple, clear workflow from first chat to a ready-to-use website.",
+ steps:[
+  ["01","Pick your setup","We review your business, services, and decide whether you need booking, a one-page site, or Popup + QR menu."],
+  ["02","Build & polish","I organize your sections, photos, pricing, and languages with a fast, mobile-first layout."],
+  ["03","Launch & share","Your site is ready for Instagram bios, Google Maps, ads, and table QR codes."]
+ ],
+ faq_sub_h:"Common questions",
+ open_faq_btn:"Open FAQ popup",
+ contact_h:"Let’s start with your website",
+ contact_p:"Message me or send a quick brief — we will talk through your business and choose the right option.",
+ c_order:"Quick brief", c_tg:"Telegram", c_mail:"Email", c_li:"LinkedIn", c_uw:"Upwork", c_gh:"GitHub",
  foot:"All rights reserved",
  om_title:"Request a website", om_sub:"Pick your business type and preferred package — your message will open ready to send in Telegram or Email.",
  om_biz_l:"Business type", om_plan_l:"Preferred package", om_note_l:"Short note (optional)",
@@ -754,7 +840,6 @@ let lang = "hy";
 let activeFilter = "all";
 try { const s = localStorage.getItem("lang"); if (T[s]) lang = s; } catch(e){}
 
-/* Modal helpers */
 function openModal(id){
   document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
   const el = document.getElementById(id);
@@ -765,7 +850,6 @@ function closeAllModals(){
   document.body.classList.remove("modal-open");
 }
 
-/* Project Preview Modal state */
 let pmState = { imgs:[], idx:0, title:"" };
 function updateProjStage(){
   const pmImg = document.getElementById("pmImg");
@@ -898,15 +982,35 @@ function render(){
     </div>`
   ).join("");
 
-  /* Contact Buttons */
-  const c = CONTACT, cb = [];
-  cb.push(`<button class="btn gold" type="button" id="openOrderContact">${esc(t.c_order)}</button>`);
-  if (c.telegram) cb.push(`<a class="btn solid" href="${esc(c.telegram)}" target="_blank" rel="noopener">${t.c_tg}</a>`);
-  if (c.email)    cb.push(`<a class="btn outline" href="mailto:${esc(c.email)}">${esc(t.c_mail)}</a>`);
-  if (c.linkedin) cb.push(`<a class="btn outline" href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
-  if (c.upwork)   cb.push(`<a class="btn outline" href="${esc(c.upwork)}" target="_blank" rel="noopener">Upwork</a>`);
-  if (c.github)   cb.push(`<a class="btn outline" href="${esc(c.github)}" target="_blank" rel="noopener">GitHub</a>`);
-  document.getElementById("contactBtns").innerHTML = cb.join("");
+  /* How It Works Steps & FAQ Strip */
+  document.getElementById("stepsGrid").innerHTML = t.steps.map(s => `
+    <div class="step-card">
+      <span class="step-num">${esc(s[0])}</span>
+      <h3>${esc(s[1])}</h3>
+      <p>${esc(s[2])}</p>
+    </div>`
+  ).join("");
+
+  document.getElementById("faqStripGrid").innerHTML = t.faqs.map(f => `
+    <div class="faq-box">
+      <h4>${esc(f[0])}</h4>
+      <p>${esc(f[1])}</p>
+    </div>`
+  ).join("");
+
+  /* Contact / Connect Methods on the Right Side */
+  const c = CONTACT;
+  const links = [];
+  if (c.telegram) links.push(`<a class="btn solid" href="${esc(c.telegram)}" target="_blank" rel="noopener">${t.c_tg}</a>`);
+  if (c.email)    links.push(`<a class="btn outline" href="mailto:${esc(c.email)}">${esc(t.c_mail)}</a>`);
+  if (c.linkedin) links.push(`<a class="btn outline" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${t.c_li}</a>`);
+  if (c.upwork)   links.push(`<a class="btn outline" href="${esc(c.upwork)}" target="_blank" rel="noopener">${t.c_uw}</a>`);
+  if (c.github)   links.push(`<a class="btn outline full-span" href="${esc(c.github)}" target="_blank" rel="noopener">${t.c_gh}</a>`);
+
+  document.getElementById("connectPanel").innerHTML = `
+    <button class="btn gold" type="button" id="openOrderContact" style="width:100%">${esc(t.c_order)}</button>
+    <div class="connect-links">${links.join("")}</div>
+  `;
   document.getElementById("openOrderContact").onclick = () => openOrderWithPreset("", "");
 
   /* FAQ Modal items */
@@ -971,7 +1075,7 @@ document.getElementById("pmThumbs").addEventListener("click", e => {
 
 /* Hero & FAQ Popup Triggers */
 document.getElementById("openOrderHero").onclick = () => openOrderWithPreset("", "");
-document.getElementById("openFaqHero").onclick = () => openModal("faqModal");
+document.getElementById("openFaqPopup").onclick = () => openModal("faqModal");
 document.getElementById("faqToOrder").onclick = () => openOrderWithPreset("", "");
 
 /* Order Form Submission (Telegram / Email) */
