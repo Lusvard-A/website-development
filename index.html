@@ -154,6 +154,18 @@ section{padding:clamp(46px,6.5vw,82px) 0}
 .group:first-of-type{border-top:0;padding-top:8px}
 .group.hidden{display:none}
 
+.g-head-compact{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:18px;padding-bottom:10px;border-bottom:1.5px solid var(--line)
+}
+.g-head-compact h2{font-size:clamp(1.5rem,2.8vw,2.1rem)}
+.g-more-btn{
+  font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--paper);
+  border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;
+  transition:background .15s,color .15s;white-space:nowrap
+}
+.g-more-btn:hover{background:var(--ink);color:#fff}
+
 .g-banner{
   background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:20px;
   padding:clamp(20px,3.5vw,32px);margin-bottom:22px;box-shadow:var(--shadow-sm);
@@ -611,7 +623,7 @@ const T = {
 hy:{
  nav_about:"Ինչ եմ անում", nav_work:"Աշխատանքներ", nav_prices:"Գներ", nav_how:"Ինչպես է աշխատում", nav_contact:"Կապ",
  hero_badge:"ՀԱՅ · РУС · ENG · Փոքր բիզնեսի համար",
- hero_h:"Կայքեր, որոնք այցելուներին դարձնում են հաճախորդներ",
+ hero_h:"Կայքեր, որոնք հաճախորդներին դարձնում են ամրագրումներ",
  hero_p:"Ես պատրաստում եմ արագ, գեղեցիկ և հեռախոսով հարմար մեկ էջանի կայքեր փոքր բիզնեսների համար՝ ամրագրմամբ, popup պատուհաններով և QR մենյուով։",
  cta_work:"Տեսնել աշխատանքները", cta_order:"Պատվիրել կայք", cta_how:"Ինչպես է աշխատում",
  about_h:"Ինչ եմ անում և ինչ է փոխվում ձեր բիզնեսում",
@@ -626,7 +638,7 @@ hy:{
  work_h:"Կայքեր ըստ բիզնեսի տեսակի",
  work_p:"Ընտրեք ձեր ոլորտը, սեղմեք նախագծի վրա՝ դիտելու էկրանի պատկերները, նկարագրությունը և կենդանի տարբերակը։",
  filter_all:"Բոլորը",
- g_build:"Ինչ եմ պատրաստում", g_fx:"Ինչ է փոխվում",
+ g_build:"Ինչ եմ պատրաստում", g_fx:"Ինչ է փոխվում", g_details:"Մանրամասն →",
  b_web:"Կայք", b_book:"Ամրագրում", b_qr:"QR մենյու",
  preview_btn:"Դիտել նախագիծը", open_web:"Բացել կայքը", open_book:"Բացել ամրագրումը", order_similar:"Ուզում եմ նման կայք",
  shots_word:"նկար",
@@ -701,7 +713,7 @@ ru:{
  work_h:"Сайты по типам бизнеса",
  work_p:"Выберите свою сферу и нажмите на проект, чтобы открыть скриншоты, краткое описание и живую версию.",
  filter_all:"Все проекты",
- g_build:"Что я делаю", g_fx:"Что меняется",
+ g_build:"Что я делаю", g_fx:"Что меняется", g_details:"Подробнее →",
  b_web:"Сайт", b_book:"Запись", b_qr:"QR-меню",
  preview_btn:"Смотреть проект", open_web:"Открыть сайт", open_book:"Открыть запись", order_similar:"Хочу такой же сайт",
  shots_word:"фото",
@@ -776,7 +788,7 @@ en:{
  work_h:"Websites by type of business",
  work_p:"Filter by your industry and click any project to inspect screenshots, a short description, and the live version.",
  filter_all:"All industries",
- g_build:"What I build", g_fx:"What it changes",
+ g_build:"What I build", g_fx:"What it changes", g_details:"Details →",
  b_web:"Website", b_book:"Booking", b_qr:"QR menu",
  preview_btn:"View project", open_web:"Open website", open_book:"Open booking", order_similar:"Request similar site",
  shots_word:"shots",
@@ -958,13 +970,20 @@ function render(){
         </article>`;
     }).join("");
 
+    const headerHtml = activeFilter === "all"
+      ? `<div class="g-head-compact">
+           <h2>${esc(gt[0])}</h2>
+           <button class="g-more-btn" type="button" data-select-filter="${g.id}">${esc(t.g_details)}</button>
+         </div>`
+      : `<div class="g-banner">
+           <h2>${esc(gt[0])}</h2>
+           <div><h4>${esc(t.g_build)}</h4><p>${esc(gt[1])}</p></div>
+           <div><h4>${esc(t.g_fx)}</h4><p>${esc(gt[2])}</p></div>
+         </div>`;
+
     return `
       <div class="group ${isHidden?"hidden":""}" data-group="${g.id}">
-        <div class="g-banner">
-          <h2>${esc(gt[0])}</h2>
-          <div><h4>${esc(t.g_build)}</h4><p>${esc(gt[1])}</p></div>
-          <div><h4>${esc(t.g_fx)}</h4><p>${esc(gt[2])}</p></div>
-        </div>
+        ${headerHtml}
         <div class="cards">${cards}</div>
       </div>`;
   }).join("");
@@ -1036,8 +1055,15 @@ document.getElementById("filterBar").addEventListener("click", e => {
   render();
 });
 
-/* Open Project Modal Delegation */
+/* Open Project Modal & Category Switch Delegation */
 document.getElementById("groups").addEventListener("click", e => {
+  const filterBtn = e.target.closest("[data-select-filter]");
+  if (filterBtn) {
+    activeFilter = filterBtn.dataset.selectFilter;
+    render();
+    document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
   const trigger = e.target.closest("[data-open-g]");
   if (!trigger) return;
   openProjectModal(trigger.dataset.openG, +trigger.dataset.openI, 0);
