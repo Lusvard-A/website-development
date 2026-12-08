@@ -150,32 +150,28 @@ section{padding:clamp(46px,6.5vw,82px) 0}
 .filter-pill.active .cnt{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 
 /* Industry Groups & Cards */
-.group{padding:clamp(26px,4vw,44px) 0;border-top:1px solid var(--line)}
-.group:first-of-type{border-top:0;padding-top:8px}
+.groups-all{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-top:6px
+}
+.group{padding:clamp(18px,3vw,32px) 0 8px}
 .group.hidden{display:none}
 
-.g-head-compact{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:18px;padding-bottom:10px;border-bottom:1.5px solid var(--line)
-}
-.g-head-compact h2{font-size:clamp(1.5rem,2.8vw,2.1rem)}
-.g-more-btn{
-  font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--paper);
-  border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;
-  transition:background .15s,color .15s;white-space:nowrap
-}
-.g-more-btn:hover{background:var(--ink);color:#fff}
-
 .g-banner{
-  background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:20px;
-  padding:clamp(20px,3.5vw,32px);margin-bottom:22px;box-shadow:var(--shadow-sm);
-  display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start
+  background:var(--paper);border:1.5px solid var(--ink);border-left:5px solid var(--ink);border-radius:20px;
+  padding:clamp(22px,3.8vw,34px);margin-bottom:24px;box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:24px;align-items:start
 }
-.g-banner h2{font-size:clamp(1.75rem,3.2vw,2.45rem)}
+.g-banner h2{font-size:clamp(1.9rem,3.5vw,2.65rem)}
 .g-banner h4{margin:0 0 5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.7px;color:var(--ink);font-family:var(--sans);font-weight:700}
 .g-banner p{margin:0;font-size:.94rem;color:var(--ink-2)}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card-cat-chip{
+  display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;
+  color:var(--gold-d);background:transparent;border:0;padding:0;margin:0 0 6px;cursor:pointer;
+  font-family:var(--sans);text-align:left
+}
+.card-cat-chip:hover{text-decoration:underline;color:var(--ink)}
 .card{
   background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
@@ -623,7 +619,7 @@ const T = {
 hy:{
  nav_about:"Ինչ եմ անում", nav_work:"Աշխատանքներ", nav_prices:"Գներ", nav_how:"Ինչպես է աշխատում", nav_contact:"Կապ",
  hero_badge:"ՀԱՅ · РУС · ENG · Փոքր բիզնեսի համար",
- hero_h:"Կայքեր, որոնք այցելուներին դարձնում են հաճախորդներ",
+ hero_h:"Կայքեր, որոնք հաճախորդներին դարձնում են ամրագրումներ",
  hero_p:"Ես պատրաստում եմ արագ, գեղեցիկ և հեռախոսով հարմար մեկ էջանի կայքեր փոքր բիզնեսների համար՝ ամրագրմամբ, popup պատուհաններով և QR մենյուով։",
  cta_work:"Տեսնել աշխատանքները", cta_order:"Պատվիրել կայք", cta_how:"Ինչպես է աշխատում",
  about_h:"Ինչ եմ անում և ինչ է փոխվում ձեր բիզնեսում",
@@ -941,52 +937,57 @@ function render(){
   document.getElementById("filterBar").innerHTML = pills.join("");
 
   /* Industry Groups & Cards */
-  document.getElementById("groups").innerHTML = GROUPS.map(g => {
+  const groupsEl = document.getElementById("groups");
+  const buildCard = (g, it, i, showSmallCat) => {
     const gt = t.groups[g.id];
-    const isHidden = activeFilter !== "all" && activeFilter !== g.id;
-    const cards = g.items.map((it, i) => {
-      const info = t.items[it.id];
-      const tagCls = it.type==="book" ? "tag book" : it.type==="qr" ? "tag qr" : "tag";
-      const tagTxt = it.type==="book" ? t.b_book : it.type==="qr" ? t.b_qr : t.b_web;
-      const liveLabel = it.type==="book" ? t.open_book : t.open_web;
-      const liveBtn = it.url ? `<a class="btn outline" href="${it.url}" target="_blank" rel="noopener">${esc(liveLabel)} ↗</a>` : "";
-      return `
-        <article class="card">
-          <div class="card-media" data-open-g="${g.id}" data-open-i="${i}" role="button" tabindex="0" aria-label="${esc(info.title)}">
-            <img src="${src(it.imgs[0])}" alt="${esc(info.title)}" loading="lazy">
-            <span class="shot-badge">▣ ${it.imgs.length} ${esc(t.shots_word)}</span>
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="${tagCls}">${esc(tagTxt)}</span>
-              <h3>${esc(info.title)}</h3>
-              <p class="card-desc">${esc(info.desc)}</p>
-            </div>
-            <div class="card-actions">
-              <button class="btn soft" type="button" data-open-g="${g.id}" data-open-i="${i}">${esc(t.preview_btn)}</button>
-              ${liveBtn}
-            </div>
-          </div>
-        </article>`;
-    }).join("");
-
-    const headerHtml = activeFilter === "all"
-      ? `<div class="g-head-compact">
-           <h2>${esc(gt[0])}</h2>
-           <button class="g-more-btn" type="button" data-select-filter="${g.id}">${esc(t.g_details)}</button>
-         </div>`
-      : `<div class="g-banner">
-           <h2>${esc(gt[0])}</h2>
-           <div><h4>${esc(t.g_build)}</h4><p>${esc(gt[1])}</p></div>
-           <div><h4>${esc(t.g_fx)}</h4><p>${esc(gt[2])}</p></div>
-         </div>`;
-
+    const info = t.items[it.id];
+    const tagCls = it.type==="book" ? "tag book" : it.type==="qr" ? "tag qr" : "tag";
+    const tagTxt = it.type==="book" ? t.b_book : it.type==="qr" ? t.b_qr : t.b_web;
+    const liveLabel = it.type==="book" ? t.open_book : t.open_web;
+    const liveBtn = it.url ? `<a class="btn outline" href="${it.url}" target="_blank" rel="noopener">${esc(liveLabel)} ↗</a>` : "";
+    const smallCat = showSmallCat
+      ? `<button class="card-cat-chip" type="button" data-select-filter="${g.id}">${esc(gt[0])} →</button>`
+      : "";
     return `
-      <div class="group ${isHidden?"hidden":""}" data-group="${g.id}">
-        ${headerHtml}
+      <article class="card">
+        <div class="card-media" data-open-g="${g.id}" data-open-i="${i}" role="button" tabindex="0" aria-label="${esc(info.title)}">
+          <img src="${src(it.imgs[0])}" alt="${esc(info.title)}" loading="lazy">
+          <span class="shot-badge">▣ ${it.imgs.length} ${esc(t.shots_word)}</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <span class="${tagCls}" style="margin-bottom:0">${esc(tagTxt)}</span>
+              ${smallCat}
+            </div>
+            <h3>${esc(info.title)}</h3>
+            <p class="card-desc">${esc(info.desc)}</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn soft" type="button" data-open-g="${g.id}" data-open-i="${i}">${esc(t.preview_btn)}</button>
+            ${liveBtn}
+          </div>
+        </div>
+      </article>`;
+  };
+
+  if (activeFilter === "all") {
+    const allCards = GROUPS.flatMap(g => g.items.map((it, i) => buildCard(g, it, i, true))).join("");
+    groupsEl.innerHTML = `<div class="groups-all">${allCards}</div>`;
+  } else {
+    const g = GROUPS.find(x => x.id === activeFilter);
+    const gt = t.groups[g.id];
+    const cards = g.items.map((it, i) => buildCard(g, it, i, false)).join("");
+    groupsEl.innerHTML = `
+      <div class="group" data-group="${g.id}">
+        <div class="g-banner">
+          <h2>${esc(gt[0])}</h2>
+          <div><h4>${esc(t.g_build)}</h4><p>${esc(gt[1])}</p></div>
+          <div><h4>${esc(t.g_fx)}</h4><p>${esc(gt[2])}</p></div>
+        </div>
         <div class="cards">${cards}</div>
       </div>`;
-  }).join("");
+  }
 
   /* Pricing Plans */
   document.getElementById("plans").innerHTML = t.plans.map(p => `
