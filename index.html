@@ -1,1147 +1,1337 @@
 <!DOCTYPE html>
-<html lang="hy">
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lusvard Arakelyan · One-page websites for small business</title>
-<meta name="description" content="One-page websites with booking, popups and QR menus for beauty, dental, cafe and event businesses. Armenian · Russian · English.">
+<title>Lusvard Arakelyan — Web &amp; Shopify Storefront Developer</title>
+<meta name="description" content="Web and Shopify storefront development portfolio by Lusvard Arakelyan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lusvard Arakelyan — Web &amp; Shopify Storefront Developer">
+<meta property="og:description" content="Web and Shopify storefront development portfolio by Lusvard Arakelyan.">
+<meta property="og:url" content="https://lusvard-a.github.io/Shopify-Website-Development/">
+<meta property="og:image" content="https://lusvard-a.github.io/Shopify-Website-Development/home%20page.png">
+<meta property="og:image:alt" content="Shopify website portfolio preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lusvard Arakelyan — Web &amp; Shopify Storefront Developer">
+<meta name="twitter:description" content="Web and Shopify storefront development portfolio by Lusvard Arakelyan.">
+<meta name="twitter:image" content="https://lusvard-a.github.io/Shopify-Website-Development/home%20page.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F5F0;
-  --paper:#FFFFFF;
-  --surface:#EFECE4;
-  --surface-warm:#F3EFE6;
-  --ink:#0D0C0B;
-  --ink-2:#24211E;
-  --muted:#5E584F;
-  --line:#DFD9CC;
-  --gold:#B58B2A;
-  --gold-soft:#F6EEDB;
-  --gold-d:#8C6818;
-  --gold-grad:linear-gradient(135deg,#9E7720 0%,#D8B55B 50%,#A88228 100%);
-  --shadow-sm:0 4px 16px rgba(13,12,11,.05);
-  --shadow-md:0 12px 32px rgba(13,12,11,.09);
-  --shadow-lg:0 24px 60px rgba(13,12,11,.22);
-  --serif:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
-  --sans:"Manrope","Noto Sans Armenian",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#f4f7fb;
+  --tile:#ffffff;
+  --tile-hi:#eef3fa;
+  --line:#dbe4f0;
+  --fg:#0f172a;
+  --mut:#475569;
+  --acc:#1d4ed8;
+  --acc-dark:#1e3a8a;
+  --acc-soft:#eff6ff;
+  --teal:#0d9488;
+  --teal-soft:#f0fdfa;
+  --amber:#d97706;
+  --amber-soft:#fffbeb;
+  --r:12px;
+  --tr:all .22s ease;
 }
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{
-  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
-  -webkit-text-size-adjust:100%;
-  padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)
+  margin:0;
+  font:15.5px/1.6 'Inter','Noto Sans Armenian',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
 body.modal-open{overflow:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;letter-spacing:.2px;color:var(--ink)}
+h1,h2,h3,h4{font-family:'Space Grotesk','Noto Sans Armenian',sans-serif;letter-spacing:-.02em;margin:0}
+a{color:var(--acc);text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:auto;padding:0 1.25rem}
 
-/* Header */
-header.top{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
-  padding-top:env(safe-area-inset-top,0);border-bottom:2px solid var(--ink)
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
 }
-.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
-.brand{font-family:var(--serif);font-size:1.55rem;font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.4px}
-.brand b{color:var(--gold-d)}
-.brand span{font-weight:600;margin-left:6px;color:var(--ink)}
-nav.menu{display:flex;gap:22px}
-nav.menu a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
-nav.menu a:hover{color:var(--gold-d);border-bottom-color:var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:.75rem;flex-wrap:wrap;padding-block:.45rem}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--fg);white-space:nowrap}
+.logo span{color:var(--acc)}
+.nl{display:flex;gap:1.35rem}
+.nl a{color:var(--mut);font-size:.86rem;font-weight:600;transition:var(--tr)}
+.nl a:hover{color:var(--acc)}
+.nav-right{display:flex;align-items:center;gap:.55rem}
 
-.lang{position:relative}
-.lang-btn{
-  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--paper);
-  border:1.5px solid var(--ink);border-radius:10px;padding:0 12px;min-height:40px;display:flex;align-items:center;gap:8px;
-  transition:background .15s,color .15s
+/* LANGUAGE SWITCHER */
+.lang-sw{
+  display:inline-flex;background:var(--tile-hi);border:1px solid var(--line);
+  border-radius:8px;padding:2px;gap:2px;
 }
-.lang-btn:hover{background:var(--ink);color:#fff}
-.lang-btn svg{width:12px;height:12px;transition:transform .15s}
-.lang-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.lang-list{
-  position:absolute;right:0;top:calc(100% + 8px);min-width:170px;margin:0;padding:6px;list-style:none;
-  background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;display:none;box-shadow:var(--shadow-md)
+.lbtn{
+  border:none;background:transparent;color:var(--mut);font:700 .76rem 'Inter',sans-serif;
+  padding:.34rem .55rem;border-radius:6px;cursor:pointer;transition:var(--tr);
 }
-.lang-list.open{display:block}
-.lang-list button{
-  width:100%;text-align:left;font:inherit;font-size:.92rem;color:var(--ink);background:transparent;border:0;
-  border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600
-}
-.lang-list button:hover{background:var(--surface-warm)}
-.lang-list button[aria-selected="true"]{color:var(--ink);font-weight:700;background:var(--gold-soft)}
-.lang-list button[aria-selected="true"]::after{content:"✓"}
+.lbtn:hover{color:var(--fg)}
+.lbtn.active{background:var(--acc);color:#fff;box-shadow:0 2px 6px rgba(29,78,216,.28)}
 
-/* Hero */
-.hero{padding:26px 0 8px}
-.hero-card{
-  background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;position:relative;
-  display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch;
-  border:1.5px solid var(--ink);box-shadow:var(--shadow-sm)
+.cta{
+  background:linear-gradient(135deg,var(--acc),#2563eb);color:#fff;border-radius:8px;
+  padding:.5rem 1rem;font-weight:600;font-size:.84rem;transition:var(--tr);white-space:nowrap;
 }
-.hero-copy{padding:clamp(28px,5vw,60px);display:flex;flex-direction:column;justify-content:center}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  background:var(--ink);color:#fff;
-  font-size:.76rem;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:16px;letter-spacing:.3px
-}
-.hero h1{font-size:clamp(2.15rem,5vw,3.9rem);color:var(--ink)}
-.hero p.lead{color:var(--muted);max-width:48ch;margin:16px 0 26px;font-size:1.02rem}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;
-  font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:var(--sans);
-  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s,color .15s
-}
-.btn:active{transform:scale(.97)}
-.btn.gold{background:var(--gold-grad);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 14px rgba(13,12,11,.12)}
-.btn.gold:hover{box-shadow:0 8px 20px rgba(13,12,11,.18)}
-.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.solid:hover{background:#262320}
-.btn.outline{border-color:var(--ink);color:var(--ink);background:var(--paper)}
-.btn.outline:hover{background:var(--ink);color:#fff}
-.btn.soft{background:var(--gold-soft);color:var(--ink);border-color:var(--ink)}
-.btn.soft:hover{background:var(--ink);color:#fff}
+.cta:hover{background:var(--acc-dark);color:#fff}
+@media(max-width:860px){.nl{display:none}}
+@media(max-width:460px){.cta{display:none}}
 
-.hero-photo{position:relative;min-height:320px;background:var(--surface-warm);border-left:1.5px solid var(--ink)}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-
-/* Sections */
-section{padding:clamp(46px,6.5vw,82px) 0}
-.sec-head{max-width:64ch;margin-bottom:32px}
-.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
-.sec-head p{color:var(--muted);margin:10px 0 0;font-size:1rem}
-.rule{width:56px;height:4px;background:var(--ink);border-radius:3px;margin-bottom:14px;position:relative}
-.rule::after{content:"";position:absolute;left:0;top:0;width:22px;height:4px;background:var(--gold);border-radius:3px}
-
-/* Value Points */
-.points{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.point{
-  background:var(--paper);border:1px solid var(--line);border-top:3.5px solid var(--ink);
-  border-radius:18px;padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between
+/* HERO — SINGLE UNIFIED BOX FOR TEXT + PHOTO */
+.hero{
+  padding:2.25rem 0 2.75rem;
+  background:radial-gradient(circle at 85% 15%,rgba(13,148,136,.10),transparent 42%),
+             radial-gradient(circle at 12% 10%,rgba(29,78,216,.10),transparent 45%),
+             var(--bg);
+  border-bottom:1px solid var(--line);
 }
-.point h3{font-size:1.35rem;margin-bottom:8px}
-.point p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
-.point .fx{margin:0;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600;font-size:.88rem}
-.point .fx span{color:var(--gold-d);font-weight:700}
-
-/* Industry Filter Bar */
-.filter-bar{
-  display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 0 18px;margin-bottom:12px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch
+.hero-single-box{
+  background:var(--tile);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 12px 34px rgba(15,23,42,.06);
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  overflow:hidden;
+  position:relative;
 }
-.filter-bar::-webkit-scrollbar{display:none}
-.filter-pill{
-  flex:0 0 auto;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);
-  background:var(--paper);color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
-  transition:all .15s;display:inline-flex;align-items:center;gap:7px
+.hero-single-box::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--acc),var(--teal),var(--amber));
 }
-.filter-pill:hover{background:var(--gold-soft)}
-.filter-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.filter-pill .cnt{
-  font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line)
+.hero-copy{
+  padding:2.35rem 2.4rem 2.35rem 2.5rem;
+  display:flex;flex-direction:column;justify-content:center;
 }
-.filter-pill.active .cnt{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-
-/* Industry Groups & Cards */
-.groups-all{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-top:6px
+.hero-media{
+  position:relative;
+  background:linear-gradient(160deg,#dbeafe 0%,#ccfbf1 100%);
+  border-left:1px solid var(--line);
+  min-height:360px;
 }
-.group{padding:clamp(18px,3vw,32px) 0 8px}
-.group.hidden{display:none}
-
-.g-banner{
-  background:var(--paper);border:1.5px solid var(--ink);border-left:5px solid var(--ink);border-radius:20px;
-  padding:clamp(22px,3.8vw,34px);margin-bottom:24px;box-shadow:var(--shadow-sm);
-  display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:24px;align-items:start
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
 }
-.g-banner h2{font-size:clamp(1.9rem,3.5vw,2.65rem)}
-.g-banner h4{margin:0 0 5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.7px;color:var(--ink);font-family:var(--sans);font-weight:700}
-.g-banner p{margin:0;font-size:.94rem;color:var(--ink-2)}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card-cat-chip{
-  display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;
-  color:var(--gold-d);background:transparent;border:0;padding:0;margin:0 0 6px;cursor:pointer;
-  font-family:var(--sans);text-align:left
-}
-.card-cat-chip:hover{text-decoration:underline;color:var(--ink)}
-.card{
-  background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
-  transition:transform .2s,box-shadow .2s,border-color .2s
-}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--ink)}
-.card-media{position:relative;background:var(--surface);aspect-ratio:16/10;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
-.card-media img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s ease}
-.card:hover .card-media img{transform:scale(1.03)}
-.shot-badge{
-  position:absolute;right:10px;bottom:10px;background:var(--paper);color:var(--ink);
-  border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:700;
-  display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.08)
-}
-.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
-.tag{
-  display:inline-block;font-size:.73rem;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:8px;
-  background:var(--ink);color:#fff
-}
-.tag.book{background:var(--gold-soft);color:var(--ink);border:1px solid var(--ink)}
-.tag.qr{background:#EEF4F0;color:#163B27;border:1px solid #163B27}
-.card h3{font-size:1.38rem;margin-bottom:6px}
-.card-desc{margin:0;font-size:.88rem;color:var(--muted);line-height:1.5;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
-.card-actions .btn{min-height:40px;padding:0 15px;font-size:.84rem;flex:1 1 auto}
-
-/* Pricing */
-.prices{background:var(--paper);border-block:1.5px solid var(--ink)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:920px}
-.plan{
-  border:1.5px solid var(--ink);border-radius:18px;padding:24px 20px;background:var(--bg);
-  display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative
-}
-.plan.best{
-  background:var(--paper);border:2.5px solid var(--ink);
-  box-shadow:0 14px 32px rgba(13,12,11,.12)
-}
-.plan-badge{
-  position:absolute;top:-13px;right:18px;background:var(--ink);color:var(--gold-soft);
-  border:1px solid var(--ink);font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px
-}
-.plan h3{font-size:1.3rem}
-.plan .p{font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.2rem);font-weight:700;line-height:1;color:var(--ink);margin:6px 0}
-.plan.best .p{color:var(--gold-d)}
-.plan .p small{font-family:var(--sans);font-size:.72rem;font-weight:700;margin-left:4px;color:var(--muted)}
-.plan ul{list-style:none;margin:0;padding:0;font-size:.88rem;display:grid;gap:8px;color:var(--ink-2)}
-.plan li{padding-left:18px;position:relative}
-.plan li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
-.note{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
-
-/* How It Works Section (after Prices) */
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
-.step-card{
-  background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:22px;
-  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px
-}
-.step-num{
-  width:34px;height:34px;border-radius:999px;background:var(--ink);color:#fff;
-  font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center
-}
-.step-card h3{font-size:1.35rem}
-.step-card p{margin:0;color:var(--muted);font-size:.92rem}
-
-.faq-strip{
-  background:var(--paper);border:1.5px solid var(--ink);border-radius:20px;padding:24px;
-  box-shadow:var(--shadow-sm)
-}
-.faq-strip-head{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)
-}
-.faq-strip-head h3{font-size:1.5rem}
-.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.faq-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
-.faq-box h4{margin:0 0 5px;font-size:.95rem;color:var(--ink);font-weight:700}
-.faq-box p{margin:0;font-size:.88rem;color:var(--muted)}
-
-/* Contact Section - Connect Methods on the Right Side */
-.contact-box{
-  background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(28px,4.5vw,48px);
-  border:1.5px solid var(--ink);box-shadow:var(--shadow-sm);
-  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center
-}
-.contact-copy h2{font-size:clamp(1.85rem,3.6vw,2.75rem);color:var(--ink);max-width:18ch}
-.contact-copy p{color:var(--muted);margin:12px 0 0;max-width:44ch;font-size:.98rem}
-.connect-panel{
-  display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:260px
-}
-.connect-links{
-  display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;width:100%
-}
-.connect-links .btn.full-span{grid-column:1 / -1}
-
-footer{
-  background:var(--surface-warm);color:var(--ink);border-top:2px solid var(--ink);
-  text-align:center;font-size:.84rem;font-weight:600;
-  padding:22px 20px calc(22px + env(safe-area-inset-bottom,0))
-}
-
-/* ================= POPUPS / MODALS ================= */
-.modal-backdrop{
-  position:fixed;inset:0;z-index:100;background:rgba(13,12,11,.68);backdrop-filter:blur(4px);
-  display:none;align-items:center;justify-content:center;padding:16px
-}
-.modal-backdrop.open{display:flex}
-.modal-card{
-  background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:22px;
-  width:min(940px,100%);max-height:90vh;overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:var(--shadow-lg);animation:popIn .18s ease-out
-}
-.modal-card.narrow{width:min(540px,100%)}
-@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-
-.modal-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:16px 22px;border-bottom:1.5px solid var(--ink);background:var(--paper)
-}
-.modal-head h3{font-size:1.45rem}
-.modal-close{
-  width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);
-  color:var(--ink);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;font-weight:700
-}
-.modal-close:hover{background:var(--ink);color:#fff}
-
-.modal-body{overflow-y:auto;padding:20px 22px 24px;-webkit-overflow-scrolling:touch}
-
-/* Project Preview Modal Layout */
-.proj-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}
-.stage{
-  position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;
-  overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center
-}
-.stage img{width:100%;height:100%;object-fit:contain;background:#EAE5DA}
-.stage-nav{
-  position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
-  border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
-  font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm);font-weight:700
-}
-.stage-nav:hover{background:var(--ink);color:#fff}
-.stage-nav.pv{left:10px}
-.stage-nav.nx{right:10px}
-.stage-count{
-  position:absolute;bottom:10px;right:10px;background:var(--ink);color:#fff;
-  padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700
-}
-.thumb-row{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin}
-.thumb-row button{
-  flex:0 0 74px;aspect-ratio:16/10;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;
-  border:2px solid var(--line);background:var(--surface);opacity:.68;transition:opacity .15s,border-color .15s
-}
-.thumb-row button.active{border-color:var(--ink);opacity:1}
-.thumb-row img{width:100%;height:100%;object-fit:cover;object-position:top}
-
-.proj-info{display:flex;flex-direction:column;gap:14px}
-.proj-info p{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.6}
-.proj-highlights{
-  list-style:none;margin:0;padding:14px;background:var(--surface-warm);border-radius:12px;
-  border:1px solid var(--line);border-left:3.5px solid var(--ink);display:grid;gap:8px;font-size:.86rem
-}
-.proj-highlights li{padding-left:16px;position:relative}
-.proj-highlights li::before{content:"✓";position:absolute;left:0;color:var(--ink);font-weight:700}
-
-/* Form & FAQ inside Popups */
-.form-grid{display:grid;gap:12px}
-.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
-.field select,.field input,.field textarea{
-  width:100%;font:inherit;font-size:.94rem;padding:11px 13px;border-radius:12px;
-  border:1.5px solid var(--line);background:var(--bg);color:var(--ink)
-}
-.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:var(--paper)}
-.faq-list{display:grid;gap:12px}
-.faq-item{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:14px;padding:15px 16px}
-.faq-item h4{margin:0 0 5px;font-size:.96rem;color:var(--ink)}
-.faq-item p{margin:0;font-size:.88rem;color:var(--muted)}
-
-@media (max-width:900px){
-  .hero-card{grid-template-columns:1fr}
-  .hero-photo{min-height:320px;order:-1;border-left:0;border-bottom:1.5px solid var(--ink)}
-  .points,.steps-grid{grid-template-columns:1fr 1fr}
-  .g-banner,.proj-grid,.contact-box{grid-template-columns:1fr}
-  .connect-panel{align-items:stretch;min-width:0}
-  html{scroll-padding-top:116px}
-  .top .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px}
-  .brand{order:1}
-  .lang{order:2}
-  nav.menu{order:3;width:100%;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
-  nav.menu::-webkit-scrollbar{display:none}
-  nav.menu a{
-    flex:1 0 auto;text-align:center;font-size:.86rem;font-weight:700;padding:0 14px;min-height:38px;
-    display:flex;align-items:center;justify-content:center;background:var(--paper);
-    border:1.5px solid var(--ink);border-radius:999px;white-space:nowrap
+@media(max-width:860px){
+  .hero-single-box{grid-template-columns:1fr}
+  .hero-media{
+    order:-1;
+    border-left:none;
+    border-bottom:1px solid var(--line);
+    max-height:360px;
   }
+  .hero-media img{aspect-ratio:4/3;max-height:360px}
+  .hero-copy{padding:1.65rem 1.35rem 1.85rem}
 }
-@media (max-width:640px){
-  .wrap{width:min(1140px,100% - 26px)}
-  .points,.plans,.steps-grid,.faq-grid{grid-template-columns:1fr}
-  .brand{font-size:1.25rem}
-  .brand span{display:none}
-  .modal-backdrop{padding:10px;align-items:flex-end}
-  .modal-card{max-height:92vh;border-radius:20px 20px 14px 14px}
-  .modal-body{padding:16px}
+
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--acc-soft);border:1px solid #bfdbfe;color:var(--acc);
+  padding:.34rem .82rem;border-radius:999px;font-size:.76rem;font-weight:700;
+  width:fit-content;margin-bottom:1rem;
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.card-media img{transition:none}}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.2)}
+.hero-copy h1{font-size:clamp(1.85rem,3.6vw,3.15rem);line-height:1.12;margin-bottom:.9rem}
+.hero-copy h1 span{
+  background:linear-gradient(120deg,var(--acc),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-copy p{color:var(--mut);max-width:56ch;margin:0 0 1.05rem;font-size:.97rem}
+.hero-copy p strong{color:var(--fg)}
+
+.cred-pill{
+  display:flex;align-items:flex-start;gap:.65rem;
+  background:var(--tile-hi);border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:10px;padding:.7rem .95rem;margin-bottom:1.45rem;max-width:56ch;
+  font-size:.86rem;color:var(--mut);line-height:1.5;
+}
+.cred-pill .cred-ic{
+  flex:none;width:22px;height:22px;border-radius:6px;background:var(--teal-soft);
+  color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:.78rem;margin-top:1px;
+}
+.cred-pill strong{color:var(--fg)}
+
+.btns{display:flex;gap:.65rem;flex-wrap:wrap}
+.btn{
+  background:linear-gradient(135deg,var(--acc),#2563eb);color:#fff;padding:.74rem 1.3rem;border-radius:9px;
+  font-weight:600;font-size:.88rem;transition:var(--tr);display:inline-flex;
+  align-items:center;justify-content:center;gap:.45rem;border:1px solid transparent;cursor:pointer;
+  font-family:inherit;box-shadow:0 4px 12px rgba(29,78,216,.2);
+}
+.btn:hover{background:var(--acc-dark);transform:translateY(-1px)}
+.btn.teal{
+  background:linear-gradient(135deg,var(--teal),#0f766e);
+  box-shadow:0 4px 12px rgba(13,148,136,.2);
+}
+.btn.teal:hover{background:#115e59}
+.btn.outline{background:var(--tile);color:var(--fg);border-color:var(--line);box-shadow:none}
+.btn.outline:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+@media(max-width:520px){
+  .btns{flex-direction:column}
+  .btns .btn{width:100%}
+}
+
+/* SECTIONS */
+section{padding:3.75rem 0}
+section.alt-band{background:var(--tile);border-block:1px solid var(--line)}
+.sh{margin-bottom:1.65rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.1rem}
+.sh-copy{max-width:62ch}
+.sh h2{font-size:clamp(1.65rem,3.2vw,2.45rem);margin-bottom:.3rem}
+.sh p{color:var(--mut);margin:0;font-size:.94rem}
+
+/* TRACK SWITCHER BUTTONS */
+.track-switch{display:inline-flex;flex-wrap:wrap;gap:.4rem;background:var(--tile-hi);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.tbtn{
+  background:transparent;border:none;color:var(--mut);
+  padding:.5rem .95rem;border-radius:7px;font:600 .83rem inherit;
+  cursor:pointer;transition:var(--tr);
+}
+.tbtn:hover{color:var(--fg)}
+.tbtn.active{background:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.25)}
+.tbtn[data-track="web"].active{background:var(--teal);box-shadow:0 2px 8px rgba(13,148,136,.25)}
+
+/* UNIFIED SINGLE GRID */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem}
+.bcard{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.4rem;display:flex;flex-direction:column;gap:.55rem;
+  border-top:3px solid var(--acc);
+  box-shadow:0 4px 14px rgba(15,23,42,.03);
+}
+.bcard.web{border-top-color:var(--teal)}
+.tag-pill{
+  display:inline-block;width:fit-content;font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--acc);
+  background:var(--acc-soft);padding:.22rem .6rem;border-radius:999px;
+}
+.tag-pill.web{color:#0f766e;background:var(--teal-soft)}
+.bcard h3{font-family:inherit;font-size:1.04rem;font-weight:700;color:var(--fg)}
+.bcard p{margin:0;font-size:.89rem;color:var(--mut)}
+.bcard .outcome{
+  margin-top:auto;padding-top:.72rem;border-top:1px dashed var(--line);
+  font-size:.83rem;font-weight:600;color:var(--fg);
+}
+.bcard .outcome span{color:var(--acc)}
+.bcard.web .outcome span{color:var(--teal)}
+
+/* PORTFOLIO FILTERS & BROWSER CARDS */
+.filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.35rem}
+.fbtn{
+  background:var(--bg);border:1px solid var(--line);color:var(--mut);
+  padding:.42rem .85rem;border-radius:999px;font:600 .79rem inherit;
+  cursor:pointer;transition:var(--tr);
+}
+.fbtn:hover{border-color:var(--acc);color:var(--acc)}
+.fbtn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.pcard{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;
+  color:var(--fg);padding:0;font:inherit;display:flex;flex-direction:column;
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.pcard:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 14px 28px rgba(29,78,216,.11)}
+.pcard.web:hover{border-color:var(--teal);box-shadow:0 14px 28px rgba(13,148,136,.12)}
+.browser-bar{
+  background:var(--tile-hi);padding:.5rem .85rem;display:flex;align-items:center;
+  gap:.36rem;border-bottom:1px solid var(--line);
+}
+.browser-bar i{width:8px;height:8px;border-radius:50%;display:block}
+.browser-bar i:nth-child(1){background:#f87171}
+.browser-bar i:nth-child(2){background:#fbbf24}
+.browser-bar i:nth-child(3){background:#34d399}
+.browser-bar .bcat{margin-left:auto;font-size:.7rem;color:var(--mut);font-weight:600}
+.browser-bar .btrack{
+  font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  padding:.14rem .48rem;border-radius:999px;background:var(--acc-soft);color:var(--acc);margin-left:.25rem;
+}
+.browser-bar .btrack.web{background:var(--teal-soft);color:#0f766e}
+.pthumb{height:185px;overflow:hidden;position:relative;background:var(--tile-hi)}
+.pthumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s ease}
+.pcard:hover .pthumb img{transform:scale(1.04)}
+.pplay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(15,23,42,.14);
+}
+.pplay span{
+  width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.96);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--acc);
+  font-size:.85rem;transition:var(--tr);box-shadow:0 4px 12px rgba(15,23,42,.15);
+}
+.pcard.web .pplay span{color:var(--teal)}
+.pcard:hover .pplay span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pcard.web:hover .pplay span{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pbody{padding:1.15rem 1.2rem;flex:1;display:flex;flex-direction:column}
+.pbody h3{font-size:1.12rem;margin-bottom:.32rem}
+.pbody p{color:var(--mut);font-size:.87rem;margin:0;flex:1}
+.pmeta{
+  margin-top:.9rem;padding-top:.68rem;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;font-size:.77rem;color:var(--mut);font-weight:500;
+}
+
+/* SIMPLE COMPARISON GUIDE (SITE VS SHOPIFY) */
+.cmp-wrap{
+  background:var(--tile);border:1px solid var(--line);border-radius:14px;
+  padding:1.55rem;margin-bottom:1.85rem;
+  box-shadow:0 6px 20px rgba(15,23,42,.04);
+}
+.cmp-head{margin-bottom:1.15rem}
+.cmp-head h3{font-size:1.25rem;margin-bottom:.25rem;color:var(--fg)}
+.cmp-head p{margin:0;color:var(--mut);font-size:.89rem}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+@media(max-width:780px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  padding:1.25rem 1.3rem;display:flex;flex-direction:column;gap:.65rem;
+  border-left:4px solid var(--teal);
+}
+.cmp-card.shp{border-left-color:var(--acc);background:linear-gradient(180deg,var(--acc-soft) 0%,var(--bg) 55%)}
+.cmp-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.cmp-num{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.73rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;padding:.2rem .6rem;border-radius:999px;
+  background:var(--teal-soft);color:#0f766e;
+}
+.cmp-card.shp .cmp-num{background:var(--acc-soft);color:var(--acc)}
+.cmp-price{font-family:'Space Grotesk','Noto Sans Armenian',sans-serif;font-weight:700;font-size:1.08rem;color:var(--fg)}
+.cmp-card h4{font-size:1.08rem;color:var(--fg)}
+.cmp-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.52rem}
+.cmp-list li{font-size:.88rem;color:var(--mut);padding-left:1.15rem;position:relative;line-height:1.55}
+.cmp-list li::before{content:"•";position:absolute;left:0;color:var(--teal);font-weight:700;font-size:1.05rem;line-height:1.35}
+.cmp-card.shp .cmp-list li::before{color:var(--acc)}
+.cmp-list li strong{color:var(--fg)}
+.cmp-foot-note{
+  margin-top:1.05rem;padding-top:.85rem;border-top:1px dashed var(--line);
+  font-size:.85rem;color:var(--mut);
+}
+.cmp-foot-note strong{color:var(--fg)}
+
+/* PRICING CARDS */
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem}
+.prc{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.55rem;display:flex;flex-direction:column;
+  box-shadow:0 4px 14px rgba(15,23,42,.03);
+}
+.prc.hot{
+  border:2px solid var(--acc);
+  background:linear-gradient(180deg,var(--acc-soft) 0%,var(--tile) 48%);
+}
+.prc.hot.web{
+  border-color:var(--teal);
+  background:linear-gradient(180deg,var(--teal-soft) 0%,var(--tile) 48%);
+}
+.prc-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem}
+.prc .lbl{
+  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--amber);background:var(--amber-soft);padding:.18rem .55rem;border-radius:999px;
+}
+.prc h3{font-size:1.24rem;margin-bottom:.25rem}
+.prc .amt{font-family:'Space Grotesk',sans-serif;font-size:1.85rem;font-weight:700;margin:.25rem 0 .95rem;color:var(--fg)}
+.prc .amt small{font-family:inherit;font-size:.82rem;font-weight:500;color:var(--mut)}
+.prc ul{list-style:none;padding:0;margin:0 0 1.2rem;display:flex;flex-direction:column;gap:.48rem;flex:1}
+.prc li{color:var(--mut);font-size:.87rem;padding-left:1.2rem;position:relative}
+.prc li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.prc .note{font-size:.79rem;color:var(--mut);margin-top:auto;padding-top:.72rem;border-top:1px solid var(--line)}
+
+/* FOOTER & CONTACT */
+footer{padding:3.25rem 0 2rem;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),#e8eef7)}
+.fbox{
+  background:var(--tile);border:1px solid var(--line);border-radius:16px;
+  padding:2.2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+@media(max-width:840px){.fbox{grid-template-columns:1fr;padding:1.45rem}}
+.fbox h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:.65rem}
+.fbox p{color:var(--mut);margin:0 0 1.35rem;font-size:.93rem}
+.flinks{display:flex;flex-direction:column;gap:.6rem}
+.flink{
+  display:flex;align-items:center;gap:.85rem;padding:.65rem .85rem;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  color:var(--fg);font-weight:600;font-size:.89rem;transition:var(--tr);
+}
+.flink:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.flink .ic{
+  width:36px;height:36px;border-radius:8px;background:var(--acc-soft);
+  color:var(--acc);display:grid;place-items:center;flex:none;font-size:.82rem;font-weight:700;
+}
+.flink:nth-child(1) .ic{background:var(--teal-soft);color:var(--teal)}
+.flink:nth-child(3) .ic{background:var(--amber-soft);color:var(--amber)}
+.flink small{display:block;color:var(--mut);font-weight:400;font-size:.75rem}
+.fbot{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  margin-top:1.6rem;color:var(--mut);font-size:.81rem;
+}
+
+/* MODAL & LIGHTBOX */
+.ov{
+  position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.76);
+  backdrop-filter:blur(6px);display:grid;place-items:center;padding:.85rem;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.ov.on{opacity:1;pointer-events:auto}
+.mod{
+  background:var(--tile);border:1px solid var(--line);border-radius:14px;
+  width:min(940px,100%);max-height:92vh;overflow:auto;position:relative;
+  box-shadow:0 24px 60px rgba(15,23,42,.28);
+}
+.mod video{width:100%;max-height:54vh;background:#0f172a}
+.mh{padding:1.25rem 1.4rem .5rem}
+.mh h3{font-size:1.45rem;margin:.2rem 0 .35rem}
+.mh p{color:var(--mut);margin:0;font-size:.9rem}
+.x{
+  position:absolute;top:.75rem;right:.75rem;width:36px;height:36px;border-radius:8px;
+  border:1px solid var(--line);background:var(--tile);color:var(--fg);
+  cursor:pointer;z-index:5;transition:var(--tr);font-size:1rem;
+}
+.x:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.shots{padding:.9rem 1.4rem 1.4rem}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.65rem}
+.sg img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;
+  border:1px solid var(--line);cursor:zoom-in;
+}
+.lb{
+  position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.92);
+  display:grid;place-items:center;padding:1.25rem;opacity:0;pointer-events:none;
+}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:90vh;border-radius:8px}
 </style>
 </head>
 <body>
 
-<header class="top">
+<nav>
   <div class="wrap">
-    <a class="brand" href="#top"><b>Lusvard</b><span>Arakelyan</span></a>
-    <nav class="menu">
-      <a href="#about" data-t="nav_about"></a>
-      <a href="#work" data-t="nav_work"></a>
-      <a href="#prices" data-t="nav_prices"></a>
-      <a href="#how" data-t="nav_how"></a>
-      <a href="#contact" data-t="nav_contact"></a>
-    </nav>
-    <div class="lang">
-      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
-        <span id="langCur">ՀԱՅ</span>
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <ul class="lang-list" id="langList" role="listbox">
-        <li><button type="button" role="option" data-l="hy">Հայերեն</button></li>
-        <li><button type="button" role="option" data-l="ru">Русский</button></li>
-        <li><button type="button" role="option" data-l="en">English</button></li>
-      </ul>
+    <a href="#" class="logo">Lusvard<span>.</span></a>
+    <div class="nl">
+      <a href="#value" data-i18n="nav_value">What It Brings</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw" role="group" aria-label="Language switcher">
+        <button class="lbtn active" type="button" data-lang="en">EN</button>
+        <button class="lbtn" type="button" data-lang="ru">RU</button>
+        <button class="lbtn" type="button" data-lang="hy">HY</button>
+      </div>
+      <a class="cta" href="#contact" data-i18n="nav_cta">Get in Touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-single-box">
+      <div class="hero-copy">
+        <div class="badge"><span class="dot"></span> <span data-i18n="hero_badge">Business Websites &amp; Shopify Storefronts</span></div>
+        <h1 data-i18n-html="hero_title">I build websites <span>and Shopify stores</span> — including site-to-Shopify migrations.</h1>
+        <p data-i18n-html="hero_desc">Whether you need a business website with booking and QR menus, a custom <strong>Shopify storefront</strong>, or want to <strong>turn your existing website into a Shopify store</strong> with custom Liquid sections, fast mobile UX, and clear pricing — I handle both end to end.</p>
+        <div class="cred-pill">
+          <span class="cred-ic" aria-hidden="true">✦</span>
+          <span data-i18n-html="hero_cred">Trained in <strong>Shopify store &amp; website development at Success Academy</strong>, backed by individual case studies, custom Liquid builds, and hands-on client projects.</span>
+        </div>
+        <div class="btns">
+          <a class="btn" href="#projects" data-i18n="btn_projects">Browse Projects</a>
+          <a class="btn teal" href="#pricing" data-i18n="btn_pricing">View Pricing</a>
+          <a class="btn outline" href="#contact" data-i18n="btn_contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="Professional Corporate Portrait.png" alt="Lusvard Arakelyan" onerror="this.onerror=null;this.src='https://lusvard-a.github.io/Lusvard-Analyst/Professional%20Corporate%20Portrait.png'">
+      </div>
     </div>
   </div>
 </header>
 
-<main id="top">
-<div class="hero">
+<section id="value">
   <div class="wrap">
-    <div class="hero-card">
-      <div class="hero-copy">
-        <span class="eyebrow" data-t="hero_badge"></span>
-        <h1 data-t="hero_h"></h1>
-        <p class="lead" data-t="hero_p"></p>
-        <div class="btns">
-          <a class="btn gold" href="#work" data-t="cta_work"></a>
-          <button class="btn solid" type="button" id="openOrderHero" data-t="cta_order"></button>
-          <a class="btn outline" href="#how" data-t="cta_how"></a>
-        </div>
+    <div class="sh">
+      <div class="sh-copy">
+        <h2 data-i18n="val_h">What it brings to your business</h2>
+        <p data-i18n-html="val_p">Everything in one view by default — or filter to <strong>Shopify Storefronts</strong> or <strong>Websites &amp; Migration</strong>.</p>
       </div>
-      <div class="hero-photo"><img id="portrait" alt="Lusvard Arakelyan"></div>
-    </div>
-  </div>
-</div>
-
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="rule"></div>
-      <h2 data-t="about_h"></h2>
-      <p data-t="about_p"></p>
-    </div>
-    <div class="points" id="points"></div>
-  </div>
-</section>
-
-<section id="work" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="rule"></div>
-      <h2 data-t="work_h"></h2>
-      <p data-t="work_p"></p>
-    </div>
-    <div class="filter-bar" id="filterBar" role="tablist"></div>
-    <div id="groups"></div>
-  </div>
-</section>
-
-<section id="prices" class="prices">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="rule"></div>
-      <h2 data-t="price_h"></h2>
-      <p data-t="price_p"></p>
-    </div>
-    <div class="plans" id="plans"></div>
-    <p class="note" data-t="price_note"></p>
-  </div>
-</section>
-
-<!-- How It Works Section (after Prices) -->
-<section id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="rule"></div>
-      <h2 data-t="how_h"></h2>
-      <p data-t="how_p"></p>
-    </div>
-    <div class="steps-grid" id="stepsGrid"></div>
-    <div class="faq-strip">
-      <div class="faq-strip-head">
-        <h3 data-t="faq_sub_h"></h3>
-        <button class="btn outline" type="button" id="openFaqPopup" data-t="open_faq_btn"></button>
+      <div class="track-switch" data-role="track-switch">
+        <button class="tbtn active" type="button" data-track="all" data-i18n="f_all">All</button>
+        <button class="tbtn" type="button" data-track="shopify" data-i18n="f_shopify">Shopify</button>
+        <button class="tbtn" type="button" data-track="web" data-i18n="f_web">Web &amp; Migration</button>
       </div>
-      <div class="faq-grid" id="faqStripGrid"></div>
     </div>
+    <div class="bgrid" id="valueGrid"></div>
   </div>
 </section>
 
-<!-- Contact Section with Connect Methods on the Right Side -->
-<section id="contact" style="padding-top:0">
+<section id="projects" class="alt-band">
   <div class="wrap">
-    <div class="contact-box">
-      <div class="contact-copy">
-        <div class="rule"></div>
-        <h2 data-t="contact_h"></h2>
-        <p data-t="contact_p"></p>
+    <div class="sh">
+      <div class="sh-copy">
+        <h2 data-i18n="proj_h">Projects &amp; walkthroughs</h2>
+        <p data-i18n="proj_p">Click any project card to watch its walkthrough video or inspect full-size screenshots.</p>
       </div>
-      <div class="connect-panel" id="connectPanel"></div>
+      <div class="track-switch" data-role="track-switch">
+        <button class="tbtn active" type="button" data-track="all" data-i18n="f_all_proj">All Projects</button>
+        <button class="tbtn" type="button" data-track="shopify" data-i18n="f_shopify_proj">Shopify Projects</button>
+        <button class="tbtn" type="button" data-track="web" data-i18n="f_web_proj">Web &amp; Migration</button>
+      </div>
     </div>
+    <div class="filters" id="subFilters"></div>
+    <div class="pgrid" id="projectGrid"></div>
   </div>
 </section>
-</main>
 
-<footer>© <span id="yr"></span> Lusvard Arakelyan · <span data-t="foot"></span></footer>
-
-<!-- 1. Project Details & Screenshot Gallery Popup -->
-<div class="modal-backdrop" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div>
-        <span class="tag" id="pmTag" style="margin-bottom:4px"></span>
-        <h3 id="pmTitle"></h3>
+<section id="pricing">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-copy">
+        <h2 data-i18n="price_h">Pricing &amp; packages</h2>
+        <p data-i18n="price_p">Transparent packages for Shopify storefronts, custom Liquid work, business websites, and moving a site onto Shopify.</p>
       </div>
-      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+      <div class="track-switch" data-role="track-switch">
+        <button class="tbtn active" type="button" data-track="all" data-i18n="f_all_pkg">All Packages</button>
+        <button class="tbtn" type="button" data-track="shopify" data-i18n="f_shopify_pkg">Shopify Pricing</button>
+        <button class="tbtn" type="button" data-track="web" data-i18n="f_web_pkg">Web &amp; Migration</button>
+      </div>
     </div>
-    <div class="modal-body">
-      <div class="proj-grid">
-        <div>
-          <div class="stage">
-            <button class="stage-nav pv" type="button" id="pmPrev" aria-label="Previous">‹</button>
-            <img id="pmImg" alt="">
-            <button class="stage-nav nx" type="button" id="pmNext" aria-label="Next">›</button>
-            <span class="stage-count" id="pmCount"></span>
+
+    <div class="cmp-wrap" aria-label="Website vs Shopify Store comparison">
+      <div class="cmp-head">
+        <h3 data-i18n="cmp_h">Two main ways to launch: Website vs. Shopify Store</h3>
+        <p data-i18n="cmp_p">A simple comparison to help you choose the right format for your business.</p>
+      </div>
+      <div class="cmp-grid">
+        <div class="cmp-card">
+          <div class="cmp-top">
+            <span class="cmp-num" data-i18n="cmp1_tag">Option 1 · Website / Catalog</span>
+            <span class="cmp-price" data-i18n="cmp1_price">100,000 – 150,000 AMD</span>
           </div>
-          <div class="thumb-row" id="pmThumbs"></div>
+          <h4 data-i18n="cmp1_title">Showcase Website / Product Catalog</h4>
+          <ul class="cmp-list" id="cmp1List"></ul>
         </div>
-        <div class="proj-info">
-          <p id="pmDesc"></p>
-          <ul class="proj-highlights" id="pmList"></ul>
-          <div class="btns" id="pmBtns"></div>
+        <div class="cmp-card shp">
+          <div class="cmp-top">
+            <span class="cmp-num" data-i18n="cmp2_tag">Option 2 · Full E-Commerce</span>
+            <span class="cmp-price" data-i18n="cmp2_price">From 250,000 AMD</span>
+          </div>
+          <h4 data-i18n="cmp2_title">Full Shopify Online Store</h4>
+          <ul class="cmp-list" id="cmp2List"></ul>
         </div>
       </div>
+      <p class="cmp-foot-note" data-i18n-html="cmp_cred"><strong>Background &amp; practice:</strong> Trained in Shopify store and website development at <strong>Success Academy</strong>, with individual case studies, custom Liquid work, and practical builds completed.</p>
     </div>
+
+    <div class="pr-grid" id="pricingGrid"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fbox">
+      <div>
+        <h2 data-i18n="foot_h">Let’s build what fits your business.</h2>
+        <p data-i18n="foot_p">Send over your current website link, store idea, or migration goals. I will help you choose between a business website, a Shopify store, or moving an existing site onto Shopify.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:arakelyanlusvard@gmail.com" data-i18n="foot_email_btn">Email arakelyanlusvard@gmail.com</a>
+          <a class="btn teal" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">Telegram @Lusvard_Arakelyan</a>
+        </div>
+      </div>
+      <div class="flinks">
+        <a class="flink" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">
+          <span class="ic">TG</span>
+          <span>@Lusvard_Arakelyan<small data-i18n="tg_sub">Telegram — direct &amp; quick replies</small></span>
+        </a>
+        <a class="flink" href="mailto:arakelyanlusvard@gmail.com">
+          <span class="ic">@</span>
+          <span>arakelyanlusvard@gmail.com<small data-i18n="em_sub">Email — project briefs &amp; website links</small></span>
+        </a>
+        <a class="flink" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener">
+          <span class="ic">UW</span>
+          <span>Upwork Profile<small data-i18n="uw_sub">Milestone-backed freelance engagements</small></span>
+        </a>
+        <a class="flink" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener">
+          <span class="ic">IN</span>
+          <span>LinkedIn<small>linkedin.com/in/lusvard</small></span>
+        </a>
+        <a class="flink" href="https://github.com/Lusvard-A" target="_blank" rel="noopener">
+          <span class="ic">GH</span>
+          <span>GitHub<small>github.com/Lusvard-A</small></span>
+        </a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span id="yr"></span> Lusvard Arakelyan</span>
+      <span data-i18n="foot_tag">Websites · Shopify Storefronts · Website-to-Shopify Migrations</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mhTitle">
+  <div class="mod">
+    <button class="x" id="ovx" type="button" aria-label="Close modal">✕</button>
+    <div id="vh"></div>
+    <div class="mh" id="mh"></div>
+    <div class="shots" id="shots"></div>
   </div>
 </div>
 
-<!-- 2. Quick Order / Brief Popup -->
-<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="omTitle">
-  <div class="modal-card narrow">
-    <div class="modal-head">
-      <h3 id="omTitle" data-t="om_title"></h3>
-      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <div class="modal-body">
-      <p style="margin:0 0 14px;color:var(--muted);font-size:.92rem" data-t="om_sub"></p>
-      <div class="form-grid">
-        <div class="field">
-          <label for="fBiz" data-t="om_biz_l"></label>
-          <select id="fBiz"></select>
-        </div>
-        <div class="field">
-          <label for="fPlan" data-t="om_plan_l"></label>
-          <select id="fPlan"></select>
-        </div>
-        <div class="field">
-          <label for="fNote" data-t="om_note_l"></label>
-          <textarea id="fNote" rows="3"></textarea>
-        </div>
-        <div class="btns" style="margin-top:4px">
-          <button class="btn gold" type="button" id="sendTg" style="flex:1" data-t="om_send_tg"></button>
-          <button class="btn outline" type="button" id="sendMail" style="flex:1" data-t="om_send_mail"></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 3. How It Works / FAQ Popup -->
-<div class="modal-backdrop" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
-  <div class="modal-card narrow">
-    <div class="modal-head">
-      <h3 id="fmTitle" data-t="fm_title"></h3>
-      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="faq-list" id="faqList"></div>
-      <div class="btns" style="margin-top:18px">
-        <button class="btn gold" type="button" id="faqToOrder" style="width:100%" data-t="cta_order"></button>
-      </div>
-    </div>
-  </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full size screenshot">
+  <button class="x" id="lbx" type="button" aria-label="Close image">✕</button>
+  <img id="lbimg" src="" alt="Screenshot preview">
 </div>
 
 <script>
-/* ============ SETTINGS: edit these ============ */
-const IMG_BASE = "";
-const PORTRAIT = "Professional Corporate Portrait.png";
-const CONTACT = {
-  telegram: "https://t.me/Lusvard_Arakelyan",
-  email: "arakelyanlusvard@gmail.com",
-  linkedin: "https://www.linkedin.com/in/lusvard/",
-  upwork: "https://www.upwork.com/freelancers/~01661c751ca5ed8c4e",
-  github: "https://github.com/Lusvard-A"
+const S1110 = t => "Screenshot 2026-11-10 " + t + ".png";
+const S1204 = t => "Screenshot 2026-12-04 " + t + ".png";
+const S1205 = t => "Screenshot 2026-12-05 " + t + ".png";
+const S1209 = t => "Screenshot 2026-12-09 " + t + ".png";
+const S1112 = t => "Screenshot 2026-11-12 " + t + ".png";
+
+const UI = {
+  en: {
+    nav_value: "What It Brings",
+    nav_projects: "Projects",
+    nav_pricing: "Pricing",
+    nav_contact: "Contact",
+    nav_cta: "Get in Touch",
+    hero_badge: "Business Websites & Shopify Storefronts",
+    hero_title: "I build websites <span>and Shopify stores</span> — including site-to-Shopify migrations.",
+    hero_desc: "Whether you need a business website with booking and QR menus, a custom <strong>Shopify storefront</strong>, or want to <strong>turn your existing website into a Shopify store</strong> with custom Liquid sections, fast mobile UX, and clear pricing — I handle both end to end.",
+    hero_cred: "Trained in <strong>Shopify store &amp; website development at Success Academy</strong>, backed by individual case studies, custom Liquid builds, and hands-on client projects.",
+    btn_projects: "Browse Projects",
+    btn_pricing: "View Pricing",
+    btn_contact: "Contact Me",
+    val_h: "What it brings to your business",
+    val_p: "Everything in one view by default — or filter to <strong>Shopify Storefronts</strong> or <strong>Websites &amp; Migration</strong>.",
+    proj_h: "Projects & walkthroughs",
+    proj_p: "Click any project card to watch its walkthrough video or inspect full-size screenshots.",
+    price_h: "Pricing & packages",
+    price_p: "Transparent packages for Shopify storefronts, custom Liquid work, business websites, and moving a site onto Shopify.",
+    cmp_h: "Two main ways to launch: Website vs. Shopify Store",
+    cmp_p: "A simple comparison to help you choose the right format for your business.",
+    cmp1_tag: "Option 1 · Website / Catalog",
+    cmp1_price: "100,000 – 150,000 AMD",
+    cmp1_title: "Showcase Website / Product Catalog",
+    cmp1_items: [
+      "<strong>Best for:</strong> Presenting your products or jewelry cleanly by category, taking orders via direct message/inquiry form, or accepting payments via <strong>Link Pay</strong>.",
+      "<strong>No monthly subscription fees:</strong> You only pay a small annual fee for your domain name.",
+      "<strong>Delivery time:</strong> 5–7 business days."
+    ],
+    cmp2_tag: "Option 2 · Full E-Commerce",
+    cmp2_price: "From 250,000 AMD",
+    cmp2_title: "Full Shopify Online Store",
+    cmp2_items: [
+      "<strong>Best for:</strong> Active, automated online sales with a shopping cart, card payments, automatic shipping calculation, and inventory management.",
+      "<strong>Costs:</strong> Shopify monthly subscription (starting from <strong>~$29/month</strong>) + one-time build cost depending on catalog size.",
+      "<strong>Delivery time:</strong> 14+ business days, depending on store scope."
+    ],
+    cmp_cred: "<strong>Background &amp; practice:</strong> Trained in Shopify store and website development at <strong>Success Academy</strong>, with individual case studies, custom Liquid work, and practical builds completed.",
+    f_all: "All",
+    f_shopify: "Shopify",
+    f_web: "Web & Migration",
+    f_all_proj: "All Projects",
+    f_shopify_proj: "Shopify Projects",
+    f_web_proj: "Web & Migration",
+    f_all_pkg: "All Packages",
+    f_shopify_pkg: "Shopify Pricing",
+    f_web_pkg: "Web & Migration",
+    sub_all: "All",
+    result_lbl: "Result:",
+    walkthrough_lbl: "Walkthrough + Shots",
+    gallery_lbl: "Screenshot Gallery",
+    shots_word: "shots",
+    track_shopify: "Shopify",
+    track_web: "Web / Migration",
+    foot_h: "Let’s build what fits your business.",
+    foot_p: "Send over your current website link, store idea, or migration goals. I will help you choose between a business website, a Shopify store, or moving an existing site onto Shopify.",
+    foot_email_btn: "Email arakelyanlusvard@gmail.com",
+    tg_sub: "Telegram — direct & quick replies",
+    em_sub: "Email — project briefs & website links",
+    uw_sub: "Milestone-backed freelance engagements",
+    foot_tag: "Websites · Shopify Storefronts · Website-to-Shopify Migrations"
+  },
+  ru: {
+    nav_value: "Польза для бизнеса",
+    nav_projects: "Проекты",
+    nav_pricing: "Цены",
+    nav_contact: "Контакты",
+    nav_cta: "Связаться",
+    hero_badge: "Сайты для бизнеса и магазины на Shopify",
+    hero_title: "Создаю сайты <span>и магазины на Shopify</span> — включая перенос сайтов на Shopify.",
+    hero_desc: "Нужен сайт с онлайн-записью и QR-меню, кастомный <strong>магазин на Shopify</strong> или <strong>перенос существующего сайта на Shopify</strong> с индивидуальными Liquid-секциями, быстрой мобильной версией и понятной ценой — я закрываю задачу под ключ.",
+    hero_cred: "Прошла обучение по <strong>созданию Shopify-магазинов и веб-разработке в Success Academy</strong> — с выполнением индивидуальных кейс-проектов, Liquid-секций и коммерческих сайтов.",
+    btn_projects: "Смотреть проекты",
+    btn_pricing: "Тарифы и цены",
+    btn_contact: "Написать мне",
+    val_h: "Что это дает вашему бизнесу",
+    val_p: "Все направления в одном блоке — или выберите фильтр <strong>Shopify</strong> либо <strong>Сайты и перенос</strong>.",
+    proj_h: "Проекты и видеообзоры",
+    proj_p: "Нажмите на любую карточку, чтобы посмотреть видеообзор или открыть скриншоты в полном размере.",
+    price_h: "Цены и пакеты",
+    price_p: "Прозрачные пакеты на запуск Shopify-магазина, доработку Liquid, бизнес-сайты и перенос сайта на Shopify.",
+    cmp_h: "Два основных варианта запуска: Сайт или Shopify",
+    cmp_p: "Простое сравнение, чтобы выбрать формат, который подходит именно вашему бизнесу.",
+    cmp1_tag: "Вариант 1 · Сайт / Каталог",
+    cmp1_price: "100,000 – 150,000 драм",
+    cmp1_title: "Представительский сайт / Каталог",
+    cmp1_items: [
+      "<strong>Подходит, если:</strong> Нужно красиво представить товары или украшения по категориям, принимать заказы через сообщения/заявку или оплату через <strong>Link Pay</strong>.",
+      "<strong>Без ежемесячной подписки:</strong> Вы оплачиваете только символическую годовую стоимость домена.",
+      "<strong>Срок разработки:</strong> 5–7 рабочих дней."
+    ],
+    cmp2_tag: "Вариант 2 · Полноценный магазин",
+    cmp2_price: "От 250,000 драм",
+    cmp2_title: "Полноценный онлайн-магазин на Shopify",
+    cmp2_items: [
+      "<strong>Подходит, если:</strong> Нужны активные автоматизированные продажи с корзиной, оплатой картой, авторасчетом доставки и управлением складом.",
+      "<strong>Стоимость:</strong> Ежемесячная подписка Shopify (от <strong>~$29/мес.</strong>) + стоимость разработки в зависимости от объема ассортимента.",
+      "<strong>Срок разработки:</strong> от 14 рабочих дней в зависимости от объема сайта."
+    ],
+    cmp_cred: "<strong>Обучение и практика:</strong> Освоила разработку Shopify-магазинов и сайтов в <strong>Success Academy</strong> — за плечами индивидуальные кейс-проекты, кастомный Liquid и практические работы.",
+    f_all: "Все",
+    f_shopify: "Shopify",
+    f_web: "Сайты и перенос",
+    f_all_proj: "Все проекты",
+    f_shopify_proj: "Проекты Shopify",
+    f_web_proj: "Сайты и перенос",
+    f_all_pkg: "Все пакеты",
+    f_shopify_pkg: "Цены Shopify",
+    f_web_pkg: "Сайты и перенос",
+    sub_all: "Все",
+    result_lbl: "Результат:",
+    walkthrough_lbl: "Видео + скриншоты",
+    gallery_lbl: "Галерея скриншотов",
+    shots_word: "фото",
+    track_shopify: "Shopify",
+    track_web: "Сайт / Перенос",
+    foot_h: "Давайте создадим решение под ваш бизнес.",
+    foot_p: "Отправьте ссылку на текущий сайт, идею магазина или задачу по переносу. Помогу выбрать между бизнес-сайтом, магазином на Shopify или миграцией.",
+    foot_email_btn: "Написать на arakelyanlusvard@gmail.com",
+    tg_sub: "Telegram — быстрый прямой ответ",
+    em_sub: "Email — брифы и ссылки на проекты",
+    uw_sub: "Профиль Upwork — безопасные этапы",
+    foot_tag: "Сайты · Магазины Shopify · Перенос сайтов на Shopify"
+  },
+  hy: {
+    nav_value: "Առավելություններ",
+    nav_projects: "Նախագծեր",
+    nav_pricing: "Գներ",
+    nav_contact: "Կապ",
+    nav_cta: "Կապ հաստատել",
+    hero_badge: "Բիզնես կայքեր և Shopify խանութներ",
+    hero_title: "Ստեղծում եմ կայքեր <span>և Shopify խանութներ</span> — ներառյալ կայքերի տեղափոխում Shopify։",
+    hero_desc: "Անկախ նրանից՝ ձեզ անհրաժեշտ է առցանց ամրագրումով և QR մենյուով բիզնես կայք, <strong>Shopify առցանց խանութ</strong>, թե ցանկանում եք <strong>ձեր գործող կայքը տեղափոխել Shopify</strong>՝ Liquid հատուկ բաժիններով և արագ մոբայլ տարբերակով, ես իրականացնում եմ ամբողջ գործընթացը։",
+    hero_cred: "<strong>Shopify խանութների և կայքերի ստեղծումը սովորել եմ Success Academy-ում</strong>՝ իրականացնելով անհատական քեյս-նախագծեր, Liquid լուծումներ և պրակտիկ աշխատանքներ։",
+    btn_projects: "Դիտել նախագծերը",
+    btn_pricing: "Տեսնել գները",
+    btn_contact: "Կապվել ինձ հետ",
+    val_h: "Ինչ է սա տալիս ձեր բիզնեսին",
+    val_p: "Ամեն ինչ մեկ տեղում՝ կամ ընտրեք <strong>Shopify</strong> և <strong>Կայքեր ու տեղափոխում</strong> բաժինները։",
+    proj_h: "Նախագծեր և տեսանյութեր",
+    proj_p: "Սեղմեք ցանկացած քարտի վրա՝ դիտելու տեսանյութը կամ ամբողջական էկրանակադրերը։",
+    price_h: "Գներ և փաթեթներ",
+    price_p: "Հստակ փաթեթներ Shopify խանութների, Liquid լուծումների, բիզնես կայքերի և Shopify տեղափոխման համար։",
+    cmp_h: "Երկու հիմնական տարբերակ՝ Կայք / Կատալոգ, թե՞ Shopify խանութ",
+    cmp_p: "Պարզ համեմատություն, որը կօգնի ընտրել ձեր բիզնեսին համապատասխան տարբերակը։",
+    cmp1_tag: "Տարբերակ 1 · Կայք / Կատալոգ",
+    cmp1_price: "100,000 – 150,000 դրամ",
+    cmp1_title: "Ներկայացուցչական կայք / Կատալոգ",
+    cmp1_items: [
+      "<strong>Հարմար է, եթե՝</strong> ցանկանում եք ապրանքները կամ զարդերը գեղեցիկ և դասավորված ներկայացնել ըստ բաժինների, ընդունել պատվերներ հաղորդագրության/հայտի միջոցով կամ վճարում ստանալ <strong>Link Pay</strong>-ով։",
+      "<strong>Չունի ամսական բաժանորդագրության վճարներ՝</strong> վճարում եք միայն դոմենի տարեկան սիմվոլիկ գումարը։",
+      "<strong>Պատրաստման ժամկետը՝</strong> 5–7 աշխատանքային օր։"
+    ],
+    cmp2_tag: "Տարբերակ 2 · Ամբողջական խանութ",
+    cmp2_price: "Սկսած 250,000 դրամից",
+    cmp2_title: "Ամբողջական Shopify օնլայն խանութ",
+    cmp2_items: [
+      "<strong>Հարմար է, եթե՝</strong> ուզում եք ակտիվ ավտոմատացված վաճառքներ՝ զամբյուղով, քարտային վճարումներով, առաքման ավտոմատ հաշվարկով և պահեստի կառավարմամբ։",
+      "<strong>Արժեքը՝</strong> գործում է Shopify-ի ամսական բաժանորդագրությունը (սկսած <strong>~$29/ամսական</strong>) + պատրաստման արժեքը՝ կախված տեսականու ծավալից։",
+      "<strong>Պատրաստման ժամկետը՝</strong> 14 աշխատանքային օր և ավել, կախված կայքի ծավալից։"
+    ],
+    cmp_cred: "<strong>Ուսուցում և պրակտիկա.</strong> Shopify խանութների և կայքերի մշակումը սովորել եմ <strong>Success Academy-ում</strong>՝ իրականացնելով անհատական քեյս-նախագծեր, Liquid լուծումներ և պրակտիկ նախագծեր։",
+    f_all: "Բոլորը",
+    f_shopify: "Shopify",
+    f_web: "Կայքեր և տեղափոխում",
+    f_all_proj: "Բոլոր նախագծերը",
+    f_shopify_proj: "Shopify նախագծեր",
+    f_web_proj: "Կայքեր և տեղափոխում",
+    f_all_pkg: "Բոլոր փաթեթները",
+    f_shopify_pkg: "Shopify գներ",
+    f_web_pkg: "Կայքեր և տեղափոխում",
+    sub_all: "Բոլորը",
+    result_lbl: "Արդյունք՝",
+    walkthrough_lbl: "Տեսանյութ + նկարներ",
+    gallery_lbl: "Նկարների պատկերասրահ",
+    shots_word: "նկար",
+    track_shopify: "Shopify",
+    track_web: "Կայք / Տեղափոխում",
+    foot_h: "Ստեղծենք ձեր բիզնեսին համապատասխան լուծում։",
+    foot_p: "Ուղարկեք ձեր գործող կայքի հղումը, խանութի գաղափարը կամ տեղափոխման նպատակները։ Կօգնեմ ընտրել լավագույն տարբերակը։",
+    foot_email_btn: "Գրել arakelyanlusvard@gmail.com",
+    tg_sub: "Telegram — արագ ուղիղ պատասխան",
+    em_sub: "Email — նախագծի մանրամասներ",
+    uw_sub: "Upwork պրոֆիլ — ապահով փուլային աշխատանք",
+    foot_tag: "Կայքեր · Shopify խանութներ · Կայքերի տեղափոխում Shopify"
+  }
 };
-/* ============================================== */
 
-const SITE = "https://lusvard-a.github.io/";
-const S = (d, codes) => codes.map(c => `Screenshot ${d} ${c}.png`);
-const D4 = "2026-12-04", N12 = "2026-11-12", D5 = "2026-12-05";
-
-const GROUPS = [
-  { id:"beauty",
-    items:[
-      {id:"aesthetic", type:"web",  url:SITE+"aesthetic/",       imgs:S(D4,["181405","181514","181528","181549","181601","181634"])},
-      {id:"salon",     type:"web",  url:SITE+"Maison-Rosavelle/",imgs:S(N12,["011541","011557","011633","011703","011728","011739"])},
-      {id:"cosmo",     type:"web",  url:SITE+"cosmetology/",     imgs:S(D4,["174026","174213","174224","174234","174514"])},
-      {id:"bbook",     type:"book", url:SITE+"beauty/",          imgs:S(D4,["183811","232837","232922"])}
-    ]},
-  { id:"dental",
-    items:[
-      {id:"dam",   type:"web",  url:SITE+"dental-clinic-am/", imgs:S(D4,["182359","182429","182438","182455"])},
-      {id:"den",   type:"web",  url:SITE+"dental-clinic-en/", imgs:S(D4,["183156","183213","183236","183256","183305"])},
-      {id:"dent",  type:"web",  url:SITE+"dentist/",          imgs:S(D4,["224554","224606","224621"])},
-      {id:"cbook", type:"book", url:SITE+"clinic-booking/",   imgs:S(D4,["183720","183744","184909","184919"])}
-    ]},
-  { id:"cafe",
-    items:[
-      {id:"cafe", type:"web", url:SITE+"cafe/", imgs:S(N12,["012006","012029","012055","012117","012127","012205"])},
-      {id:"qr",   type:"qr",  url:"",            imgs:S(D4,["175005","175012","175019","175027"])}
-    ]},
-  { id:"events",
-    items:[
-      {id:"events", type:"web", url:SITE+"events-planning/", imgs:S(D5,["014146","014219","014239","014256","014310","014335"])}
-    ]}
+const BENEFITS = [
+  {
+    track: "shopify",
+    badge: { en: "Shopify & Migration", ru: "Shopify и перенос", hy: "Shopify և տեղափոխում" },
+    h: { en: "Website-to-Shopify Migration", ru: "Перенос сайта на Shopify", hy: "Կայքի տեղափոխում Shopify" },
+    p: {
+      en: "Move an existing brand website or product catalog onto Shopify while keeping your visual identity and upgrading checkout.",
+      ru: "Перенос существующего сайта или каталога на Shopify с сохранением фирменного стиля и удобным оформлением заказа.",
+      hy: "Գործող կայքի կամ կատալոգի տեղափոխում Shopify՝ պահպանելով բրենդի ոճը և բարելավելով վճարման գործընթացը։"
+    },
+    fx: {
+      en: "Lets you sell directly with native cart, payments, and inventory.",
+      ru: "Полноценные продажи со встроенной корзиной, оплатой и учетом остатков.",
+      hy: "Թույլ է տալիս վաճառել անմիջապես զամբյուղով, վճարումներով և պահեստի կառավարմամբ։"
+    }
+  },
+  {
+    track: "shopify",
+    badge: { en: "Shopify Storefronts", ru: "Магазины Shopify", hy: "Shopify խանութներ" },
+    h: { en: "Custom Liquid Sections", ru: "Кастомные Liquid-секции", hy: "Հատուկ Liquid բաժիններ" },
+    p: {
+      en: "Tailored sections, size charts, sliders, and templates that remain editable inside the Shopify theme customizer.",
+      ru: "Индивидуальные блоки, таблицы размеров, слайдеры и шаблоны, которые легко редактировать в редакторе тем Shopify.",
+      hy: "Անհատական բաժիններ, չափսերի աղյուսակներ և սլայդերներ, որոնք հեշտությամբ խմբագրվում են Shopify-ում։"
+    },
+    fx: {
+      en: "Gives your team full control without breaking layout or mobile UX.",
+      ru: "Команда может обновлять контент без риска сломать верстку.",
+      hy: "Ձեր թիմը կարող է փոփոխել բովանդակությունը առանց դիզայնը վնասելու։"
+    }
+  },
+  {
+    track: "shopify",
+    badge: { en: "Shopify Storefronts", ru: "Магазины Shopify", hy: "Shopify խանութներ" },
+    h: { en: "Conversion & Mobile Speed", ru: "Конверсия и мобильная скорость", hy: "Կոնվերսիա և մոբայլ արագություն" },
+    p: {
+      en: "Clean product grids, sticky add-to-cart flows, and lightweight code tuned for mobile shoppers.",
+      ru: "Аккуратные сетки товаров, удобная кнопка покупки и легкий код, оптимизированный под смартфоны.",
+      hy: "Մաքուր ապրանքային ցանցեր, հարմար զամբյուղի կոճակներ և թեթև կոդ՝ մոբայլ գնորդների համար։"
+    },
+    fx: {
+      en: "Reduces drop-off on product and collection pages.",
+      ru: "Снижает отказы на страницах товаров и коллекций.",
+      hy: "Նվազեցնում է հաճախորդների կորուստը ապրանքների էջերում։"
+    }
+  },
+  {
+    track: "web",
+    badge: { en: "Websites & Booking", ru: "Сайты и запись", hy: "Կայքեր և ամրագրում" },
+    h: { en: "Booking Flows & QR Menus", ru: "Онлайн-запись и QR-меню", hy: "Առցանց ամրագրում և QR մենյու" },
+    p: {
+      en: "Clear service pages, online appointment flows, and instant QR menus designed for phones and social profiles.",
+      ru: "Понятные страницы услуг, онлайн-запись и быстрые QR-меню для смартфонов и соцсетей.",
+      hy: "Հստակ ծառայությունների էջեր, առցանց ամրագրում և արագ QR մենյուներ՝ հեռախոսների և սոցցանցերի համար։"
+    },
+    fx: {
+      en: "Helps visitors book or browse menus without friction.",
+      ru: "Посетители записываются или открывают меню в пару касаний.",
+      hy: "Այցելուները հեշտությամբ ամրագրում են կամ դիտում մենյուն։"
+    }
+  },
+  {
+    track: "web",
+    badge: { en: "Websites & Migration", ru: "Сайты и перенос", hy: "Կայքեր և տեղափոխում" },
+    h: { en: "Ready to Scale into Shopify", ru: "Готовность к росту в Shopify", hy: "Պատրաստ է անցնել Shopify-ի" },
+    p: {
+      en: "Start with a fast business website today and transition smoothly into Shopify whenever you add online sales.",
+      ru: "Начните с быстрого бизнес-сайта сегодня и плавно перейдите на Shopify, когда запустите онлайн-продажи.",
+      hy: "Սկսեք արագ բիզնես կայքով այսօր և հեշտությամբ տեղափոխվեք Shopify, երբ ավելացնեք առցանց վաճառք։"
+    },
+    fx: {
+      en: "Protects your brand assets as your business grows.",
+      ru: "Сохраняет структуру и стиль бренда по мере роста бизнеса.",
+      hy: "Պահպանում է ձեր բրենդի տեսքը բիզնեսի աճին զուգընթաց։"
+    }
+  },
+  {
+    track: "web",
+    badge: { en: "Websites & Booking", ru: "Сайты и запись", hy: "Կայքեր և ամրագրում" },
+    h: { en: "Multilingual & Mobile-First", ru: "Мультиязычность и Mobile-First", hy: "Բազմալեզու և Mobile-First" },
+    p: {
+      en: "Layouts built for quick loading on mobile screens with support for Armenian, Russian, and English.",
+      ru: "Быстрая загрузка на телефонах и поддержка армянского, русского и английского языков.",
+      hy: "Արագ բեռնում հեռախոսների վրա՝ հայերեն, ռուսերեն և անգլերեն լեզուների աջակցությամբ։"
+    },
+    fx: {
+      en: "Meets local and international customers where they browse.",
+      ru: "Удобно как для локальных, так и для зарубежных клиентов.",
+      hy: "Հարմար է ինչպես տեղական, այնպես էլ միջազգային հաճախորդների համար։"
+    }
+  }
 ];
 
-const T = {
-hy:{
- nav_about:"Ինչ եմ անում", nav_work:"Աշխատանքներ", nav_prices:"Գներ", nav_how:"Ինչպես է աշխատում", nav_contact:"Կապ",
- hero_badge:"ՀԱՅ · РУС · ENG · Փոքր բիզնեսի համար",
- hero_h:"Կայքեր, որոնք այցելուներին դարձնում են հաճախորդներ",
- hero_p:"Ես պատրաստում եմ արագ, գեղեցիկ և հեռախոսով հարմար մեկ էջանի կայքեր փոքր բիզնեսների համար՝ ամրագրմամբ, popup պատուհաններով և QR մենյուով։",
- cta_work:"Տեսնել աշխատանքները", cta_order:"Պատվիրել կայք", cta_how:"Ինչպես է աշխատում",
- about_h:"Ինչ եմ անում և ինչ է փոխվում ձեր բիզնեսում",
- about_p:"Յուրաքանչյուր կայք պատրաստվում է ձեր բիզնեսի համար՝ մեկ հստակ նպատակով՝ ավելի շատ գրանցումներ և ավելի քիչ ավելորդ զանգեր։",
- fx:"Ազդեցություն՝",
- points:[
-  ["Մեկ էջ՝ ամբողջ բիզնեսը","Ծառայություններ, գներ, լուսանկարներ և կոնտակտներ՝ մեկ հստակ էջում։","Հաճախորդը մի քանի վայրկյանում հասկանում է, թե ինչ եք անում։"],
-  ["Առցանց ամրագրում","Հաճախորդն ընտրում է ծառայությունն ու ժամը առանց զանգի։","Քիչ բաց թողնված զանգեր և ավելի լցված օրացույց։"],
-  ["Երեք լեզու","Հայերեն, ռուսերեն և անգլերեն՝ տեղացիների ու զբոսաշրջիկների համար։","Ավելի շատ հաճախորդ՝ առանց լեզվական խոչընդոտի։"],
-  ["Հարմար հեռախոսից","Կայքը կատարյալ է աշխատում հեռախոսի վրա, որտեղից գալիս է հաճախորդների մեծ մասը։","Այցելուն չի հեռանում և շուտ է կապվում ձեզ հետ։"]
- ],
- work_h:"Կայքեր ըստ բիզնեսի տեսակի",
- work_p:"Ընտրեք ձեր ոլորտը, սեղմեք նախագծի վրա՝ դիտելու էկրանի պատկերները, նկարագրությունը և կենդանի տարբերակը։",
- filter_all:"Բոլորը",
- g_build:"Ինչ եմ պատրաստում", g_fx:"Ինչ է փոխվում", g_details:"Մանրամասն →",
- b_web:"Կայք", b_book:"Ամրագրում", b_qr:"QR մենյու",
- preview_btn:"Դիտել նախագիծը", open_web:"Բացել կայքը", open_book:"Բացել ամրագրումը", order_similar:"Ուզում եմ նման կայք",
- shots_word:"նկար",
- groups:{
-  beauty:["Գեղեցկություն և էսթետիկա","Նրբագեղ կայքեր սրահների, կոսմետոլոգների և էսթետիկ ստուդիաների համար՝ ծառայություններով, աշխատանքների պատկերասրահով և ամրագրմամբ։","Գեղեցիկ առաջին տպավորությունը վստահություն է ստեղծում, իսկ ամրագրումը հաճախորդին թողնում է մեկ սեղմումից այն կողմ։"],
-  dental:["Ատամնաբուժություն և կլինիկաներ","Հանգիստ, վստահություն ներշնչող կայքեր ատամնաբուժարանների և կլինիկաների համար՝ բժիշկներ, ծառայություններ, գրանցում։","Հիվանդն ավելի արագ է վստահում և գրանցվում առցանց, իսկ ընդունարանն ավելի քիչ է ծանրաբեռնվում։"],
-  cafe:["Սրճարաններ և ռեստորաններ","Սրճարանի կայք՝ մենյուով, մթնոլորտի լուսանկարներով և QR մենյուով սեղանների համար։","Հյուրը մենյուն տեսնում է հեռախոսից, սպասարկումն արագանում է, իսկ տպագիր մենյուների ծախսը նվազում է։"],
-  events:["Միջոցառումների կազմակերպում","Կայքեր միջոցառումների կազմակերպիչների համար՝ փաթեթներ, պատկերասրահ և հայտի ձև։","Հաճախորդը տեսնում է ձեր աշխատանքի մակարդակը և հեշտությամբ թողնում հայտ։"]
- },
- items:{
-  aesthetic:{title:"Էսթետիկ ստուդիա",desc:"Պրեմիում մեկ էջանի կայք էսթետիկ բժշկության և խնամքի կենտրոնի համար՝ պրոցեդուրաների ցանկով, արդյունքներով և արագ գրանցմամբ։",pts:["Ծառայությունների և գների հստակ բաժիններ","Մինչև/հետո պատկերասրահ և վստահության բլոկ","Արագ կապ և առցանց գրանցման կոճակ"]},
-  salon:{title:"Գեղեցկության սրահ (Maison Rosavelle)",desc:"Նրբաճաշակ կայք գեղեցկության սրահի համար՝ վարսահարդարման, մատնահարդարման և խնամքի ծառայությունների ներկայացմամբ։",pts:["Բրենդային էսթետիկ դիզայն և լուսանկարներ","Ծառայությունների փաթեթներ և հաճախորդների կարծիքներ","Հարմար հեռախոսային նավիգացիա"]},
-  cosmo:{title:"Կոսմետոլոգի անձնական էջ",desc:"Անհատական կոսմետոլոգի ներկայացուցչական կայք՝ մասնագիտական փորձի, խնամքի ծրագրերի և խորհրդատվության ամրագրմամբ։",pts:["Մասնագետի ներկայացում և սերտիֆիկատներ","Խնամքի պրոցեդուրաների մանրամասն նկարագրություն","Անմիջական գրանցում խորհրդատվության համար"]},
-  bbook:{title:"Ամրագրում՝ գեղեցկության սրահ",desc:"Առանձին արագ ամրագրման համակարգ սրահների համար՝ մասնագետի, ծառայության և հարմար ժամի ընտրությամբ։",pts:["Քայլ առ քայլ ծառայության և ժամի ընտրություն","Աշխատում է առանց զանգերի 24/7","Կատարյալ հարմարեցված սմարթֆոնների համար"]},
-  dam:{title:"Ատամնաբուժարան (հայերեն)",desc:"Ժամանակակից ատամնաբուժական կլինիկայի կայք հայերենով՝ բուժման ուղղություններով, բժիշկների թիմով և գրանցման ձևով։",pts:["Բուժման բոլոր ծառայությունները մեկ էջում","Բժիշկների ներկայացում՝ վստահություն ձևավորելու համար","Արագ հայտ ընդունարանին"]},
-  den:{title:"Ատամնաբուժարան (անգլերեն)",desc:"Միջազգային և տուրիստական հաճախորդների համար նախատեսված անգլերեն կլինիկայի կայք՝ հստակ գներով և կոնտակտներով։",pts:["Հարմար է արտասահմանցի հաճախորդների համար","Ծառայությունների և երաշխիքների հստակ կառուցվածք","Քարտեզ, աշխատանքային ժամեր և մեկ սեղմումով կապ"]},
-  dent:{title:"Անհատ ատամնաբույժ",desc:"Կոկիկ և վստահելի կայք անհատ բժիշկ-ատամնաբույժի համար՝ կենտրոնացած անձնական մոտեցման և արագ կապի վրա։",pts:["Բժշկի փորձի և մոտեցման ներկայացում","Հաճախ տրվող հարցեր և պատասխաններ","Արագ գրանցում հեռախոսից"]},
-  cbook:{title:"Ամրագրում՝ բժշկական կլինիկա",desc:"Բժշկական կլինիկայի առցանց գրանցման մոդուլ՝ բաժանմունքի, բժշկի և այցի ժամի հարմար ընտրությամբ։",pts:["Նվազեցնում է ընդունարանի զանգերի ծանրաբեռնվածությունը","Հստակ հաստատում հաճախորդի համար","Հարմար է ցանկացած էկրանի չափի համար"]},
-  cafe:{title:"Սրճարան և հացատուն",desc:"Ջերմ մթնոլորտով սրճարանի կայք՝ ֆիրմային ուտեստների ցուցադրությամբ, հասցեով և սեղանի ամրագրման հնարավորությամբ։",pts:["Մթնոլորտային լուսանկարներ և հիմնական մենյու","Աշխատանքային ժամեր և քարտեզի հղում","Հարմար դիտում զբոսաշրջիկների համար"]},
-  qr:{title:"QR մենյու սեղանների համար",desc:"Արագ բացվող թվային մենյու սեղանի QR կոդից՝ կատեգորիաներով, նկարներով և գներով՝ առանց հավելված ներբեռնելու։",pts:["Բացվում է վայրկենապես սմարթֆոնի տեսախցիկով","Հեշտ թարմացվող գներ և տեսականի","Խնայում է տպագրության ծախսերը"]},
-  events:{title:"Միջոցառումների պլանավորում",desc:"Տպավորիչ կայք միջոցառումների և հարսանիքների կազմակերպիչների համար՝ փաթեթներով, պորտֆոլիոյով և հայտի ձևով։",pts:["Ծառայությունների փաթեթների համեմատություն","Իրականացված միջոցառումների պատկերասրահ","Հարմար հարցման ձև նոր հաճախորդների համար"]}
- },
- price_h:"Գներ", price_p:"Մեկ էջանի կայք՝ հստակ գին, առանց թաքնված վճարների։",
- best_tag:"Ամենապահանջվածը",
- choose_plan:"Ընտրել փաթեթը",
- plans:[
-  {n:"Ամրագրում",p:"50,000",f:["Ամրագրման էջ","Ծառայություններ և ժամեր","Հարմար հեռախոսից"]},
-  {n:"Հիմնական",p:"100,000",f:["Մեկ էջանի կայք","Ծառայություններ, պատկերասրահ","Քարտեզ և կոնտակտներ"]},
-  {n:"Popup + QR",p:"150,000",f:["Ամեն ինչ «Հիմնականից»","Popup պատուհաններ","QR կոդ"],best:true}
- ],
- price_note:"Գները նշված են հայկական դրամով (AMD)։",
- how_h:"Ինչպես է աշխատում",
- how_p:"Պարզ, արագ և հասկանալի գործընթաց՝ առաջին զրույցից մինչև պատրաստի կայք։",
- steps:[
-  ["01","Ընտրում ենք ձեր ձևաչափը","Քննարկում ենք ձեր բիզնեսը, ծառայությունները և որոշում՝ պետք է ամրագրում, մեկ էջանի կայք, թե Popup և QR մենյու։"],
-  ["02","Պատրաստում եմ կայքը","Հավաքում եմ բաժինները, լուսանկարները, գները և լեզվային տարբերակները՝ հարմարեցված հեռախոսի էկրանին։"],
-  ["03","Գործարկում և հղումներ","Կայքը դառնում է պատրաստ օգտագործման՝ Instagram-ի, քարտեզների, գովազդի և սեղանների QR կոդերի համար։"]
- ],
- faq_sub_h:"Հաճախ տրվող հարցեր",
- open_faq_btn:"Բացել ՀՏՀ պատուհանը",
- contact_h:"Սկսենք ձեր կայքից",
- contact_p:"Գրեք ինձ կամ ուղարկեք արագ հայտ՝ կքննարկենք ձեր բիզնեսը և կընտրենք լավագույն տարբերակը։",
- c_order:"Արագ հայտ", c_tg:"Telegram", c_mail:"Էլ. փոստ", c_li:"LinkedIn", c_uw:"Upwork", c_gh:"GitHub",
- foot:"Բոլոր իրավունքները պաշտպանված են",
- om_title:"Պատվիրել կայք", om_sub:"Ընտրեք ձեր բիզնեսի տեսակը և փաթեթը՝ պատրաստի հաղորդագրությունը կբացվի Telegram-ում կամ էլ. փոստում։",
- om_biz_l:"Բիզնեսի տեսակը", om_plan_l:"Նախընտրելի փաթեթը", om_note_l:"Կարճ նշում (ըստ ցանկության)",
- om_note_ph:"Օրինակ՝ ունեմ գեղեցկության սրահ Երևանում, ուզում եմ կայք + ամրագրում",
- om_send_tg:"Ուղարկել Telegram-ով", om_send_mail:"Ուղարկել Email-ով",
- fm_title:"Ինչպես ենք աշխատում · ՀՏՀ",
- faqs:[
-  ["1. Քանի՞ օրում է պատրաստվում կայքը","Սովորաբար 3–5 աշխատանքային օրում՝ կախված նյութերի և լեզուների քանակից։"],
-  ["2. Ի՞նչ է անհրաժեշտ սկսելու համար","Ձեր ծառայությունների ցանկը, գները, լուսանկարները (եթե ունեք) և կոնտակտային տվյալները։"],
-  ["3. Կայքը հարմա՞ր է հեռախոսի և Instagram-ի հղման համար","Այո, բոլոր կայքերը նախագծվում են առաջին հերթին սմարթֆոնների համար՝ Instagram-ի և քարտեզների հղումներից արագ բացվելու նպատակով։"],
-  ["4. Կարո՞ղ ենք ավելացնել 2 կամ 3 լեզու","Այո, կայքը կարող է ունենալ հայերեն, ռուսերեն և անգլերեն տարբերակներ՝ մեկ սեղմումով փոխելու հնարավորությամբ։"]
- ]
-},
-ru:{
- nav_about:"Что я делаю", nav_work:"Работы", nav_prices:"Цены", nav_how:"Как это работает", nav_contact:"Контакты",
- hero_badge:"ՀԱՅ · РУС · ENG · Для малого бизнеса",
- hero_h:"Сайты, которые превращают посетителей в записи",
- hero_p:"Делаю быстрые, красивые и удобные на телефоне одностраничные сайты для малого бизнеса — с онлайн-записью, всплывающими окнами и QR-меню.",
- cta_work:"Смотреть работы", cta_order:"Заказать сайт", cta_how:"Как это работает",
- about_h:"Что я делаю и что меняется в вашем бизнесе",
- about_p:"Каждый сайт создаётся под ваш бизнес с одной задачей: больше записей и меньше лишних звонков.",
- fx:"Эффект:",
- points:[
-  ["Одна страница — весь бизнес","Услуги, цены, фото и контакты на одной понятной странице.","Клиент за несколько секунд понимает, чем вы занимаетесь."],
-  ["Онлайн-запись","Клиент выбирает услугу и время без звонка.","Меньше пропущенных звонков и более заполненное расписание."],
-  ["Три языка","Армянский, русский и английский — для местных и туристов.","Больше клиентов без языкового барьера."],
-  ["Удобно с телефона","Сайт отлично работает на смартфоне, откуда приходит большинство клиентов.","Посетитель не уходит и быстрее связывается с вами."]
- ],
- work_h:"Сайты по типам бизнеса",
- work_p:"Выберите свою сферу и нажмите на проект, чтобы открыть скриншоты, краткое описание и живую версию.",
- filter_all:"Все проекты",
- g_build:"Что я делаю", g_fx:"Что меняется", g_details:"Подробнее →",
- b_web:"Сайт", b_book:"Запись", b_qr:"QR-меню",
- preview_btn:"Смотреть проект", open_web:"Открыть сайт", open_book:"Открыть запись", order_similar:"Хочу такой же сайт",
- shots_word:"фото",
- groups:{
-  beauty:["Красота и эстетика","Элегантные сайты для салонов, косметологов и эстетических студий: услуги, галерея работ и онлайн-запись.","Красивое первое впечатление вызывает доверие, а запись оказывается в одном клике от клиента."],
-  dental:["Стоматология и клиники","Спокойные, внушающие доверие сайты для стоматологий и клиник: врачи, услуги, запись на приём.","Пациент быстрее доверяет и записывается онлайн, а регистратура меньше загружена."],
-  cafe:["Кафе и рестораны","Сайт кафе с меню, фото атмосферы и QR-меню для столиков.","Гость смотрит меню в телефоне, обслуживание ускоряется, а расходы на печатные меню сокращаются."],
-  events:["Организация мероприятий","Сайты для организаторов мероприятий: пакеты, галерея и форма заявки.","Клиент видит уровень вашей работы и легко оставляет заявку."]
- },
- items:{
-  aesthetic:{title:"Эстетическая студия",desc:"Премиальный одностраничный сайт для центра эстетической медицины с прайсом процедур, результатами и быстрой записью.",pts:["Чёткие блоки услуг и стоимости","Галерея работ и блок доверия","Быстрая связь и кнопка онлайн-записи"]},
-  salon:{title:"Салон красоты (Maison Rosavelle)",desc:"Изящный сайт салона красоты с презентацией ухода за волосами, ногтевого сервиса и косметологии.",pts:["Фирменный эстетичный дизайн и галерея","Пакеты услуг и отзывы клиентов","Удобная мобильная навигация"]},
-  cosmo:{title:"Страница косметолога",desc:"Персональный сайт косметолога с описанием опыта, уходовых программ и записью на консультацию.",pts:["Презентация специалиста и сертификатов","Подробное описание процедур","Прямая запись на приём"]},
-  bbook:{title:"Онлайн-запись: салон красоты",desc:"Отдельная быстрая страница записи для салонов с выбором мастера, услуги и удобного времени.",pts:["Пошаговый выбор услуги и времени","Работает без звонков 24/7","Идеально адаптирована под смартфоны"]},
-  dam:{title:"Стоматология (армянский)",desc:"Современный сайт стоматологической клиники на армянском языке с направлениями лечения, командой врачей и записью.",pts:["Все услуги лечения на одной странице","Представление врачей для доверия пациентов","Быстрая заявка в регистратуру"]},
-  den:{title:"Стоматология (английский)",desc:"Англоязычный сайт клиники для иностранных пациентов и туристов с понятным прайсом и контактами.",pts:["Удобно для зарубежных клиентов","Чёткая структура услуг и гарантий","Карта, часы работы и связь в один клик"]},
-  dent:{title:"Частный стоматолог",desc:"Аккуратный и вызывающий доверие сайт частного врача-стоматолога с акцентом на личный подход и быструю связь.",pts:["Презентация опыта и подхода врача","Частые вопросы и ответы","Быстрая запись с телефона"]},
-  cbook:{title:"Онлайн-запись: клиника",desc:"Модуль онлайн-записи для медицинской клиники с удобным выбором отделения, врача и времени визита.",pts:["Снижает нагрузку на телефон регистратуры","Понятное подтверждение для пациента","Адаптация под любой экран"]},
-  cafe:{title:"Кафе и пекарня",desc:"Тёплый атмосферный сайт кафе с витриной фирменных блюд, адресом и бронированием столиков.",pts:["Атмосферные фото и основное меню","Часы работы и ссылка на карту","Удобный просмотр для туристов"]},
-  qr:{title:"QR-меню для столиков",desc:"Быстрое цифровое меню по QR-коду на столике: категории, фото и цены без установки приложений.",pts:["Открывается мгновенно камерой смартфона","Легко обновлять цены и позиции","Экономия на печати бумажных меню"]},
-  events:{title:"Организация мероприятий",desc:"Эффектный сайт для организаторов праздников и свадеб с пакетами услуг, портфолио и формой заявки.",pts:["Сравнение пакетов организации","Галерея проведённых мероприятий","Удобная форма заявки для новых клиентов"]}
- },
- price_h:"Цены", price_p:"Одностраничный сайт: понятная цена без скрытых платежей.",
- best_tag:"Популярный выбор",
- choose_plan:"Выбрать тариф",
- plans:[
-  {n:"Запись",p:"50,000",f:["Страница записи","Услуги и время","Удобно на телефоне"]},
-  {n:"Базовый",p:"100,000",f:["Одностраничный сайт","Услуги, галерея","Карта и контакты"]},
-  {n:"Popup + QR",p:"150,000",f:["Всё из «Базового»","Всплывающие окна","QR-код"],best:true}
- ],
- price_note:"Цены указаны в армянских драмах (AMD).",
- how_h:"Как это работает",
- how_p:"Простой и понятный процесс от первого обсуждения до готового сайта.",
- steps:[
-  ["01","Выбираем формат","Обсуждаем ваш бизнес, услуги и решаем, нужен ли блок записи, одностраничный сайт или Popup + QR-меню."],
-  ["02","Собираю ваш сайт","Структурирую разделы, фото, цены и языки так, чтобы сайт был удобен и быстр на смартфоне."],
-  ["03","Запуск и ссылки","Сайт готов к работе для Instagram, карт, рекламы и QR-кодов на столиках."]
- ],
- faq_sub_h:"Частые вопросы",
- open_faq_btn:"Открыть окно FAQ",
- contact_h:"Начнём с вашего сайта",
- contact_p:"Напишите мне или оставьте быструю заявку — обсудим ваш бизнес и выберем лучший вариант.",
- c_order:"Быстрая заявка", c_tg:"Telegram", c_mail:"Email", c_li:"LinkedIn", c_uw:"Upwork", c_gh:"GitHub",
- foot:"Все права защищены",
- om_title:"Заказать сайт", om_sub:"Выберите сферу бизнеса и тариф — готовое сообщение откроется в Telegram или почте.",
- om_biz_l:"Тип бизнеса", om_plan_l:"Подходящий тариф", om_note_l:"Короткий комментарий (необязательно)",
- om_note_ph:"Например: салон красоты в Ереване, нужен сайт и онлайн-запись",
- om_send_tg:"Отправить в Telegram", om_send_mail:"Отправить на Email",
- fm_title:"Как мы работаем · Частые вопросы",
- faqs:[
-  ["1. Сколько дней занимает создание сайта?","Обычно 3–5 рабочих дней в зависимости от объёма материалов и количества языков."],
-  ["2. Что нужно для старта?","Список ваших услуг, цены, фотографии (если есть) и контакты для связи."],
-  ["3. Подходит ли сайт для рекламы и ссылки в Instagram?","Да, все сайты проектируются в первую очередь под смартфоны, чтобы мгновенно открываться из Instagram и карт."],
-  ["4. Можно ли сделать сайт на 2 или 3 языках?","Да, можно добавить армянский, русский и английский с удобным переключателем в шапке."]
- ]
-},
-en:{
- nav_about:"What I do", nav_work:"Work", nav_prices:"Prices", nav_how:"How it works", nav_contact:"Contact",
- hero_badge:"ՀԱՅ · РУС · ENG · Built for small business",
- hero_h:"Websites that turn visitors into bookings",
- hero_p:"I build fast, beautiful, phone-friendly one-page websites for small businesses — complete with online booking, preview popups, and QR menus.",
- cta_work:"Explore the work", cta_order:"Order a website", cta_how:"How it works",
- about_h:"What I do and what changes for your business",
- about_p:"Every site is built around your business with one goal: more bookings and fewer unnecessary phone calls.",
- fx:"Effect:",
- points:[
-  ["One page, whole business","Services, prices, photos and contacts on a single clear page.","Clients understand what you do within seconds."],
-  ["Online booking","Clients pick a service and a time without calling.","Fewer missed calls and a fuller calendar."],
-  ["Three languages","Armenian, Russian and English for locals and tourists alike.","More customers with no language barrier."],
-  ["Made for phones","The site works perfectly on a smartphone, where most clients arrive from.","Visitors stay longer and contact you sooner."]
- ],
- work_h:"Websites by type of business",
- work_p:"Filter by your industry and click any project to inspect screenshots, a short description, and the live version.",
- filter_all:"All industries",
- g_build:"What I build", g_fx:"What it changes", g_details:"Details →",
- b_web:"Website", b_book:"Booking", b_qr:"QR menu",
- preview_btn:"View project", open_web:"Open website", open_book:"Open booking", order_similar:"Request similar site",
- shots_word:"shots",
- groups:{
-  beauty:["Beauty & aesthetics","Elegant websites for salons, cosmetologists and aesthetic studios, with services, a gallery of work and online booking.","A beautiful first impression builds trust, and booking sits one tap away from the client."],
-  dental:["Dental & clinics","Calm, trustworthy websites for dental practices and clinics: doctors, services and appointment booking.","Patients trust faster and book online, and the front desk gets less overloaded."],
-  cafe:["Cafes & restaurants","A cafe website with the menu, atmosphere photos and a QR menu for the tables.","Guests read the menu on their phone, service gets faster and printed-menu costs drop."],
-  events:["Event planning","Websites for event organisers: packages, a gallery and an enquiry form.","Clients see the quality of your work and send an enquiry with ease."]
- },
- items:{
-  aesthetic:{title:"Aesthetic studio",desc:"Refined one-page site for an aesthetic studio featuring treatment menus, visual results, and instant booking links.",pts:["Clear service & pricing layout","Before/after gallery and trust section","One-tap booking and mobile navigation"]},
-  salon:{title:"Beauty salon (Maison Rosavelle)",desc:"Editorial salon website showcasing hair, nail, and skincare treatments with a warm luxury feel.",pts:["Brand-tailored aesthetic & photo showcase","Service packages and client reviews","Smooth smartphone browsing"]},
-  cosmo:{title:"Cosmetologist personal site",desc:"Personal specialist page highlighting expertise, skincare programs, and direct consultation booking.",pts:["Specialist bio & credentials","Detailed treatment breakdown","Direct appointment request"]},
-  bbook:{title:"Booking flow: beauty salon",desc:"Dedicated mobile booking page allowing clients to select their treatment, specialist, and preferred time slot.",pts:["Step-by-step service & slot picker","Works 24/7 without phone calls","Designed first for smartphone screens"]},
-  dam:{title:"Dental clinic (Armenian)",desc:"Modern Armenian-language dental clinic website presenting treatments, doctors, and easy appointment requests.",pts:["All dental treatments on one clear page","Doctor profiles to build patient trust","Fast reception enquiry form"]},
-  den:{title:"Dental clinic (English)",desc:"English-language clinic site tailored for expats and dental tourists with transparent services and location info.",pts:["Built for international visitors","Clear treatment & care overview","Map, opening hours, and 1-tap contact"]},
-  dent:{title:"Private dentist",desc:"Clean, reassuring website for an independent dentist focused on personal care and direct patient contact.",pts:["Doctor experience & approach","Helpful patient FAQ section","Quick mobile booking"]},
-  cbook:{title:"Booking flow: medical clinic",desc:"Streamlined clinic appointment scheduler letting patients pick department, doctor, and visit time.",pts:["Reduces front-desk call load","Clear booking confirmation","Responsive across all devices"]},
-  cafe:{title:"Cafe & bakery",desc:"Warm, inviting cafe website showcasing signature dishes, cozy atmosphere, and table reservations.",pts:["Atmosphere gallery & highlight menu","Opening hours & map directions","Tourist-friendly mobile layout"]},
-  qr:{title:"QR menu for tables",desc:"Instant digital menu accessed by scanning a table QR code—organized by category with photos and prices.",pts:["Opens instantly with phone camera","Easy to update items and prices","Cuts printed menu costs"]},
-  events:{title:"Event planning",desc:"Showcase website for event and wedding planners featuring service packages, past events, and an enquiry form.",pts:["Clear package comparison","Curated event gallery","Simple inquiry flow for new clients"]}
- },
- price_h:"Prices", price_p:"One-page websites with clear prices and no hidden fees.",
- best_tag:"Most popular",
- choose_plan:"Choose plan",
- plans:[
-  {n:"Booking",p:"50,000",f:["Booking page","Services and time slots","Mobile friendly"]},
-  {n:"Basic",p:"100,000",f:["One-page website","Services, gallery","Map and contacts"]},
-  {n:"Popup + QR",p:"150,000",f:["Everything in Basic","Popup windows","QR code"],best:true}
- ],
- price_note:"Prices are in Armenian dram (AMD).",
- how_h:"How it works",
- how_p:"A simple, clear workflow from first chat to a ready-to-use website.",
- steps:[
-  ["01","Pick your setup","We review your business, services, and decide whether you need booking, a one-page site, or Popup + QR menu."],
-  ["02","Build & polish","I organize your sections, photos, pricing, and languages with a fast, mobile-first layout."],
-  ["03","Launch & share","Your site is ready for Instagram bios, Google Maps, ads, and table QR codes."]
- ],
- faq_sub_h:"Common questions",
- open_faq_btn:"Open FAQ popup",
- contact_h:"Let’s start with your website",
- contact_p:"Message me or send a quick brief — we will talk through your business and choose the right option.",
- c_order:"Quick brief", c_tg:"Telegram", c_mail:"Email", c_li:"LinkedIn", c_uw:"Upwork", c_gh:"GitHub",
- foot:"All rights reserved",
- om_title:"Request a website", om_sub:"Pick your business type and preferred package — your message will open ready to send in Telegram or Email.",
- om_biz_l:"Business type", om_plan_l:"Preferred package", om_note_l:"Short note (optional)",
- om_note_ph:"e.g. Beauty salon in Yerevan, looking for a website + online booking",
- om_send_tg:"Send via Telegram", om_send_mail:"Send via Email",
- fm_title:"How it works · FAQ",
- faqs:[
-  ["1. How fast will my website be ready?","Usually within 3–5 business days, depending on your content and number of languages."],
-  ["2. What do you need from me to start?","Your list of services, prices, photos (if available), and contact/social links."],
-  ["3. Does it work well from Instagram bios and phones?","Yes. Every site is designed mobile-first so visitors coming from Instagram, Google Maps, or QR codes convert smoothly."],
-  ["4. Can I have 2 or 3 languages?","Yes, we can include Armenian, Russian, and English with an instant language switcher."]
- ]
-}};
+const PROJECTS = [
+  {
+    track: "shopify",
+    cat: { en: "Shopify Theme", ru: "Тема Shopify", hy: "Shopify թեմա" },
+    title: { en: "Home Page Build", ru: "Главная страница магазина", hy: "Գլխավոր էջի կառուցում" },
+    desc: {
+      en: "Custom Shopify homepage structure with hero banner, featured collections, brand story blocks, and footer.",
+      ru: "Кастомная главная страница Shopify с баннером, подборками коллекций, блоком о бренде и футером.",
+      hy: "Shopify գլխավոր էջ՝ հերո բաններով, հավաքածուներով, բրենդի պատմությամբ և ֆութերով։"
+    },
+    video: "home page.mp4",
+    cover: "home page.png",
+    imgs: ["home page.png", S1110("194240"), S1110("194424"), S1110("194541"), S1110("194750"), S1110("195011")]
+  },
+  {
+    track: "shopify",
+    cat: { en: "Landing Pages", ru: "Лендинги", hy: "Լենդինգ էջեր" },
+    title: { en: "Campaign Landing Page", ru: "Промо-лендинг запуска", hy: "Արշավի լենդինգ էջ" },
+    desc: {
+      en: "Focused launch and campaign page engineered for clear hierarchy, benefit blocks, and conversion.",
+      ru: "Посадочная страница под запуск и рекламу с четкой структурой преимуществ и высокой конверсией.",
+      hy: "Նպատակային լենդինգ էջ՝ հստակ կառուցվածքով, առավելությունների բլոկներով և բարձր կոնվերսիայով։"
+    },
+    video: "landing page.mp4",
+    cover: "landing page.png",
+    imgs: ["landing page.png", S1110("192107"), S1110("192729"), S1110("193052"), S1110("193903")]
+  },
+  {
+    track: "shopify",
+    cat: { en: "Product Page", ru: "Карточка товара", hy: "Ապրանքի էջ" },
+    title: { en: "Product Detail Page", ru: "Детальная страница товара", hy: "Ապրանքի մանրամասն էջ" },
+    desc: {
+      en: "Product page layout with variant selection, media showcase, and clear buying actions.",
+      ru: "Страница товара с выбором вариантов, галереей фото и акцентом на добавление в корзину.",
+      hy: "Ապրանքի էջ՝ տարբերակների ընտրությամբ, մեդիա պատկերասրահով և հստակ գնման կոճակներով։"
+    },
+    video: "product.mp4",
+    cover: "products.png",
+    imgs: ["products.png", S1110("221556"), S1110("221639"), S1110("221746"), S1110("221842")]
+  },
+  {
+    track: "shopify",
+    cat: { en: "Collection Page", ru: "Коллекции", hy: "Հավաքածուների էջ" },
+    title: { en: "Fabrics & Accessories Collections", ru: "Коллекции тканей и аксессуаров", hy: "Գործվածքների և աքսեսուարների հավաքածու" },
+    desc: {
+      en: "Collection layouts structured for browsing variants, filtering, and cross-selling related items.",
+      ru: "Сетка коллекций с удобной фильтрацией вариантов и перекрестными рекомендациями.",
+      hy: "Հավաքածուների դասավորություն՝ հարմար ֆիլտրումով և հարակից ապրանքների ցուցադրմամբ։"
+    },
+    video: "fabrics.mp4",
+    cover: "fabrics.png",
+    imgs: ["fabrics.png", "accessories.png", S1110("220933"), S1110("221152"), S1110("220849")]
+  },
+  {
+    track: "shopify",
+    cat: { en: "Custom Liquid", ru: "Кастомный Liquid", hy: "Հատուկ Liquid" },
+    title: { en: "Custom Liquid Size Chart", ru: "Интерактивная таблица размеров", hy: "Liquid չափսերի աղյուսակ" },
+    desc: {
+      en: "Hand-coded size guide section and modal experience tailored to apparel and fit guidance.",
+      ru: "Написанная вручную Liquid-секция и модальное окно с таблицей размеров для одежды.",
+      hy: "Ձեռքով գրված Liquid բաժին և մոդալ պատուհան՝ հագուստի չափսերի ուղեցույցով։"
+    },
+    video: "size chart.mp4",
+    cover: S1110("222231"),
+    imgs: [S1110("222231"), S1110("222314"), S1110("222345"), S1110("222406")]
+  },
+  {
+    track: "shopify",
+    cat: { en: "Content & Blog", ru: "Контент и блог", hy: "Բովանդակություն և բլոգ" },
+    title: { en: "Care Guide & Editorial Content", ru: "Руководство по уходу и статьи", hy: "Խնամքի ուղեցույց և հոդվածներ" },
+    desc: {
+      en: "Structured care instructions and editorial templates that educate buyers and support SEO.",
+      ru: "Структурированные инструкции по уходу за изделиями и шаблоны статей для SEO.",
+      hy: "Խնամքի կառուցվածքային ուղեցույցներ և հոդվածների ձևանմուշներ՝ գնորդների և SEO-ի համար։"
+    },
+    video: "care guide.mp4",
+    cover: "care guide.png",
+    imgs: ["care guide.png", S1110("215855"), S1110("220134"), S1110("220555")]
+  },
+  {
+    track: "web",
+    cat: { en: "Jewelry", ru: "Ювелирные изделия", hy: "Ոսկերչություն" },
+    title: { en: "Jewelry Storefront Showcase", ru: "Витрина ювелирного магазина", hy: "Ոսկերչական խանութի կայք" },
+    desc: {
+      en: "Editorial jewelry storefront highlighting fine pieces, collections, and detail views across desktop and mobile.",
+      ru: "Витрина ювелирного бренда с акцентом на украшения, коллекции и детальные просмотры.",
+      hy: "Ոսկերչական բրենդի կայք՝ զարդերի, հավաքածուների և մանրամասն դիտումների ներկայացմամբ։"
+    },
+    cover: S1209("183250"),
+    imgs: [S1209("183250"), S1209("183302"), S1209("183317"), S1209("183345"), S1209("183400")]
+  },
+  {
+    track: "web",
+    cat: { en: "Beauty & Clinics", ru: "Салоны и клиники", hy: "Սրահներ և կլինիկաներ" },
+    title: { en: "Aesthetic & Salon Websites", ru: "Сайты для салонов и косметологов", hy: "Գեղեցկության սրահների կայքեր" },
+    desc: {
+      en: "Showcases for studios, cosmetologists, and salons with treatment overviews, galleries, and mobile contact actions.",
+      ru: "Сайты-витрины для студий и косметологов с описанием процедур, галереей и быстрой связью.",
+      hy: "Կայքեր ստուդիաների և կոսմետոլոգների համար՝ ծառայությունների նկարագրությամբ և պատկերասրահով։"
+    },
+    cover: S1204("181405"),
+    imgs: [S1204("181405"), S1204("181514"), S1112("011541"), S1204("174026")]
+  },
+  {
+    track: "web",
+    cat: { en: "Beauty & Clinics", ru: "Салоны и клиники", hy: "Սրահներ և կլինիկաներ" },
+    title: { en: "Dental & Clinic Sites", ru: "Сайты для стоматологий и клиник", hy: "Ատամնաբուժարանների և կլինիկաների կայքեր" },
+    desc: {
+      en: "Clean layouts for dental practices and clinics presenting treatments, specialists, and appointment info.",
+      ru: "Чистые сайты для клиник с представлением услуг, специалистов и удобной записью на прием.",
+      hy: "Մաքուր կայքեր կլինիկաների համար՝ բուժումների, մասնագետների և գրանցման տվյալներով։"
+    },
+    cover: S1204("182359"),
+    imgs: [S1204("182359"), S1204("183156"), S1204("224554")]
+  },
+  {
+    track: "web",
+    cat: { en: "Booking Flows", ru: "Онлайн-запись", hy: "Առցանց ամրագրում" },
+    title: { en: "Salon & Clinic Booking Pages", ru: "Страницы онлайн-записи", hy: "Սրահի և կլինիկայի ամրագրման էջեր" },
+    desc: {
+      en: "Dedicated mobile booking experiences for selecting services, specialists, and visit times.",
+      ru: "Мобильные формы записи с выбором услуги, мастера и удобного времени визита.",
+      hy: "Մոբայլ ամրագրման էջեր՝ ծառայության, մասնագետի և այցի ժամի ընտրությամբ։"
+    },
+    cover: S1204("183811"),
+    imgs: [S1204("183811"), S1204("232837"), S1204("183720"), S1204("184909")]
+  },
+  {
+    track: "web",
+    cat: { en: "Cafe & QR Menu", ru: "Кафе и QR-меню", hy: "Սրճարան և QR մենյու" },
+    title: { en: "Cafe Site & Table QR Menu", ru: "Сайт кафе и QR-меню для столиков", hy: "Սրճարանի կայք և սեղանի QR մենյու" },
+    desc: {
+      en: "Cafe presentation paired with mobile-friendly menu views and table QR menu screens.",
+      ru: "Презентация заведения и удобное мобильное меню по QR-коду на столиках.",
+      hy: "Սրճարանի ներկայացում՝ համակցված հեռախոսին հարմարեցված QR մենյուի հետ։"
+    },
+    cover: S1112("012006"),
+    imgs: [S1112("012006"), S1112("012055"), S1204("175005"), S1204("175012")]
+  },
+  {
+    track: "web",
+    cat: { en: "Events", ru: "Мероприятия", hy: "Միջոցառումներ" },
+    title: { en: "Events Planning Website", ru: "Сайт агентства мероприятий", hy: "Միջոցառումների կազմակերպման կայք" },
+    desc: {
+      en: "Event planning showcase highlighting packages, past work gallery, and client inquiry paths.",
+      ru: "Сайт для организаторов событий с пакетами услуг, портфолио и заявкой на расчет.",
+      hy: "Միջոցառումների կազմակերպման կայք՝ փաթեթներով, աշխատանքների պատկերասրահով և հայտի ձևով։"
+    },
+    cover: S1205("014146"),
+    imgs: [S1205("014146"), S1205("014219"), S1205("014256"), S1205("014335")]
+  }
+];
 
-const src = n => encodeURI(IMG_BASE + n);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let lang = "hy";
-let activeFilter = "all";
-try { const s = localStorage.getItem("lang"); if (T[s]) lang = s; } catch(e){}
+const PLANS = [
+  {
+    track: "shopify",
+    badge: { en: "Shopify", ru: "Shopify", hy: "Shopify" },
+    lbl: { en: "Store Setup", ru: "Запуск магазина", hy: "Խանութի գործարկում" },
+    name: { en: "Full Shopify Store", ru: "Полноценный магазин Shopify", hy: "Ամբողջական Shopify խանութ" },
+    amt: { en: "From 250,000 AMD", ru: "От 250,000 AMD", hy: "Սկսած 250,000 AMD" },
+    hot: true,
+    items: {
+      en: ["Cart, card payments & auto shipping", "Inventory management & product setup", "Theme tailored to your brand + mobile UX", "Shopify subscription from ~$29/mo · 14+ business days"],
+      ru: ["Корзина, оплата картой и авторасчет доставки", "Управление складом и настройка товаров", "Дизайн под ваш бренд + мобильная версия", "Подписка Shopify от ~$29/мес · от 14 рабочих дней"],
+      hy: ["Զամբյուղ, քարտային վճարումներ և առաքման հաշվարկ", "Պահեստի կառավարում և ապրանքների կարգավորում", "Թեմայի հարմարեցում ձեր բրենդին + մոբայլ UX", "Shopify բաժանորդագրություն ~$29/ամս · 14+ աշխ. օր"]
+    },
+    note: {
+      en: "Final build cost depends on catalog size and store scope.",
+      ru: "Итоговая стоимость зависит от объема ассортимента.",
+      hy: "Պատրաստման վերջնական արժեքը կախված է տեսականու ծավալից։"
+    }
+  },
+  {
+    track: "shopify",
+    badge: { en: "Shopify", ru: "Shopify", hy: "Shopify" },
+    lbl: { en: "Add-Ons", ru: "Дополнения", hy: "Հավելումներ" },
+    name: { en: "Extra Pages & Liquid", ru: "Доп. страницы и Liquid", hy: "Լրացուցիչ էջեր և Liquid" },
+    amt: { en: "$100", ru: "$100", hy: "$100" },
+    unit: { en: "/ each", ru: "/ за блок", hy: "/ հատը" },
+    hot: false,
+    items: {
+      en: ["Custom Liquid sections & page templates", "Size charts, sliders & interactive drawers", "Multilingual content blocks"],
+      ru: ["Кастомные Liquid-секции и шаблоны страниц", "Таблицы размеров, слайдеры и выдвижные панели", "Мультиязычные блоки контента"],
+      hy: ["Հատուկ Liquid բաժիններ և էջերի ձևանմուշներ", "Չափսերի աղյուսակներ, սլայդերներ և մոդալներ", "Բազմալեզու բովանդակության բլոկներ"]
+    },
+    note: {
+      en: "Add standalone or combine with a store build.",
+      ru: "Можно заказать отдельно или добавить к сборке магазина.",
+      hy: "Կարելի է պատվիրել առանձին կամ համակցել խանութի հետ։"
+    }
+  },
+  {
+    track: "shopify",
+    badge: { en: "Shopify & Migration", ru: "Shopify и перенос", hy: "Shopify և տեղափոխում" },
+    lbl: { en: "Custom Scope", ru: "Индивидуально", hy: "Անհատական" },
+    name: { en: "Migration, Speed & CRO", ru: "Перенос, скорость и CRO", hy: "Տեղափոխում, արագություն և CRO" },
+    amt: { en: "Fixed Quote", ru: "Фикс. смета", hy: "Ֆիքսված գին" },
+    hot: false,
+    items: {
+      en: ["Existing website to Shopify migration", "Speed cleanup & CRO improvements", "App/script setup & ongoing tasks"],
+      ru: ["Перенос действующего сайта на Shopify", "Ускорение загрузки и рост конверсии", "Настройка приложений и текущие задачи"],
+      hy: ["Գործող կայքի տեղափոխում Shopify", "Արագության բարելավում և CRO", "Հավելվածների կարգավորում և ընթացիկ աշխատանք"]
+    },
+    note: {
+      en: "Scoped clearly upfront based on your current site.",
+      ru: "Точная оценка заранее по вашему текущему сайту.",
+      hy: "Հստակ գնահատում նախապես՝ ըստ ձեր գործող կայքի։"
+    }
+  },
+  {
+    track: "web",
+    badge: { en: "Websites", ru: "Сайты", hy: "Կայքեր" },
+    lbl: { en: "Booking", ru: "Запись", hy: "Ամրագրում" },
+    name: { en: "Booking Setup", ru: "Настройка онлайн-записи", hy: "Ամրագրման համակարգ" },
+    amt: { en: "50,000 AMD", ru: "50,000 AMD", hy: "50,000 AMD" },
+    hot: false,
+    items: {
+      en: ["Booking flow for appointments", "Services & schedule structure", "Mobile-ready layout"],
+      ru: ["Форма онлайн-записи клиентов", "Структура услуг и расписания", "Адаптация под смартфоны"],
+      hy: ["Առցանց ամրագրման հոսք", "Ծառայությունների և գրաֆիկի կառուցվածք", "Մոբայլ հարմարեցված դիզայն"]
+    },
+    note: {
+      en: "Great for salons, clinics & specialists.",
+      ru: "Отлично подходит для салонов, клиник и мастеров.",
+      hy: "Հարմար է սրահների, կլինիկաների և մասնագետների համար։"
+    }
+  },
+  {
+    track: "web",
+    badge: { en: "Websites", ru: "Сайты", hy: "Կայքեր" },
+    lbl: { en: "Website / Catalog", ru: "Сайт / Каталог", hy: "Կայք / Կատալոգ" },
+    name: { en: "Showcase Website / Catalog", ru: "Представительский сайт / Каталог", hy: "Ներկայացուցչական կայք / Կատալոգ" },
+    amt: { en: "100,000 AMD", ru: "100,000 AMD", hy: "100,000 AMD" },
+    hot: false,
+    items: {
+      en: ["Clean product/service catalog by category", "Orders via message/form or Link Pay", "No monthly subscription · 5–7 business days"],
+      ru: ["Каталог товаров и услуг по категориям", "Заказы через заявку/сообщения или Link Pay", "Без ежемесячной подписки · 5–7 рабочих дней"],
+      hy: ["Դասավորված կատալոգ ըստ բաժինների", "Պատվերներ հաղորդագրությամբ կամ Link Pay-ով", "Առանց ամսական վճարի · 5–7 աշխատանքային օր"]
+    },
+    note: {
+      en: "Only a small annual fee for your domain name.",
+      ru: "Только символическая годовая оплата домена.",
+      hy: "Վճարում եք միայն դոմենի տարեկան սիմվոլիկ գումարը։"
+    }
+  },
+  {
+    track: "web",
+    badge: { en: "Websites", ru: "Сайты", hy: "Կայքեր" },
+    lbl: { en: "Full Catalog + QR", ru: "Каталог + QR", hy: "Կատալոգ + QR" },
+    name: { en: "Catalog + Popup & QR Menu", ru: "Каталог + Попапы и QR-меню", hy: "Կատալոգ + Popup և QR մենյու" },
+    amt: { en: "150,000 AMD", ru: "150,000 AMD", hy: "150,000 AMD" },
+    hot: true,
+    items: {
+      en: ["Everything in Showcase Website / Catalog", "Interactive product popups & Link Pay", "QR code menu / quick access · 5–7 days"],
+      ru: ["Все из «Представительского сайта / Каталога»", "Интерактивные карточки-попапы и Link Pay", "QR-меню и быстрый доступ · 5–7 рабочих дней"],
+      hy: ["Ամեն ինչ «Ներկայացուցչական կայք» փաթեթից", "Ինտերակտիվ popup պատուհաններ և Link Pay", "QR կոդով մենյու / արագ հասանելիություն · 5–7 օր"]
+    },
+    note: {
+      en: "Zero monthly platform fees — pay only annual domain.",
+      ru: "Без ежемесячной подписки — только годовой домен.",
+      hy: "Չունի ամսական վճարներ՝ միայն դոմենի տարեկան գումարը։"
+    }
+  }
+];
 
-function openModal(id){
-  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-  const el = document.getElementById(id);
-  if (el){ el.classList.add("open"); document.body.classList.add("modal-open"); }
-}
-function closeAllModals(){
-  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-  document.body.classList.remove("modal-open");
-}
+let currentLang = "en";
+let activeTrack = "all";
+let activeSubCatIdx = 0;
 
-let pmState = { imgs:[], idx:0, title:"" };
-function updateProjStage(){
-  const pmImg = document.getElementById("pmImg");
-  pmImg.src = src(pmState.imgs[pmState.idx]);
-  pmImg.alt = pmState.title;
-  document.getElementById("pmCount").textContent = `${pmState.idx + 1} / ${pmState.imgs.length}`;
-  document.querySelectorAll("#pmThumbs button").forEach((b, i) => b.classList.toggle("active", i === pmState.idx));
-}
-function openProjectModal(gId, itemIdx, startImg = 0){
-  const t = T[lang];
-  const g = GROUPS.find(x => x.id === gId);
-  const it = g.items[itemIdx];
-  const info = t.items[it.id];
-
-  pmState = { imgs: it.imgs, idx: startImg, title: info.title };
-
-  const tagEl = document.getElementById("pmTag");
-  tagEl.className = it.type==="book" ? "tag book" : it.type==="qr" ? "tag qr" : "tag";
-  tagEl.textContent = it.type==="book" ? t.b_book : it.type==="qr" ? t.b_qr : t.b_web;
-
-  document.getElementById("pmTitle").textContent = info.title;
-  document.getElementById("pmDesc").textContent = info.desc;
-  document.getElementById("pmList").innerHTML = info.pts.map(p => `<li>${esc(p)}</li>`).join("");
-
-  document.getElementById("pmThumbs").innerHTML = it.imgs.map((n, k) =>
-    `<button type="button" data-k="${k}" aria-label="${esc(info.title)} ${k+1}"><img src="${src(n)}" alt=""></button>`
-  ).join("");
-
-  const liveLabel = it.type==="book" ? t.open_book : t.open_web;
-  const liveBtn = it.url ? `<a class="btn solid" href="${it.url}" target="_blank" rel="noopener" style="flex:1">${esc(liveLabel)} ↗</a>` : "";
-  const orderBtn = `<button class="btn gold" type="button" id="pmOrderBtn" style="flex:1">${esc(t.order_similar)}</button>`;
-  document.getElementById("pmBtns").innerHTML = liveBtn + orderBtn;
-
-  document.getElementById("pmOrderBtn").onclick = () => openOrderWithPreset(gId, "");
-  updateProjStage();
-  openModal("projModal");
+function t(key) {
+  return UI[currentLang][key] || UI.en[key] || key;
 }
 
-function openOrderWithPreset(bizId, planName){
-  renderOrderSelects(bizId, planName);
-  openModal("orderModal");
-}
-
-function renderOrderSelects(selectedBiz = "", selectedPlan = ""){
-  const t = T[lang];
-  const fBiz = document.getElementById("fBiz");
-  const fPlan = document.getElementById("fPlan");
-  fBiz.innerHTML = GROUPS.map(g =>
-    `<option value="${g.id}" ${g.id===selectedBiz?"selected":""}>${esc(t.groups[g.id][0])}</option>`
-  ).join("");
-  fPlan.innerHTML = t.plans.map(p =>
-    `<option value="${esc(p.n)}" ${p.n===selectedPlan?"selected":""}>${esc(p.n)} — ${esc(p.p)} AMD</option>`
-  ).join("");
-  document.getElementById("fNote").placeholder = t.om_note_ph;
-}
-
-function render(){
-  const t = T[lang];
+function setLang(lang) {
+  currentLang = lang;
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t] || ""; });
-  document.querySelectorAll(".lang-list button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === lang));
-  document.getElementById("langCur").textContent = {hy:"ՀԱՅ",ru:"РУС",en:"ENG"}[lang];
-
-  /* Value Points */
-  document.getElementById("points").innerHTML = t.points.map(p =>
-    `<div class="point"><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div><p class="fx"><span>${esc(t.fx)}</span> ${esc(p[2])}</p></div>`
-  ).join("");
-
-  /* Industry Filter Pills */
-  const totalCount = GROUPS.reduce((acc, g) => acc + g.items.length, 0);
-  const pills = [
-    `<button class="filter-pill ${activeFilter==="all"?"active":""}" type="button" data-filter="all">${esc(t.filter_all)} <span class="cnt">${totalCount}</span></button>`,
-    ...GROUPS.map(g =>
-      `<button class="filter-pill ${activeFilter===g.id?"active":""}" type="button" data-filter="${g.id}">${esc(t.groups[g.id][0])} <span class="cnt">${g.items.length}</span></button>`
-    )
-  ];
-  document.getElementById("filterBar").innerHTML = pills.join("");
-
-  /* Industry Groups & Cards */
-  const groupsEl = document.getElementById("groups");
-  const buildCard = (g, it, i, showSmallCat) => {
-    const gt = t.groups[g.id];
-    const info = t.items[it.id];
-    const tagCls = it.type==="book" ? "tag book" : it.type==="qr" ? "tag qr" : "tag";
-    const tagTxt = it.type==="book" ? t.b_book : it.type==="qr" ? t.b_qr : t.b_web;
-    const liveLabel = it.type==="book" ? t.open_book : t.open_web;
-    const liveBtn = it.url ? `<a class="btn outline" href="${it.url}" target="_blank" rel="noopener">${esc(liveLabel)} ↗</a>` : "";
-    const smallCat = showSmallCat
-      ? `<button class="card-cat-chip" type="button" data-select-filter="${g.id}">${esc(gt[0])} →</button>`
-      : "";
-    return `
-      <article class="card">
-        <div class="card-media" data-open-g="${g.id}" data-open-i="${i}" role="button" tabindex="0" aria-label="${esc(info.title)}">
-          <img src="${src(it.imgs[0])}" alt="${esc(info.title)}" loading="lazy">
-          <span class="shot-badge">▣ ${it.imgs.length} ${esc(t.shots_word)}</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-              <span class="${tagCls}" style="margin-bottom:0">${esc(tagTxt)}</span>
-              ${smallCat}
-            </div>
-            <h3>${esc(info.title)}</h3>
-            <p class="card-desc">${esc(info.desc)}</p>
-          </div>
-          <div class="card-actions">
-            <button class="btn soft" type="button" data-open-g="${g.id}" data-open-i="${i}">${esc(t.preview_btn)}</button>
-            ${liveBtn}
-          </div>
-        </div>
-      </article>`;
-  };
-
-  if (activeFilter === "all") {
-    const allCards = GROUPS.flatMap(g => g.items.map((it, i) => buildCard(g, it, i, true))).join("");
-    groupsEl.innerHTML = `<div class="groups-all">${allCards}</div>`;
-  } else {
-    const g = GROUPS.find(x => x.id === activeFilter);
-    const gt = t.groups[g.id];
-    const cards = g.items.map((it, i) => buildCard(g, it, i, false)).join("");
-    groupsEl.innerHTML = `
-      <div class="group" data-group="${g.id}">
-        <div class="g-banner">
-          <h2>${esc(gt[0])}</h2>
-          <div><h4>${esc(t.g_build)}</h4><p>${esc(gt[1])}</p></div>
-          <div><h4>${esc(t.g_fx)}</h4><p>${esc(gt[2])}</p></div>
-        </div>
-        <div class="cards">${cards}</div>
-      </div>`;
-  }
-
-  /* Pricing Plans */
-  document.getElementById("plans").innerHTML = t.plans.map(p => `
-    <div class="plan${p.best?" best":""}">
-      ${p.best ? `<span class="plan-badge">${esc(t.best_tag)}</span>` : ""}
-      <div>
-        <h3>${esc(p.n)}</h3>
-        <div class="p">${p.p}<small>AMD</small></div>
-        <ul>${p.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-      <button class="btn ${p.best?"gold":"outline"}" type="button" data-plan="${esc(p.n)}" style="width:100%">${esc(t.choose_plan)}</button>
-    </div>`
-  ).join("");
-
-  /* How It Works Steps & FAQ Strip */
-  document.getElementById("stepsGrid").innerHTML = t.steps.map(s => `
-    <div class="step-card">
-      <span class="step-num">${esc(s[0])}</span>
-      <h3>${esc(s[1])}</h3>
-      <p>${esc(s[2])}</p>
-    </div>`
-  ).join("");
-
-  document.getElementById("faqStripGrid").innerHTML = t.faqs.map(f => `
-    <div class="faq-box">
-      <h4>${esc(f[0])}</h4>
-      <p>${esc(f[1])}</p>
-    </div>`
-  ).join("");
-
-  /* Contact / Connect Methods on the Right Side */
-  const c = CONTACT;
-  const links = [];
-  if (c.telegram) links.push(`<a class="btn solid" href="${esc(c.telegram)}" target="_blank" rel="noopener">${t.c_tg}</a>`);
-  if (c.email)    links.push(`<a class="btn outline" href="mailto:${esc(c.email)}">${esc(t.c_mail)}</a>`);
-  if (c.linkedin) links.push(`<a class="btn outline" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${t.c_li}</a>`);
-  if (c.upwork)   links.push(`<a class="btn outline" href="${esc(c.upwork)}" target="_blank" rel="noopener">${t.c_uw}</a>`);
-  if (c.github)   links.push(`<a class="btn outline full-span" href="${esc(c.github)}" target="_blank" rel="noopener">${t.c_gh}</a>`);
-
-  document.getElementById("connectPanel").innerHTML = `
-    <button class="btn gold" type="button" id="openOrderContact" style="width:100%">${esc(t.c_order)}</button>
-    <div class="connect-links">${links.join("")}</div>
-  `;
-  document.getElementById("openOrderContact").onclick = () => openOrderWithPreset("", "");
-
-  /* FAQ Modal items */
-  document.getElementById("faqList").innerHTML = t.faqs.map(f =>
-    `<div class="faq-item"><h4>${esc(f[0])}</h4><p>${esc(f[1])}</p></div>`
-  ).join("");
-}
-
-/* Language Switcher */
-const langBtn = document.getElementById("langBtn"), langList = document.getElementById("langList");
-const setMenu = o => { langList.classList.toggle("open", o); langBtn.setAttribute("aria-expanded", o); };
-langBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!langList.classList.contains("open")); });
-langList.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-  lang = b.dataset.l; try { localStorage.setItem("lang", lang); } catch(e){} render(); setMenu(false);
-}));
-document.addEventListener("click", () => setMenu(false));
-
-/* Filter Pills Delegation */
-document.getElementById("filterBar").addEventListener("click", e => {
-  const pill = e.target.closest(".filter-pill");
-  if (!pill) return;
-  activeFilter = pill.dataset.filter;
-  render();
-});
-
-/* Open Project Modal & Category Switch Delegation */
-document.getElementById("groups").addEventListener("click", e => {
-  const filterBtn = e.target.closest("[data-select-filter]");
-  if (filterBtn) {
-    activeFilter = filterBtn.dataset.selectFilter;
-    render();
-    document.getElementById("work").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-  const trigger = e.target.closest("[data-open-g]");
-  if (!trigger) return;
-  openProjectModal(trigger.dataset.openG, +trigger.dataset.openI, 0);
-});
-document.getElementById("groups").addEventListener("keydown", e => {
-  if (e.key !== "Enter" && e.key !== " ") return;
-  const trigger = e.target.closest(".card-media[data-open-g]");
-  if (!trigger) return;
-  e.preventDefault();
-  openProjectModal(trigger.dataset.openG, +trigger.dataset.openI, 0);
-});
-
-/* Pricing Plan Buttons Delegation */
-document.getElementById("plans").addEventListener("click", e => {
-  const btn = e.target.closest("[data-plan]");
-  if (!btn) return;
-  openOrderWithPreset("", btn.dataset.plan);
-});
-
-/* Project Modal Controls */
-document.getElementById("pmPrev").onclick = () => {
-  pmState.idx = (pmState.idx - 1 + pmState.imgs.length) % pmState.imgs.length;
-  updateProjStage();
-};
-document.getElementById("pmNext").onclick = () => {
-  pmState.idx = (pmState.idx + 1) % pmState.imgs.length;
-  updateProjStage();
-};
-document.getElementById("pmThumbs").addEventListener("click", e => {
-  const b = e.target.closest("button[data-k]");
-  if (!b) return;
-  pmState.idx = +b.dataset.k;
-  updateProjStage();
-});
-
-/* Hero & FAQ Popup Triggers */
-document.getElementById("openOrderHero").onclick = () => openOrderWithPreset("", "");
-document.getElementById("openFaqPopup").onclick = () => openModal("faqModal");
-document.getElementById("faqToOrder").onclick = () => openOrderWithPreset("", "");
-
-/* Order Form Submission (Telegram / Email) */
-function buildBriefText(){
-  const biz = document.getElementById("fBiz").selectedOptions[0]?.textContent || "";
-  const plan = document.getElementById("fPlan").value || "";
-  const note = document.getElementById("fNote").value.trim();
-  return `Website Request:\n• Business: ${biz}\n• Package: ${plan}${note ? `\n• Note: ${note}` : ""}`;
-}
-document.getElementById("sendTg").onclick = () => {
-  const msg = encodeURIComponent(buildBriefText());
-  window.open(`${CONTACT.telegram}?text=${msg}`, "_blank", "noopener");
-};
-document.getElementById("sendMail").onclick = () => {
-  const subj = encodeURIComponent("New Website Inquiry");
-  const body = encodeURIComponent(buildBriefText());
-  window.location.href = `mailto:${CONTACT.email}?subject=${subj}&body=${body}`;
-};
-
-/* Global Modal Close & Keyboard Navigation */
-document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-  backdrop.addEventListener("click", e => {
-    if (e.target === backdrop || e.target.closest("[data-close]")) closeAllModals();
+  document.querySelectorAll(".lang-sw .lbtn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
   });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  renderAll();
+}
+
+function setTrack(track) {
+  activeTrack = track;
+  activeSubCatIdx = 0;
+  document.querySelectorAll(".track-switch .tbtn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.track === track);
+  });
+  renderAll();
+}
+
+function renderComparison() {
+  document.getElementById("cmp1List").innerHTML = t("cmp1_items").map(item => `<li>${item}</li>`).join("");
+  document.getElementById("cmp2List").innerHTML = t("cmp2_items").map(item => `<li>${item}</li>`).join("");
+}
+
+function renderBenefits() {
+  const list = activeTrack === "all" ? BENEFITS : BENEFITS.filter(b => b.track === activeTrack);
+  document.getElementById("valueGrid").innerHTML = list.map(b => `
+    <article class="bcard ${b.track === "web" ? "web" : ""}">
+      <span class="tag-pill ${b.track === "web" ? "web" : ""}">${b.badge[currentLang]}</span>
+      <h3>${b.h[currentLang]}</h3>
+      <p>${b.p[currentLang]}</p>
+      <div class="outcome"><span>${t("result_lbl")}</span> ${b.fx[currentLang]}</div>
+    </article>
+  `).join("");
+}
+
+function renderProjects() {
+  const trackPool = activeTrack === "all" ? PROJECTS : PROJECTS.filter(p => p.track === activeTrack);
+  const subCatKeys = ["ALL", ...new Set(trackPool.map(p => p.cat.en))];
+  if (activeSubCatIdx >= subCatKeys.length) activeSubCatIdx = 0;
+  const selectedKey = subCatKeys[activeSubCatIdx];
+
+  const sfEl = document.getElementById("subFilters");
+  sfEl.innerHTML = subCatKeys.map((key, i) => {
+    const label = key === "ALL" ? t("sub_all") : trackPool.find(p => p.cat.en === key).cat[currentLang];
+    return `<button class="fbtn ${i === activeSubCatIdx ? "active" : ""}" type="button" data-subidx="${i}">${label}</button>`;
+  }).join("");
+
+  sfEl.querySelectorAll(".fbtn").forEach(btn => {
+    btn.onclick = () => {
+      activeSubCatIdx = +btn.dataset.subidx;
+      renderProjects();
+    };
+  });
+
+  const shown = selectedKey === "ALL" ? trackPool : trackPool.filter(p => p.cat.en === selectedKey);
+  const pgEl = document.getElementById("projectGrid");
+  pgEl.innerHTML = shown.map(p => {
+    const idx = PROJECTS.indexOf(p);
+    const hasVideo = Boolean(p.video);
+    const isWeb = p.track === "web";
+    return `
+      <button class="pcard ${isWeb ? "web" : ""}" type="button" data-idx="${idx}">
+        <div class="browser-bar">
+          <i></i><i></i><i></i>
+          <span class="btrack ${isWeb ? "web" : ""}">${isWeb ? t("track_web") : t("track_shopify")}</span>
+          <span class="bcat">${p.cat[currentLang]}</span>
+        </div>
+        <div class="pthumb">
+          <img src="${p.cover}" alt="${p.title[currentLang]}" loading="lazy">
+          <span class="pplay"><span>${hasVideo ? "▶" : "🔍"}</span></span>
+        </div>
+        <div class="pbody">
+          <h3>${p.title[currentLang]}</h3>
+          <p>${p.desc[currentLang]}</p>
+          <div class="pmeta">
+            <span>${hasVideo ? t("walkthrough_lbl") : t("gallery_lbl")}</span>
+            <span>${p.imgs.length} ${t("shots_word")}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  pgEl.querySelectorAll(".pcard").forEach(card => {
+    card.onclick = () => openProjectModal(+card.dataset.idx);
+  });
+}
+
+function renderPricing() {
+  const list = activeTrack === "all" ? PLANS : PLANS.filter(pl => pl.track === activeTrack);
+  document.getElementById("pricingGrid").innerHTML = list.map(pl => `
+    <article class="prc ${pl.hot ? "hot" : ""} ${pl.track === "web" ? "web" : ""}">
+      <div class="prc-top">
+        <span class="lbl">${pl.lbl[currentLang]}</span>
+        <span class="tag-pill ${pl.track === "web" ? "web" : ""}">${pl.badge[currentLang]}</span>
+      </div>
+      <h3>${pl.name[currentLang]}</h3>
+      <div class="amt">${pl.amt[currentLang]}${pl.unit ? ` <small>${pl.unit[currentLang]}</small>` : ""}</div>
+      <ul>
+        ${pl.items[currentLang].map(it => `<li>${it}</li>`).join("")}
+      </ul>
+      <p class="note">${pl.note[currentLang]}</p>
+    </article>
+  `).join("");
+}
+
+function renderAll() {
+  renderBenefits();
+  renderProjects();
+  renderComparison();
+  renderPricing();
+}
+
+const ov = document.getElementById("ov");
+const lb = document.getElementById("lb");
+
+function openProjectModal(idx) {
+  const proj = PROJECTS[idx];
+  if (!proj) return;
+
+  document.getElementById("vh").innerHTML = proj.video
+    ? `<video src="${proj.video}" controls playsinline preload="metadata" poster="${proj.cover}"></video>`
+    : "";
+
+  document.getElementById("mh").innerHTML = `
+    <h3 id="mhTitle">${proj.title[currentLang]}</h3>
+    <p>${proj.desc[currentLang]}</p>
+  `;
+
+  document.getElementById("shots").innerHTML = `
+    <div class="sg">
+      ${proj.imgs.map(src => `<img src="${src}" alt="${proj.title[currentLang]}" loading="lazy">`).join("")}
+    </div>
+  `;
+
+  document.querySelectorAll("#shots .sg img").forEach(im => {
+    im.onclick = () => {
+      document.getElementById("lbimg").src = im.src;
+      lb.classList.add("on");
+    };
+  });
+
+  ov.classList.add("on");
+  document.body.classList.add("modal-open");
+}
+
+function closeOv() {
+  ov.classList.remove("on");
+  document.body.classList.remove("modal-open");
+  const vid = ov.querySelector("video");
+  if (vid) vid.pause();
+}
+
+document.querySelectorAll(".lang-sw .lbtn").forEach(btn => {
+  btn.addEventListener("click", () => setLang(btn.dataset.lang));
 });
+
+document.querySelectorAll(".track-switch .tbtn").forEach(btn => {
+  btn.addEventListener("click", () => setTrack(btn.dataset.track));
+});
+
+document.getElementById("ovx").onclick = closeOv;
+ov.onclick = e => { if (e.target === ov) closeOv(); };
+document.getElementById("lbx").onclick = () => lb.classList.remove("on");
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("on"); };
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { setMenu(false); closeAllModals(); }
-  if (!document.getElementById("projModal").classList.contains("open")) return;
-  if (e.key === "ArrowLeft") document.getElementById("pmPrev").click();
-  if (e.key === "ArrowRight") document.getElementById("pmNext").click();
+  if (e.key === "Escape") {
+    closeOv();
+    lb.classList.remove("on");
+  }
 });
 
-/* Portrait & Year */
-const portrait = document.getElementById("portrait");
-portrait.onerror = () => { portrait.onerror = null; portrait.src = "https://lusvard-a.github.io/Lusvard-Analyst/Professional%20Corporate%20Portrait.png"; };
-portrait.src = src(PORTRAIT);
 document.getElementById("yr").textContent = new Date().getFullYear();
-
-render();
+setLang("en");
 </script>
 </body>
 </html>
